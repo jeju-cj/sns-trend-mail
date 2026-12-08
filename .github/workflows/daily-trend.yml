@@ -3,28 +3,7 @@ name: Daily Trend Screenshot
 on:
   workflow_dispatch:
 
-  schedule:
-    # 한국시간 평일 오전 07:00
-    - cron: '0 22 * * 0-4'
-
-    # 한국시간 평일 오전 07:30
-    - cron: '30 22 * * 0-4'
-
-    # 한국시간 평일 오전 08:00
-    - cron: '0 23 * * 0-4'
-
-    # 한국시간 평일 오전 08:30
-    - cron: '30 23 * * 0-4'
-
-    # 한국시간 평일 오전 09:00
-    - cron: '0 0 * * 1-5'
-
-    # 한국시간 평일 오전 09:30
-    - cron: '30 0 * * 1-5'
-
-    # 한국시간 평일 오전 10:00
-    - cron: '0 1 * * 1-5'
-
+  # 2026-12-08: 자동 실행 중지 — 이미지는 카드뉴스 갱신 작업(Claude)이 갱신 직후 직접 올림. 필요하면 Actions 탭에서 수동 실행(workflow_dispatch).
 
 permissions:
   contents: write
