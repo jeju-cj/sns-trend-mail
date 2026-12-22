@@ -173,7 +173,7 @@ header h1 span { color: var(--accent); }
   CARD ORDER is enforced by the renderer: 표지(cover:true) → 쇼츠·릴스 카드(vidIQ 영상) → 뉴스 카드 → 제철 밥상(#seasonal-data, 항상 마지막). The order of cards inside the JSON does not matter.
   news card fields: tag, hot(bool), scene, date, title, text, points[], sources[{name,url}]
     - scene is painted as a wide illustration band in the middle of the card (the scene must match the card's topic).
-    - scene options: sunrise, dolphins, horses, city, road, plane, silvergrass, village, noodles, carrot, shopping, tangerine, festival, sea, market, hotel-pool, mural, lava-cave, flowers, bakery, bridge, buckwheat, offshore-wind, boat-fire, crane-collapse, barren-sea, school-construction, ferry, typhoon, trail-mat, parcel, pine-forest, autumn-trail, cheese-class, water-outage, eye-care, cinema, drought-field, gallery, ammonia-leak, pet-fair, book-talk, pavilion, bus-stop, haenyeo, marathon, craft, theme-park, exam-hall, snowy-hallasan, rain-field, media-art, uam, trail-rope, fry-robot, swindari, cargo-dump, lunch-tray, rescue-heli, xmas-market, reuse-container, black-cattle, summit, xmas-tree, mushroom, flu-shot, field-fire, egg-farm, gotjawal-trash, rocket-launch, winter-radish, veggie-crate, hail, sound-guide, cpr-heart, lemon, gotjawal-fund, camellia, winter-surf, night-concert, banner-bag, park-golf, bbq-grill, beehive, empty-lot, ledger, fish-platter, sand-crab, season-spring, season-summer, season-autumn, season-winter
+    - scene options: sunrise, dolphins, horses, city, road, plane, silvergrass, village, noodles, carrot, shopping, tangerine, festival, sea, market, hotel-pool, mural, lava-cave, flowers, bakery, bridge, buckwheat, offshore-wind, boat-fire, crane-collapse, barren-sea, school-construction, ferry, typhoon, trail-mat, parcel, pine-forest, autumn-trail, cheese-class, water-outage, eye-care, cinema, drought-field, gallery, ammonia-leak, pet-fair, book-talk, pavilion, bus-stop, haenyeo, marathon, craft, theme-park, exam-hall, snowy-hallasan, rain-field, media-art, uam, trail-rope, fry-robot, swindari, cargo-dump, lunch-tray, rescue-heli, xmas-market, reuse-container, black-cattle, summit, xmas-tree, mushroom, flu-shot, field-fire, egg-farm, gotjawal-trash, rocket-launch, winter-radish, veggie-crate, hail, sound-guide, cpr-heart, lemon, gotjawal-fund, camellia, winter-surf, night-concert, banner-bag, park-golf, bbq-grill, beehive, empty-lot, ledger, fish-platter, sand-crab, treadmill, underpass, farmer-tent, winter-latte, convention, season-spring, season-summer, season-autumn, season-winter
   shorts/reels card fields (vidIQ): platform("youtube"|"instagram"|"tiktok"), hot(bool), date("M월 D일 vidIQ 기준"), stat{value,unit,label}, title, text, tiles[3]{label,value}, sources[{name,url}]
     - thumb(선택): 영상 썸네일 파일의 상대 경로 "thumbs/<platform 약자>-<영상 ID>.jpg" (yt / ig / tt). 페이지와 함께 publish의 files로 올린 파일만 쓴다. 없으면 빼면 되고, 파일을 못 읽으면 썸네일 없이 그려진다.
       썸네일이 있으면 카드 위쪽에 또렷하게 깔리고(A안), 설명 문장 text는 화면에 나오지 않는다(제목·숫자·타일만). 썸네일을 누르면 sources 중 영상 플랫폼 URL이 열린다.
@@ -248,22 +248,22 @@ header h1 span { color: var(--accent); }
  ]
 }
 </script>
-<script id="history-data" type="application/json">{"days": [{"date": "2026-12-17", "items": [{"title": "귤 서리꾼은 내가 잡는다, ‘제주 지키미 2 – 귤밭’", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/Dgr5h99JCoi/"]}, {"title": "12월 비 평년의 1.9배, 월동채소 5종 농업재해 인정", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509335", "https://www.jejunews.com/news/articleView.html?idxno=2229470"]}, {"title": "일본 관광객 10만 명 눈앞, 3년 연속 늘었다", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509344"]}, {"title": "섬식 대신 상대식, BRT 정류장 바꾼다는데 ‘재검토’ 요구", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229463"]}, {"title": "곶자왈 숲과 곤충 농장, ‘우수 치유농장’ 2곳 추가", "topic": "계절 · 체험", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509343"]}, {"title": "한 개 1만 원, 드림타워 미니 크리스마스 케이크 7종", "topic": "맛집 · 디저트", "place": "", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229475", "https://www.headlinejeju.co.kr/news/articleView.html?idxno=603919"]}, {"title": "구좌당근에 오렌지 한 잔, 호텔 카페 겨울 한정 4종", "topic": "맛집 · 카페", "place": "", "urls": ["https://www.thepublic.kr/news/articleView.html?idxno=331125"]}, {"title": "독일풍 야외 장터, 바이나흐튼 크리스마스마켓", "topic": "쇼핑 · 크리스마스 마켓", "place": "", "urls": ["https://www.jeju.com/blog/jeju-christmas-markets"]}, {"title": "제주공항에서만 파는 해녀·감귤·돌하르방 키링", "topic": "쇼핑 · 공항 한정", "place": "", "urls": ["https://www.fnnews.com/news/202612111252071443", "https://www.gukjenews.com/news/articleView.html?idxno=3779669"]}, {"title": "차 두고 눈꽃 보러, 한라눈꽃버스 다시 달려요", "topic": "다가오는 일정", "place": "", "urls": ["https://www.newsnjeju.com/news/articleView.html?idxno=306753", "https://www.newsjeju.net/news/articleView.html?idxno=429734"]}]}, {"date": "2026-12-18", "items": [{"title": "“여기 모르면 간첩”, 2008년 제주시 거리 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/DhB1q41StI6/"]}, {"title": "해녀 할머니가 차린 성산 제철 해산물 한 상", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@mukk2023/video/7718321560951508245"]}, {"title": "겨울무 9만 톤 줄 듯, 제주도 농업재해 전담팀 가동", "topic": "지역 이슈", "place": "", "urls": ["https://www.newsjeju.net/news/articleView.html?idxno=429994", "https://www.ihalla.com/article.php?aid=1797492462794119044"]}, {"title": "중국 자본 떠난 이호유원지, 잡초만 무성", "topic": "지역 이슈", "place": "이호유원지", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229492"]}, {"title": "‘아시아나 안녕’, 제주공항 대한항공 창구 하나로", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509395"]}, {"title": "영화 60원·축의금 100원, 58년째 쓰는 가계부", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.ihalla.com/article.php?aid=1797490936794117044"]}, {"title": "청게 이어 ‘두더지게’, 안덕 해안서 국내 첫 기록", "topic": "계절 · 자연", "place": "", "urls": ["https://www.ihalla.com/article.php?aid=1797473498794105044"]}, {"title": "방어 카이센동에 사케, 신화월드 연말 ‘페어링’", "topic": "맛집 · 연말 미식", "place": "제주신화월드", "urls": ["https://www.newsjeju.net/news/articleView.html?idxno=429976"]}, {"title": "한 개 1만 원, 드림타워 미니 크리스마스 케이크 7종", "topic": "맛집 · 디저트", "place": "그랜드 하얏트 제주", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229475", "https://www.headlinejeju.co.kr/news/articleView.html?idxno=603919"]}, {"title": "계란 15알에 감귤 10개, ‘귤빛 꾸러미’ 편의점 예약", "topic": "쇼핑 · 연말 선물", "place": "", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229476"]}, {"title": "JDC 제주항 2면세점, 새 단장 마치고 다시 열어", "topic": "쇼핑 · 면세점", "place": "JDC 제주항 2면세점", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509407", "https://www.newsjeju.net/news/articleView.html?idxno=429984"]}, {"title": "독일풍 야외 장터, 바이나흐튼 크리스마스마켓", "topic": "쇼핑 · 크리스마스 마켓", "place": "바이나흐튼 크리스마스박물관", "urls": ["https://www.jeju.com/blog/jeju-christmas-markets"]}, {"title": "곶자왈 숲길에 해리포터 ‘금지된 숲’ 열렸다", "topic": "체험 · 새로 열었어요", "place": "루나폴", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509392"]}, {"title": "차 두고 눈꽃 보러, 한라눈꽃버스 다시 달려요", "topic": "다가오는 일정", "place": "", "urls": ["https://www.newsnjeju.com/news/articleView.html?idxno=306753", "https://www.newsjeju.net/news/articleView.html?idxno=429734"]}]}, {"date": "2026-12-19", "items": [{"title": "“여기 모르면 간첩”, 2008년 제주시 거리 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/DhB1q41StI6/"]}, {"title": "해녀 할머니가 차린 성산 제철 해산물 한 상", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@mukk2023/video/7718321560951508245"]}, {"title": "새별오름 옆 4천억 복합단지, 제주대동 기업회생 신청", "topic": "지역 이슈", "place": "제주대동 프로젝트 ECO", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509447", "https://www.ihalla.com/article.php?aid=1797579649794160010"]}, {"title": "밤엔 스쿨존 50㎞, 하도초·영지학교 내년 완화", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509439"]}, {"title": "제주~광저우 직항, 약 10년 만에 다시 뜬다", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509450", "https://www.jejumaeil.net/news/articleView.html?idxno=407907"]}, {"title": "엔비디아 GPU 갖춘 제주 첫 AI 데이터센터 문 열어", "topic": "지역 이슈", "place": "", "urls": ["https://www.headlinejeju.co.kr/news/articleView.html?idxno=604049", "https://www.jejumaeil.net/news/articleView.html?idxno=407899"]}, {"title": "선배들의 4·3 대자보, 후배들이 돌로 새겼다", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509442", "https://www.ihalla.com/article.php?aid=1797578713794159014", "https://www.jejumaeil.net/news/articleView.html?idxno=407910"]}, {"title": "주말 기온 뚝, 산지엔 최대 15㎝ 눈", "topic": "계절 · 날씨", "place": "", "urls": ["https://www.ihalla.com/article.php?aid=1797550883794144044"]}, {"title": "자리돔 먹은 모슬포 방어, 줄 서는 식당 4곳", "topic": "맛집 · 방어", "place": "부두식당·수눌음·돈지식당·미영이네", "urls": ["https://www.jeju.com/blog/restaurants-jeju-moseulpo-yellowtail"]}, {"title": "독일풍 야외 장터, 바이나흐튼 크리스마스마켓", "topic": "쇼핑 · 크리스마스 마켓", "place": "바이나흐튼 크리스마스박물관", "urls": ["https://www.jeju.com/blog/jeju-christmas-markets"]}, {"title": "크리스마스이브, 도립미술관에 산타가 와요", "topic": "다가오는 일정", "place": "제주도립미술관", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407913"]}, {"title": "차 두고 눈꽃 보러, 한라눈꽃버스 다시 달려요", "topic": "다가오는 일정", "place": "", "urls": ["https://www.newsnjeju.com/news/articleView.html?idxno=306753", "https://www.newsjeju.net/news/articleView.html?idxno=429734"]}]}, {"date": "2026-12-20", "items": [{"title": "“여기 모르면 간첩”, 2008년 제주시 거리 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/DhB1q41StI6/"]}, {"title": "해녀 할머니가 차린 성산 제철 해산물 한 상", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@mukk2023/video/7718321560951508245"]}, {"title": "도지사도 감귤밭으로, 우박 피해 복구 총력", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509474", "https://www.jejumaeil.net/news/articleView.html?idxno=407924"]}, {"title": "마사회 본사 오면 레저세 감면 50%, 제주의 유치 제안", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407925", "https://www.ihalla.com/article.php?aid=1797559022794146073"]}, {"title": "홀로 물질하던 80대 해녀, 33분 만에 무사 구조", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407923"]}, {"title": "휠체어 길 미리 보는 앱 ‘나드리’, 전국으로", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509464"]}, {"title": "갓 아래가 스펀지? 숲길의 그물버섯 4종", "topic": "계절 · 자연", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509467"]}, {"title": "함덕 흑돼지 4곳, 웨이팅·주차 한눈에", "topic": "맛집 · 흑돼지", "place": "숙성도·곱들락·화로위·깡촌흑돼지", "urls": ["https://www.jeju.com/blog/food-hamdeok-black-pork"]}, {"title": "기름떡부터 감귤모찌까지, 제주 떡집 6곳", "topic": "맛집 · 떡집", "place": "초가헌·토끼떡공방·할머니떡집·진아떡집 등", "urls": ["https://www.jeju.com/blog/spot-market-rice-cake-route"]}, {"title": "무신사 탑동점 1월 14일 오픈, 킥스·뷰티 함께", "topic": "쇼핑 · 신규 매장", "place": "무신사 탑동점", "urls": ["https://www.jeju.com/blog/shop-musinsa-tapdong-store"]}, {"title": "탐나는전 12월 캐시백, 최대 20만 원", "topic": "쇼핑 · 지역화폐", "place": "", "urls": ["https://www.jeju.com/blog/shop-tamnaneunjeon-cashback"]}, {"title": "산타 소방관과 안전체험, ‘메리 세이프마스’", "topic": "다가오는 일정", "place": "제주안전체험관", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509466"]}, {"title": "차 두고 눈꽃 보러, 한라눈꽃버스 다시 달려요", "topic": "다가오는 일정", "place": "", "urls": ["https://www.newsnjeju.com/news/articleView.html?idxno=306753", "https://www.newsjeju.net/news/articleView.html?idxno=429734"]}]}, {"date": "2026-12-21", "items": [{"title": "“어야~ 제주에 이마트 생겼댄”, 1996년 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/Dg92l2RBWw-/"]}, {"title": "한겨울에만 열리는 분홍 동백 숲", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@korea.tips.888/video/7719480475235912980"]}, {"title": "우박 피해 속 도의원 13명 삿포로 출장 ‘논란’", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407946", "https://www.jejunews.com/news/articleView.html?idxno=2229533"]}, {"title": "다른 지역은 내리는데, 산업용 전기료 인하서 제주만 빠져", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407943"]}, {"title": "인스타 후기 38만 뷰, 에코촌 유스호스텔 손님 54% 늘어", "topic": "커뮤니티 화제", "place": "에코촌 유스호스텔", "urls": ["https://www.newsjeju.net/news/articleView.html?idxno=430110", "https://www.jejumaeil.net/news/articleView.html?idxno=407939"]}, {"title": "1월부터 아파트 종이팩은 따로 버려요", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.newsjeju.net/news/articleView.html?idxno=430111", "https://www.jejumaeil.net/news/articleView.html?idxno=407938"]}, {"title": "마을이 숙소이자 여행지, ‘카름스테이’ 5년", "topic": "관광 동향", "place": "카름스테이 마을", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407936"]}, {"title": "우진해장국, 덜 기다리려면 8시 전이나 2시 이후", "topic": "맛집 · 해장국", "place": "우진해장국", "urls": ["https://www.jeju.com/blog/food-woojin-haejangguk"]}, {"title": "비양도 꽃멸치로 만든 젓갈 가루, 소상공인 최고상", "topic": "쇼핑 · 기념품", "place": "제주오름젓갈", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407942"]}, {"title": "탐나는전 12월 캐시백, 최대 20만 원", "topic": "쇼핑 · 지역화폐", "place": "", "urls": ["https://www.jeju.com/blog/shop-tamnaneunjeon-cashback"]}, {"title": "새해 첫 해는 성산에서, 제34회 성산일출축제", "topic": "다가오는 일정", "place": "성산일출봉", "urls": ["https://www.jeju.com/blog/jeju-sunrise-spots-new-year-countdown"]}, {"title": "산타 소방관과 안전체험, ‘메리 세이프마스’", "topic": "다가오는 일정", "place": "제주안전체험관", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509466"]}]}, {"date": "2026-12-22", "items": [{"title": "“어야~ 제주에 이마트 생겼댄”, 1996년 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/Dg92l2RBWw-/"]}, {"title": "한겨울에만 열리는 분홍 동백 숲", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@korea.tips.888/video/7719480475235912980"]}, {"title": "논란의 도의회 삿포로 출장, 지진으로 ‘연기’", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509481", "https://www.jejunews.com/news/articleView.html?idxno=2229550"]}, {"title": "우박 피해 농가에 긴급 예산 63억·특별융자 875억", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407986"]}, {"title": "“전날 마셨는데…” 출근길 숙취운전 1시간에 4명", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509491", "https://www.newsjeju.net/news/articleView.html?idxno=430116", "https://www.jejumaeil.net/news/articleView.html?idxno=407984"]}, {"title": "전기차 렌터카 써본 관광객 98.8% ‘만족’", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509512"]}, {"title": "22일 아침 3도까지 ‘뚝’, 성탄절 밤엔 비·눈", "topic": "계절 · 날씨", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509518"]}, {"title": "천지연폭포에 3m 크리스마스 트리 포토존", "topic": "인증샷 명소", "place": "", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229551"]}, {"title": "9천 원 이하 한 끼, 제주 착한가격업소", "topic": "맛집 · 가성비", "place": "", "urls": ["https://www.jeju.com/blog/food-good-price-restaurants"]}, {"title": "제주공항 4층 식당가, 해장국부터 마제소바까지", "topic": "맛집 · 공항", "place": "", "urls": ["https://www.jeju.com/blog/flight-jeju-airport-restaurants-smoking-room"]}, {"title": "공항·애월·서귀포·구좌, 권역별 소품샵 지도", "topic": "쇼핑 · 소품샵", "place": "", "urls": ["https://www.jeju.com/blog/shop-gift-shops-by-area"]}, {"title": "탐나는전 12월 캐시백, 최대 20만 원", "topic": "쇼핑 · 지역화폐", "place": "", "urls": ["https://www.jeju.com/blog/shop-tamnaneunjeon-cashback"]}, {"title": "산타 소방관과 안전체험, ‘메리 세이프마스’", "topic": "다가오는 일정", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509466"]}]}]}</script>
+<script id="history-data" type="application/json">{"days": [{"date": "2026-12-17", "items": [{"title": "귤 서리꾼은 내가 잡는다, ‘제주 지키미 2 – 귤밭’", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/Dgr5h99JCoi/"]}, {"title": "12월 비 평년의 1.9배, 월동채소 5종 농업재해 인정", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509335", "https://www.jejunews.com/news/articleView.html?idxno=2229470"]}, {"title": "일본 관광객 10만 명 눈앞, 3년 연속 늘었다", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509344"]}, {"title": "섬식 대신 상대식, BRT 정류장 바꾼다는데 ‘재검토’ 요구", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229463"]}, {"title": "곶자왈 숲과 곤충 농장, ‘우수 치유농장’ 2곳 추가", "topic": "계절 · 체험", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509343"]}, {"title": "한 개 1만 원, 드림타워 미니 크리스마스 케이크 7종", "topic": "맛집 · 디저트", "place": "", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229475", "https://www.headlinejeju.co.kr/news/articleView.html?idxno=603919"]}, {"title": "구좌당근에 오렌지 한 잔, 호텔 카페 겨울 한정 4종", "topic": "맛집 · 카페", "place": "", "urls": ["https://www.thepublic.kr/news/articleView.html?idxno=331125"]}, {"title": "독일풍 야외 장터, 바이나흐튼 크리스마스마켓", "topic": "쇼핑 · 크리스마스 마켓", "place": "", "urls": ["https://www.jeju.com/blog/jeju-christmas-markets"]}, {"title": "제주공항에서만 파는 해녀·감귤·돌하르방 키링", "topic": "쇼핑 · 공항 한정", "place": "", "urls": ["https://www.fnnews.com/news/202612111252071443", "https://www.gukjenews.com/news/articleView.html?idxno=3779669"]}, {"title": "차 두고 눈꽃 보러, 한라눈꽃버스 다시 달려요", "topic": "다가오는 일정", "place": "", "urls": ["https://www.newsnjeju.com/news/articleView.html?idxno=306753", "https://www.newsjeju.net/news/articleView.html?idxno=429734"]}]}, {"date": "2026-12-18", "items": [{"title": "“여기 모르면 간첩”, 2008년 제주시 거리 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/DhB1q41StI6/"]}, {"title": "해녀 할머니가 차린 성산 제철 해산물 한 상", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@mukk2023/video/7718321560951508245"]}, {"title": "겨울무 9만 톤 줄 듯, 제주도 농업재해 전담팀 가동", "topic": "지역 이슈", "place": "", "urls": ["https://www.newsjeju.net/news/articleView.html?idxno=429994", "https://www.ihalla.com/article.php?aid=1797492462794119044"]}, {"title": "중국 자본 떠난 이호유원지, 잡초만 무성", "topic": "지역 이슈", "place": "이호유원지", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229492"]}, {"title": "‘아시아나 안녕’, 제주공항 대한항공 창구 하나로", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509395"]}, {"title": "영화 60원·축의금 100원, 58년째 쓰는 가계부", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.ihalla.com/article.php?aid=1797490936794117044"]}, {"title": "청게 이어 ‘두더지게’, 안덕 해안서 국내 첫 기록", "topic": "계절 · 자연", "place": "", "urls": ["https://www.ihalla.com/article.php?aid=1797473498794105044"]}, {"title": "방어 카이센동에 사케, 신화월드 연말 ‘페어링’", "topic": "맛집 · 연말 미식", "place": "제주신화월드", "urls": ["https://www.newsjeju.net/news/articleView.html?idxno=429976"]}, {"title": "한 개 1만 원, 드림타워 미니 크리스마스 케이크 7종", "topic": "맛집 · 디저트", "place": "그랜드 하얏트 제주", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229475", "https://www.headlinejeju.co.kr/news/articleView.html?idxno=603919"]}, {"title": "계란 15알에 감귤 10개, ‘귤빛 꾸러미’ 편의점 예약", "topic": "쇼핑 · 연말 선물", "place": "", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229476"]}, {"title": "JDC 제주항 2면세점, 새 단장 마치고 다시 열어", "topic": "쇼핑 · 면세점", "place": "JDC 제주항 2면세점", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509407", "https://www.newsjeju.net/news/articleView.html?idxno=429984"]}, {"title": "독일풍 야외 장터, 바이나흐튼 크리스마스마켓", "topic": "쇼핑 · 크리스마스 마켓", "place": "바이나흐튼 크리스마스박물관", "urls": ["https://www.jeju.com/blog/jeju-christmas-markets"]}, {"title": "곶자왈 숲길에 해리포터 ‘금지된 숲’ 열렸다", "topic": "체험 · 새로 열었어요", "place": "루나폴", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509392"]}, {"title": "차 두고 눈꽃 보러, 한라눈꽃버스 다시 달려요", "topic": "다가오는 일정", "place": "", "urls": ["https://www.newsnjeju.com/news/articleView.html?idxno=306753", "https://www.newsjeju.net/news/articleView.html?idxno=429734"]}]}, {"date": "2026-12-19", "items": [{"title": "“여기 모르면 간첩”, 2008년 제주시 거리 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/DhB1q41StI6/"]}, {"title": "해녀 할머니가 차린 성산 제철 해산물 한 상", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@mukk2023/video/7718321560951508245"]}, {"title": "새별오름 옆 4천억 복합단지, 제주대동 기업회생 신청", "topic": "지역 이슈", "place": "제주대동 프로젝트 ECO", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509447", "https://www.ihalla.com/article.php?aid=1797579649794160010"]}, {"title": "밤엔 스쿨존 50㎞, 하도초·영지학교 내년 완화", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509439"]}, {"title": "제주~광저우 직항, 약 10년 만에 다시 뜬다", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509450", "https://www.jejumaeil.net/news/articleView.html?idxno=407907"]}, {"title": "엔비디아 GPU 갖춘 제주 첫 AI 데이터센터 문 열어", "topic": "지역 이슈", "place": "", "urls": ["https://www.headlinejeju.co.kr/news/articleView.html?idxno=604049", "https://www.jejumaeil.net/news/articleView.html?idxno=407899"]}, {"title": "선배들의 4·3 대자보, 후배들이 돌로 새겼다", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509442", "https://www.ihalla.com/article.php?aid=1797578713794159014", "https://www.jejumaeil.net/news/articleView.html?idxno=407910"]}, {"title": "주말 기온 뚝, 산지엔 최대 15㎝ 눈", "topic": "계절 · 날씨", "place": "", "urls": ["https://www.ihalla.com/article.php?aid=1797550883794144044"]}, {"title": "자리돔 먹은 모슬포 방어, 줄 서는 식당 4곳", "topic": "맛집 · 방어", "place": "부두식당·수눌음·돈지식당·미영이네", "urls": ["https://www.jeju.com/blog/restaurants-jeju-moseulpo-yellowtail"]}, {"title": "독일풍 야외 장터, 바이나흐튼 크리스마스마켓", "topic": "쇼핑 · 크리스마스 마켓", "place": "바이나흐튼 크리스마스박물관", "urls": ["https://www.jeju.com/blog/jeju-christmas-markets"]}, {"title": "크리스마스이브, 도립미술관에 산타가 와요", "topic": "다가오는 일정", "place": "제주도립미술관", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407913"]}, {"title": "차 두고 눈꽃 보러, 한라눈꽃버스 다시 달려요", "topic": "다가오는 일정", "place": "", "urls": ["https://www.newsnjeju.com/news/articleView.html?idxno=306753", "https://www.newsjeju.net/news/articleView.html?idxno=429734"]}]}, {"date": "2026-12-20", "items": [{"title": "“여기 모르면 간첩”, 2008년 제주시 거리 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/DhB1q41StI6/"]}, {"title": "해녀 할머니가 차린 성산 제철 해산물 한 상", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@mukk2023/video/7718321560951508245"]}, {"title": "도지사도 감귤밭으로, 우박 피해 복구 총력", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509474", "https://www.jejumaeil.net/news/articleView.html?idxno=407924"]}, {"title": "마사회 본사 오면 레저세 감면 50%, 제주의 유치 제안", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407925", "https://www.ihalla.com/article.php?aid=1797559022794146073"]}, {"title": "홀로 물질하던 80대 해녀, 33분 만에 무사 구조", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407923"]}, {"title": "휠체어 길 미리 보는 앱 ‘나드리’, 전국으로", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509464"]}, {"title": "갓 아래가 스펀지? 숲길의 그물버섯 4종", "topic": "계절 · 자연", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509467"]}, {"title": "함덕 흑돼지 4곳, 웨이팅·주차 한눈에", "topic": "맛집 · 흑돼지", "place": "숙성도·곱들락·화로위·깡촌흑돼지", "urls": ["https://www.jeju.com/blog/food-hamdeok-black-pork"]}, {"title": "기름떡부터 감귤모찌까지, 제주 떡집 6곳", "topic": "맛집 · 떡집", "place": "초가헌·토끼떡공방·할머니떡집·진아떡집 등", "urls": ["https://www.jeju.com/blog/spot-market-rice-cake-route"]}, {"title": "무신사 탑동점 1월 14일 오픈, 킥스·뷰티 함께", "topic": "쇼핑 · 신규 매장", "place": "무신사 탑동점", "urls": ["https://www.jeju.com/blog/shop-musinsa-tapdong-store"]}, {"title": "탐나는전 12월 캐시백, 최대 20만 원", "topic": "쇼핑 · 지역화폐", "place": "", "urls": ["https://www.jeju.com/blog/shop-tamnaneunjeon-cashback"]}, {"title": "산타 소방관과 안전체험, ‘메리 세이프마스’", "topic": "다가오는 일정", "place": "제주안전체험관", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509466"]}, {"title": "차 두고 눈꽃 보러, 한라눈꽃버스 다시 달려요", "topic": "다가오는 일정", "place": "", "urls": ["https://www.newsnjeju.com/news/articleView.html?idxno=306753", "https://www.newsjeju.net/news/articleView.html?idxno=429734"]}]}, {"date": "2026-12-21", "items": [{"title": "“어야~ 제주에 이마트 생겼댄”, 1996년 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/Dg92l2RBWw-/"]}, {"title": "한겨울에만 열리는 분홍 동백 숲", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@korea.tips.888/video/7719480475235912980"]}, {"title": "우박 피해 속 도의원 13명 삿포로 출장 ‘논란’", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407946", "https://www.jejunews.com/news/articleView.html?idxno=2229533"]}, {"title": "다른 지역은 내리는데, 산업용 전기료 인하서 제주만 빠져", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407943"]}, {"title": "인스타 후기 38만 뷰, 에코촌 유스호스텔 손님 54% 늘어", "topic": "커뮤니티 화제", "place": "에코촌 유스호스텔", "urls": ["https://www.newsjeju.net/news/articleView.html?idxno=430110", "https://www.jejumaeil.net/news/articleView.html?idxno=407939"]}, {"title": "1월부터 아파트 종이팩은 따로 버려요", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.newsjeju.net/news/articleView.html?idxno=430111", "https://www.jejumaeil.net/news/articleView.html?idxno=407938"]}, {"title": "마을이 숙소이자 여행지, ‘카름스테이’ 5년", "topic": "관광 동향", "place": "카름스테이 마을", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407936"]}, {"title": "우진해장국, 덜 기다리려면 8시 전이나 2시 이후", "topic": "맛집 · 해장국", "place": "우진해장국", "urls": ["https://www.jeju.com/blog/food-woojin-haejangguk"]}, {"title": "비양도 꽃멸치로 만든 젓갈 가루, 소상공인 최고상", "topic": "쇼핑 · 기념품", "place": "제주오름젓갈", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407942"]}, {"title": "탐나는전 12월 캐시백, 최대 20만 원", "topic": "쇼핑 · 지역화폐", "place": "", "urls": ["https://www.jeju.com/blog/shop-tamnaneunjeon-cashback"]}, {"title": "새해 첫 해는 성산에서, 제34회 성산일출축제", "topic": "다가오는 일정", "place": "성산일출봉", "urls": ["https://www.jeju.com/blog/jeju-sunrise-spots-new-year-countdown"]}, {"title": "산타 소방관과 안전체험, ‘메리 세이프마스’", "topic": "다가오는 일정", "place": "제주안전체험관", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509466"]}]}, {"date": "2026-12-22", "items": [{"title": "“어야~ 제주에 이마트 생겼댄”, 1996년 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/Dg92l2RBWw-/"]}, {"title": "한겨울에만 열리는 분홍 동백 숲", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@korea.tips.888/video/7719480475235912980"]}, {"title": "논란의 도의회 삿포로 출장, 지진으로 ‘연기’", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509481", "https://www.jejunews.com/news/articleView.html?idxno=2229550"]}, {"title": "우박 피해 농가에 긴급 예산 63억·특별융자 875억", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejumaeil.net/news/articleView.html?idxno=407986"]}, {"title": "“전날 마셨는데…” 출근길 숙취운전 1시간에 4명", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509491", "https://www.newsjeju.net/news/articleView.html?idxno=430116", "https://www.jejumaeil.net/news/articleView.html?idxno=407984"]}, {"title": "전기차 렌터카 써본 관광객 98.8% ‘만족’", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509512"]}, {"title": "22일 아침 3도까지 ‘뚝’, 성탄절 밤엔 비·눈", "topic": "계절 · 날씨", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509518"]}, {"title": "천지연폭포에 3m 크리스마스 트리 포토존", "topic": "인증샷 명소", "place": "", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229551"]}, {"title": "9천 원 이하 한 끼, 제주 착한가격업소", "topic": "맛집 · 가성비", "place": "", "urls": ["https://www.jeju.com/blog/food-good-price-restaurants"]}, {"title": "제주공항 4층 식당가, 해장국부터 마제소바까지", "topic": "맛집 · 공항", "place": "", "urls": ["https://www.jeju.com/blog/flight-jeju-airport-restaurants-smoking-room"]}, {"title": "공항·애월·서귀포·구좌, 권역별 소품샵 지도", "topic": "쇼핑 · 소품샵", "place": "", "urls": ["https://www.jeju.com/blog/shop-gift-shops-by-area"]}, {"title": "탐나는전 12월 캐시백, 최대 20만 원", "topic": "쇼핑 · 지역화폐", "place": "", "urls": ["https://www.jeju.com/blog/shop-tamnaneunjeon-cashback"]}, {"title": "산타 소방관과 안전체험, ‘메리 세이프마스’", "topic": "다가오는 일정", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509466"]}]}, {"date": "2026-12-23", "items": [{"title": "“어야~ 제주에 이마트 생겼댄”, 1996년 추억 소환", "topic": "인스타 릴스", "place": "", "urls": ["https://www.instagram.com/reel/Dg92l2RBWw-/"]}, {"title": "한겨울에만 열리는 분홍 동백 숲", "topic": "틱톡", "place": "", "urls": ["https://www.tiktok.com/@korea.tips.888/video/7719480475235912980"]}, {"title": "성산일출봉 새해 해맞이, 미리 뽑힌 600명만 올라요", "topic": "다가오는 일정", "place": "성산일출봉", "urls": ["https://www.news1.kr/local/jeju/6394782", "https://www.jejumaeil.net/news/articleView.html?idxno=408043"]}, {"title": "“융자 말고 소득 보전”, 도청 앞에 천막 친 농민들", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229639", "https://www.jejumaeil.net/news/articleView.html?idxno=408037", "https://www.jejusori.net/news/articleView.html?idxno=509551"]}, {"title": "제주항 들어오던 어선서 60대 선장 실종, 해경 수색", "topic": "지역 이슈", "place": "", "urls": ["https://www.newsjeju.net/news/articleView.html?idxno=430184", "https://www.jejusori.net/news/articleView.html?idxno=509538"]}, {"title": "나랏땅 밑에 지하통로 낸 서귀포 신축 호텔", "topic": "지역 이슈", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509516"]}, {"title": "러닝머신 위에서 1분 브리핑, 제주도 ‘숨찬 브리핑’", "topic": "커뮤니티 화제", "place": "", "urls": ["https://www.newsjeju.net/news/articleView.html?idxno=430198"]}, {"title": "제주 마이스업계, G20 정상회의 유치에 힘 모은다", "topic": "관광 동향", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509550"]}, {"title": "동짓날에 활짝, 제주대 캠퍼스 산철쭉", "topic": "계절 · 자연", "place": "제주대학교", "urls": ["https://www.jejunews.com/news/articleView.html?idxno=2229613"]}, {"title": "숭채만두 올린 고기국수, ‘외도 한그릇’ 새 출발", "topic": "맛집 · 새 단장", "place": "외도 한그릇", "urls": ["https://www.hotelrestaurant.co.kr/news/articleView.html?idxno=22680", "https://www.kdfnews.com/news/articleView.html?idxno=192375"]}, {"title": "지브리전 카페에 ‘캘시퍼 크림라떼’ 한정 판매", "topic": "맛집 · 카페", "place": "코리코카페 제주점", "urls": ["https://www.gamemeca.com/view.php?gid=1785948"]}, {"title": "동문시장에 6m 트리, 이틀간 크리스마스 마켓", "topic": "쇼핑 · 전통시장", "place": "제주동문재래시장", "urls": ["https://www.newsnjeju.com/news/articleView.html?idxno=307505", "https://www.headlinejeju.co.kr/news/articleView.html?idxno=604217"]}, {"title": "이상기후 농가 돕는 겨울채소 페스타, 3월까지", "topic": "쇼핑 · 제철 채소", "place": "", "urls": ["https://www.jejusori.net/news/articleView.html?idxno=509544"]}]}]}</script>
 <script id="cards-data" type="application/json">
 {
- "updated": "2026-12-22 06:30",
- "range": "12월 16일 ~ 12월 22일",
+ "updated": "2026-12-23 06:30",
+ "range": "12월 17일 ~ 12월 23일",
  "cards": [
   {
    "cover": true,
    "tag": "이번 주 제주",
-   "text": "도의회 일본 출장이 지진으로 미뤄졌고, 우박 피해 농가에 긴급 지원이 나왔어요. 옆으로 넘겨 보세요.",
+   "text": "성산 해맞이 600명 제한, 동문시장 성탄 마켓 소식이에요. 옆으로 넘겨 보세요.",
    "toc": [
-    "도의회 출장 연기",
-    "우박 지원",
-    "숙취운전",
-    "전기차 렌터카",
-    "천지연 트리",
+    "성산 해맞이",
+    "농민 천막농성",
+    "숨찬 브리핑",
+    "외도 한그릇",
+    "동문시장 마켓",
     "제철 음식"
    ]
   },
@@ -342,215 +342,228 @@ header h1 span { color: var(--accent); }
    ]
   },
   {
-   "tag": "지역 이슈",
+   "tag": "다가오는 일정",
    "hot": true,
-   "scene": "plane",
-   "date": "12월 20일 보도",
-   "title": "논란의 도의회 삿포로 출장, 지진으로 ‘연기’",
-   "text": "홋카이도 앞바다 규모 7.4 지진 뒤 후발 지진 주의정보가 나오자 22~25일 일정을 미뤘어요.",
+   "scene": "sunrise",
+   "date": "12월 31일~1월 1일",
+   "title": "성산일출봉 새해 해맞이, 미리 뽑힌 600명만 올라요",
+   "text": "제34회 성산일출축제가 열려요. 새해 첫날 등반은 사전 확정된 사람만 할 수 있어요.",
    "points": [
-    "의원 12명·직원 8명 등 20명 규모",
-    "일본, 7개 도·현에 후발 지진 주의정보",
-    "항공·숙박 위약금 문제 남아"
+    "누리집 선착순 550명, 22일 오후 1시 접수 시작",
+    "나머지 50명은 공식 인스타그램으로 선정",
+    "떡국 나눔·거리공연은 누구나 참여"
    ],
    "sources": [
     {
-     "name": "제주의소리",
-     "url": "https://www.jejusori.net/news/articleView.html?idxno=509481"
+     "name": "뉴스1",
+     "url": "https://www.news1.kr/local/jeju/6394782"
     },
     {
-     "name": "제주일보",
-     "url": "https://www.jejunews.com/news/articleView.html?idxno=2229550"
+     "name": "제주매일",
+     "url": "https://www.jejumaeil.net/news/articleView.html?idxno=408043"
     }
    ]
   },
   {
    "tag": "지역 이슈",
    "hot": true,
-   "scene": "hail",
-   "date": "12월 21일 보도",
-   "title": "우박 피해 농가에 긴급 예산 63억·특별융자 875억",
-   "text": "6일 서귀포 일대 우박으로 감귤·월동무 피해가 커지자 제주도가 특별 지원책을 내놨어요.",
+   "scene": "farmer-tent",
+   "date": "12월 22일 보도",
+   "title": "“융자 말고 소득 보전”, 도청 앞에 천막 친 농민들",
+   "text": "가뭄·우박·겨울장마 피해가 겹치자 농민들이 농성에 들어갔고, 도지사는 협의체를 제안했어요.",
    "points": [
-    "피해 면적 잠정 5,740ha",
-    "우박 맞은 노지감귤 1만5천 톤 시장격리",
-    "피해 신고는 24일까지 읍면동에"
+    "우박 감귤 시장격리 단가 kg당 210원에 반발",
+    "특별재난지역 선포·소득 보전 조례 요구",
+    "22일 저녁 면담, 도는 보완책 마련 약속"
    ],
    "sources": [
     {
+     "name": "제주일보",
+     "url": "https://www.jejunews.com/news/articleView.html?idxno=2229639"
+    },
+    {
      "name": "제주매일",
-     "url": "https://www.jejumaeil.net/news/articleView.html?idxno=407986"
+     "url": "https://www.jejumaeil.net/news/articleView.html?idxno=408037"
+    },
+    {
+     "name": "제주의소리",
+     "url": "https://www.jejusori.net/news/articleView.html?idxno=509551"
+    }
+   ]
+  },
+  {
+   "tag": "지역 이슈",
+   "scene": "rescue-heli",
+   "date": "12월 22일 보도",
+   "title": "제주항 들어오던 어선서 60대 선장 실종, 해경 수색",
+   "text": "22일 오전 6시께 조업을 마치고 돌아오던 17톤급 어선에서 선장이 보이지 않는다는 신고가 들어왔어요.",
+   "points": [
+    "경비함정 5척·헬기 1대 등 투입",
+    "남은 선원 5명과 배는 제주항에 입항",
+    "실종 시각과 경위는 조사 중"
+   ],
+   "sources": [
+    {
+     "name": "뉴스제주",
+     "url": "https://www.newsjeju.net/news/articleView.html?idxno=430184"
+    },
+    {
+     "name": "제주의소리",
+     "url": "https://www.jejusori.net/news/articleView.html?idxno=509538"
+    }
+   ]
+  },
+  {
+   "tag": "지역 이슈",
+   "scene": "underpass",
+   "date": "12월 22일 보도",
+   "title": "나랏땅 밑에 지하통로 낸 서귀포 신축 호텔",
+   "text": "호텔과 옆 건물을 잇는 통로를 허가 도면에 없이 국유지 아래에 만든 사실이 드러났어요.",
+   "points": [
+    "캠코, 원상회복 요청·불이행 시 계약 해지 방침",
+    "서귀포시, 시공사 등 건축법 위반 고발 예정",
+    "시행사 “몰랐다”, 원상복구 공사 중"
+   ],
+   "sources": [
+    {
+     "name": "제주의소리",
+     "url": "https://www.jejusori.net/news/articleView.html?idxno=509516"
     }
    ]
   },
   {
    "tag": "커뮤니티 화제",
-   "scene": "city",
-   "date": "12월 21일 보도",
-   "title": "“전날 마셨는데…” 출근길 숙취운전 1시간에 4명",
-   "text": "21일 아침 제주시 단속에서 전날 술이 덜 깬 운전자들이 잇따라 면허정지 수치로 걸렸어요.",
+   "hot": true,
+   "scene": "treadmill",
+   "date": "12월 22일 공개",
+   "title": "러닝머신 위에서 1분 브리핑, 제주도 ‘숨찬 브리핑’",
+   "text": "팀장급 이상 공무원이 달리면서 담당 정책을 설명하는 숏폼 시리즈가 시작됐어요.",
    "points": [
-    "11시간 지나도 0.066% 나온 사례",
-    "연말 특별단속 1월 31일까지 주야 불시",
-    "지난겨울 두 달간 346건 적발"
+    "모두 10편, 매주 유튜브·인스타그램 공개",
+    "끝나면 다음 출연 공무원을 지목",
+    "도민 체감평가 상위 정책 위주로 소개"
    ],
    "sources": [
     {
-     "name": "제주의소리",
-     "url": "https://www.jejusori.net/news/articleView.html?idxno=509491"
-    },
-    {
      "name": "뉴스제주",
-     "url": "https://www.newsjeju.net/news/articleView.html?idxno=430116"
-    },
-    {
-     "name": "제주매일",
-     "url": "https://www.jejumaeil.net/news/articleView.html?idxno=407984"
+     "url": "https://www.newsjeju.net/news/articleView.html?idxno=430198"
     }
    ]
   },
   {
    "tag": "관광 동향",
-   "scene": "road",
-   "date": "12월 21일 보도",
-   "title": "전기차 렌터카 써본 관광객 98.8% ‘만족’",
-   "text": "제주관광공사 캠페인 참여자 조사에서 만족도는 높았지만 비싼 대여료는 숙제로 남았어요.",
+   "scene": "convention",
+   "date": "12월 22일 보도",
+   "title": "제주 마이스업계, G20 정상회의 유치에 힘 모은다",
+   "text": "제주관광공사와 컨벤션센터·호텔·여행사 등이 모여 유치 지지와 협력 방안을 논의했어요.",
    "points": [
-    "1,700명에 2만 원 탐나는전·면세 쿠폰",
-    "93.2% “다음에도 전기차 고려”",
-    "중형 전기차 대여·보험료가 더 비싼 편"
+    "‘그린 MICE 얼라이언스’ 21일 정기회의",
+    "올해 4월 회원사 56곳으로 출범",
+    "2027년 지원제도 개선 의견도 수렴"
    ],
    "sources": [
     {
      "name": "제주의소리",
-     "url": "https://www.jejusori.net/news/articleView.html?idxno=509512"
+     "url": "https://www.jejusori.net/news/articleView.html?idxno=509550"
     }
    ]
   },
   {
-   "tag": "계절 · 날씨",
-   "scene": "snowy-hallasan",
-   "date": "12월 21일 보도",
-   "title": "22일 아침 3도까지 ‘뚝’, 성탄절 밤엔 비·눈",
-   "text": "이번 주 초 아침 기온이 낮고, 25일 늦은 밤부터 일부 지역에 비 소식이 있어요.",
+   "tag": "계절 · 자연",
+   "scene": "flowers",
+   "date": "12월 22일 촬영",
+   "title": "동짓날에 활짝, 제주대 캠퍼스 산철쭉",
+   "text": "밤이 가장 긴 동지에 제주대학교 교정에서 연분홍 산철쭉이 꽃을 피워 눈길을 끌었어요.",
    "points": [
-    "22일 아침 3~6도, 낮 11~12도",
-    "24일 대체로 맑다가 오후부터 흐려져요",
-    "25일 밤 중산간·산지는 비 또는 눈"
-   ],
-   "sources": [
-    {
-     "name": "제주의소리",
-     "url": "https://www.jejusori.net/news/articleView.html?idxno=509518"
-    }
-   ]
-  },
-  {
-   "tag": "인증샷 명소",
-   "scene": "xmas-tree",
-   "date": "12월 20일 보도",
-   "title": "천지연폭포에 3m 크리스마스 트리 포토존",
-   "text": "서귀포시가 연말연시를 맞아 천지연폭포에 빛나는 트리 포토존을 만들었어요.",
-   "points": [
-    "높이 3m, 조명·오너먼트 장식",
-    "매일 오후 5시 점등",
-    "연말 야간 산책 코스로 좋아요"
+    "제주시 제주대학교 캠퍼스",
+    "22일 연분홍 꽃이 활짝 핀 모습 포착"
    ],
    "sources": [
     {
      "name": "제주일보",
-     "url": "https://www.jejunews.com/news/articleView.html?idxno=2229551"
+     "url": "https://www.jejunews.com/news/articleView.html?idxno=2229613"
     }
    ]
   },
   {
-   "tag": "맛집 · 가성비",
+   "tag": "맛집 · 새 단장",
    "hot": true,
    "scene": "noodles",
-   "date": "12월 16일 갱신",
-   "title": "9천 원 이하 한 끼, 제주 착한가격업소",
-   "text": "고기국수·닭곰탕·순두부를 저렴하게 먹을 수 있는 착한가격업소를 정리했어요.",
+   "date": "12월 17일 재개장",
+   "title": "숭채만두 올린 고기국수, ‘외도 한그릇’ 새 출발",
+   "text": "호텔신라가 돕는 ‘맛있는 제주만들기’ 29호점이 약 4개월 준비 끝에 다시 문을 열었어요.",
    "points": [
-    "고기국수·닭곰탕 8,000원, 순두부 5,000원",
-    "탐나는전 결제 시 최대 15% 적립",
-    "재료 떨어지면 일찍 닫는 곳 많아요"
+    "돼지뼈 육수 고기국수에 구운 두부 고명",
+    "고사리해장국엔 메밀 수제비",
+    "제주 흑돼지 등심 돈가스도 새 메뉴"
    ],
    "sources": [
     {
-     "name": "제주닷컴",
-     "url": "https://www.jeju.com/blog/food-good-price-restaurants"
+     "name": "호텔앤레스토랑",
+     "url": "https://www.hotelrestaurant.co.kr/news/articleView.html?idxno=22680"
+    },
+    {
+     "name": "한국면세뉴스",
+     "url": "https://www.kdfnews.com/news/articleView.html?idxno=192375"
     }
    ]
   },
   {
-   "tag": "맛집 · 공항",
-   "scene": "plane",
-   "date": "12월 18일 갱신",
-   "title": "제주공항 4층 식당가, 해장국부터 마제소바까지",
-   "text": "비행기 타기 전 한 끼, 보안검색 전후로 문 여는 시간과 메뉴를 정리했어요.",
+   "tag": "맛집 · 카페",
+   "scene": "winter-latte",
+   "date": "12월 21일 보도",
+   "title": "지브리전 카페에 ‘캘시퍼 크림라떼’ 한정 판매",
+   "text": "제주 지브리 전시가 겨울 단장을 하면서 코리코카페 제주점도 시즌 메뉴를 내놨어요.",
    "points": [
-    "4층 식당 6곳, 보안검색 전",
-    "대춘해장국 07~20시, 몸국·내장탕",
-    "가장 일찍 여는 곳은 3층 잠바 05:30"
+    "카라멜 시나몬 크림라떼, 한정 판매",
+    "크리스마스 시즌 메뉴 5종·딸기 음료",
+    "전시장 매장엔 자수 맨투맨·캡모자"
    ],
    "sources": [
     {
-     "name": "제주닷컴",
-     "url": "https://www.jeju.com/blog/flight-jeju-airport-restaurants-smoking-room"
+     "name": "게임메카",
+     "url": "https://www.gamemeca.com/view.php?gid=1785948"
     }
    ]
   },
   {
-   "tag": "쇼핑 · 소품샵",
-   "scene": "shopping",
-   "date": "12월 20일 갱신",
-   "title": "공항·애월·서귀포·구좌, 권역별 소품샵 지도",
-   "text": "여행 동선에 맞춰 들르기 좋은 제주 소품샵을 지역별로 묶었어요.",
-   "points": [
-    "바이제주·제스토리, 10만 원 이상 무료 택배",
-    "한림페이보릿은 밤 10시까지",
-    "구좌 여름문구사는 수·일 휴무"
-   ],
-   "sources": [
-    {
-     "name": "제주닷컴",
-     "url": "https://www.jeju.com/blog/shop-gift-shops-by-area"
-    }
-   ]
-  },
-  {
-   "tag": "쇼핑 · 지역화폐",
-   "scene": "ledger",
-   "date": "12월 31일까지",
-   "title": "탐나는전 12월 캐시백, 최대 20만 원",
-   "text": "이번 달 탐나는전 적립 한도가 두 배로 늘었어요. 예산이 떨어지면 일찍 끝날 수 있어요.",
-   "points": [
-    "결제액 10%, 월 200만 원 결제까지",
-    "착한가격업소는 5% 추가 적립",
-    "충전만 하면 적립 안 돼요"
-   ],
-   "sources": [
-    {
-     "name": "제주닷컴",
-     "url": "https://www.jeju.com/blog/shop-tamnaneunjeon-cashback"
-    }
-   ]
-  },
-  {
-   "tag": "다가오는 일정",
-   "scene": "xmas-tree",
+   "tag": "쇼핑 · 전통시장",
+   "hot": true,
+   "scene": "xmas-market",
    "date": "12월 24~25일",
-   "title": "산타 소방관과 안전체험, ‘메리 세이프마스’",
-   "text": "제주안전체험관이 크리스마스 이틀 동안 특별행사를 열어요.",
+   "title": "동문시장에 6m 트리, 이틀간 크리스마스 마켓",
+   "text": "제주동문재래시장이 연말 감사 행사로 트리와 조명, 포토존을 꾸며요.",
    "points": [
-    "산타 복장 소방관과 안전체험(사전 예약)",
-    "포토존·전동 자동차 만들기",
-    "25일 마술쇼·풍선쇼"
+    "24일 낮 12~2시 선착순 떡국 나눔",
+    "24일 오후 3~5시 브라스밴드 캐럴",
+    "뱅쇼 시음·타로 체험, 조명은 31일까지"
+   ],
+   "sources": [
+    {
+     "name": "뉴스N제주",
+     "url": "https://www.newsnjeju.com/news/articleView.html?idxno=307505"
+    },
+    {
+     "name": "헤드라인제주",
+     "url": "https://www.headlinejeju.co.kr/news/articleView.html?idxno=604217"
+    }
+   ]
+  },
+  {
+   "tag": "쇼핑 · 제철 채소",
+   "scene": "winter-radish",
+   "date": "내년 3월까지",
+   "title": "이상기후 농가 돕는 겨울채소 페스타, 3월까지",
+   "text": "피해 농가의 판로를 넓히려고 ‘제주에서 왔수다’를 주제로 전국에서 판촉을 벌여요.",
+   "points": [
+    "판매 목표 20만 톤, 약 1,000억 원",
+    "전국 하나로마트에서 홍보·타임세일",
+    "이마트는 양배추 농가 응원 행사"
    ],
    "sources": [
     {
      "name": "제주의소리",
-     "url": "https://www.jejusori.net/news/articleView.html?idxno=509466"
+     "url": "https://www.jejusori.net/news/articleView.html?idxno=509544"
     }
    ]
   }
@@ -3039,6 +3052,96 @@ header h1 span { color: var(--accent); }
       for (let i = 0; i < 14; i++) { ctx.fillStyle = 'rgba(200,170,110,.8)'; ctx.beginPath(); ctx.arc(cx + (r() - .5) * s * 3, cy - r() * s * .6, 1.5 + r() * 2, 0, 7); ctx.fill(); }
       // small footprints / burrow holes
       [[.2, .85], [.8, .7], [.7, .9]].forEach(([x, y]) => { ctx.fillStyle = 'rgba(110,85,45,.6)'; ctx.beginPath(); ctx.ellipse(w * x, h * y, 6, 3, 0, 0, 7); ctx.fill(); });
+    },
+    'treadmill'(ctx, w, h, r) {
+      // an office worker in shirt and tie jogging on a treadmill, phone on a tripod filming
+      sky(ctx, w, h, ['#dfeaf0', '#f3efe4']);
+      ctx.fillStyle = '#c9b48e'; ctx.fillRect(0, h * .84, w, h * .16);
+      for (let i = 0; i < 4; i++) { ctx.fillStyle = '#a9cfe0'; ctx.fillRect(w * (.04 + i * .25), h * .1, w * .17, h * .34); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(w * (.04 + i * .25), h * .26, w * .17, 3); }
+      const x = w * .46, u = h / 100;
+      ctx.fillStyle = '#2b3440'; ctx.fillRect(x - 34 * u, 82 * u, 78 * u, 7 * u);
+      ctx.fillStyle = '#F58024'; ctx.fillRect(x - 34 * u, 87 * u, 78 * u, 2 * u);
+      ctx.strokeStyle = '#2b3440'; ctx.lineWidth = 4 * u; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x + 38 * u, 84 * u); ctx.lineTo(x + 44 * u, 44 * u); ctx.lineTo(x + 30 * u, 46 * u); ctx.stroke();
+      const line = (c, lw, p) => { ctx.strokeStyle = c; ctx.lineWidth = lw * u; ctx.beginPath(); p.forEach(([a, b], i) => i ? ctx.lineTo(x + a * u, b * u) : ctx.moveTo(x + a * u, b * u)); ctx.stroke(); };
+      line('#1d2a44', 6, [[0, 56], [-9, 67], [-22, 66]]);
+      line('#26365a', 6, [[0, 56], [12, 63], [9, 78]]);
+      line('#222222', 5, [[9, 80], [15, 80]]); line('#222222', 5, [[-23, 66], [-24, 61]]);
+      line('#e8eef2', 13, [[1, 52], [4, 34]]);
+      line('#f7fafb', 5, [[4, 33], [-7, 42], [3, 48]]); line('#f7fafb', 5, [[5, 33], [14, 42], [22, 35]]);
+      line('#d9622b', 2.5, [[7, 30], [9, 45]]);
+      ctx.fillStyle = '#e9b98f'; ctx.beginPath(); ctx.arc(x + 7 * u, 19 * u, 8 * u, 0, 7); ctx.fill();
+      ctx.fillStyle = '#2a211d'; ctx.beginPath(); ctx.arc(x + 6 * u, 16.5 * u, 8.5 * u, Math.PI * .95, Math.PI * 1.95); ctx.fill();
+      ctx.fillStyle = '#5bb0d8'; [[-8, 14], [-13, 22], [-7, 27]].forEach(([a, b]) => { ctx.beginPath(); ctx.ellipse(x + a * u, b * u, 1.6 * u, 2.6 * u, .6, 0, 7); ctx.fill(); });
+      ctx.strokeStyle = 'rgba(22,33,63,.35)'; ctx.lineWidth = 2 * u; [[40], [52], [62]].forEach(([b], i) => { ctx.beginPath(); ctx.moveTo(x - (52 + i * 6) * u, b * u); ctx.lineTo(x - (32 + i * 3) * u, b * u); ctx.stroke(); });
+      const t = w * .8; ctx.strokeStyle = '#3b4450'; ctx.lineWidth = 2.5 * u; [[-11], [0], [11]].forEach(([d]) => { ctx.beginPath(); ctx.moveTo(t, 56 * u); ctx.lineTo(t + d * u, 88 * u); ctx.stroke(); });
+      ctx.fillStyle = '#16213F'; ctx.fillRect(t - 9 * u, 26 * u, 18 * u, 32 * u); ctx.fillStyle = '#8fd0e6'; ctx.fillRect(t - 7 * u, 29 * u, 14 * u, 26 * u);
+      ctx.fillStyle = '#e2483d'; ctx.beginPath(); ctx.arc(t, 34 * u, 2.4 * u, 0, 7); ctx.fill();
+    },
+    'underpass'(ctx, w, h, r) {
+      // cutaway: two buildings joined by a tunnel dug under a strip of land
+      sky(ctx, w, h, ['#9cc6dc', '#e6f0ee']); cloud(ctx, w * .45, h * .14, h * .07, .8);
+      ctx.fillStyle = '#8a6a48'; ctx.fillRect(0, h * .52, w, h * .48);
+      ctx.fillStyle = '#6f5236'; ctx.fillRect(0, h * .78, w, h * .22);
+      for (let i = 0; i < 40; i++) { ctx.fillStyle = 'rgba(50,34,20,' + (.15 + r() * .3) + ')'; ctx.beginPath(); ctx.ellipse(r() * w, h * (.57 + r() * .42), 2 + r() * 5, 1.5 + r() * 3, 0, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#6fa05c'; ctx.fillRect(0, h * .5, w, h * .045);
+      const b = (x, y, ww, c, cols, rows) => { ctx.fillStyle = c; ctx.fillRect(x, y, ww, h * .5 - y); ctx.fillStyle = '#4d6b80'; for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) ctx.fillRect(x + ww * (.1 + i * .84 / cols), y + (h * .5 - y) * (.12 + j * .84 / rows), ww * .5 / cols, (h * .5 - y) * .4 / rows); };
+      b(w * .06, h * .08, w * .26, '#e9e2d2', 5, 4); b(w * .7, h * .22, w * .22, '#d8cdb8', 4, 2);
+      ctx.fillStyle = '#b9bcbd'; ctx.fillRect(w * .1, h * .545, w * .18, h * .33); ctx.fillRect(w * .73, h * .545, w * .16, h * .33); ctx.fillRect(w * .26, h * .63, w * .5, h * .245);
+      ctx.fillStyle = '#39424c'; ctx.fillRect(w * .12, h * .58, w * .14, h * .25); ctx.fillRect(w * .75, h * .58, w * .12, h * .25); ctx.fillRect(w * .25, h * .67, w * .52, h * .16);
+      ctx.fillStyle = '#ffd97a'; for (let i = 0; i < 6; i++) { ctx.fillRect(w * (.3 + i * .08), h * .68, w * .025, h * .018); }
+      ctx.strokeStyle = '#d8402f'; ctx.lineWidth = Math.max(2, h * .02); ctx.setLineDash([8, 6]); [[.38], [.62]].forEach(([x]) => { ctx.beginPath(); ctx.moveTo(w * x, h * .4); ctx.lineTo(w * x, h * .92); ctx.stroke(); }); ctx.setLineDash([]);
+      ctx.fillStyle = '#F58024'; ctx.beginPath(); ctx.moveTo(w * .5, h * .27); ctx.lineTo(w * .5 + h * .12, h * .49); ctx.lineTo(w * .5 - h * .12, h * .49); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillRect(w * .5 - h * .012, h * .34, h * .024, h * .08); ctx.fillRect(w * .5 - h * .012, h * .44, h * .024, h * .024);
+    },
+    'farmer-tent'(ctx, w, h, r) {
+      // sit-in tent, a tractor and spilled tangerines in front of a public office
+      sky(ctx, w, h, ['#8d9fae', '#cdd5d6']);
+      ctx.fillStyle = '#d9d5ca'; ctx.fillRect(w * .1, h * .14, w * .8, h * .5);
+      ctx.fillStyle = '#6d8494'; for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) ctx.fillRect(w * (.13 + i * .064), h * (.2 + j * .2), w * .035, h * .11);
+      ctx.fillStyle = '#7b8386'; ctx.fillRect(0, h * .64, w, h * .36);
+      const tx = w * .3, tw = w * .3;
+      ctx.fillStyle = '#2f6f8f'; ctx.beginPath(); ctx.moveTo(tx - tw * .5, h * .52); ctx.lineTo(tx, h * .24); ctx.lineTo(tx + tw * .5, h * .52); ctx.fill();
+      ctx.fillStyle = '#3d86aa'; ctx.fillRect(tx - tw * .46, h * .52, tw * .92, h * .32); ctx.fillStyle = '#1b3646'; ctx.beginPath(); ctx.moveTo(tx, h * .54); ctx.lineTo(tx + tw * .15, h * .84); ctx.lineTo(tx - tw * .15, h * .84); ctx.fill();
+      const x = w * .7, u = h / 100;
+      ctx.fillStyle = '#c93f2c'; ctx.fillRect(x - 6 * u, 50 * u, 44 * u, 18 * u); ctx.fillRect(x - 26 * u, 56 * u, 24 * u, 14 * u);
+      ctx.strokeStyle = '#3a2f2a'; ctx.lineWidth = 3 * u; ctx.strokeRect(x - 26 * u, 28 * u, 24 * u, 28 * u); ctx.fillStyle = '#8f2c20'; ctx.fillRect(x - 30 * u, 25 * u, 32 * u, 5 * u);
+      ctx.fillStyle = '#3a3a3a'; ctx.fillRect(x + 22 * u, 34 * u, 3.5 * u, 17 * u);
+      [[-15, 70, 17], [30, 76, 11]].forEach(([a, b, s]) => { ctx.fillStyle = '#25282b'; ctx.beginPath(); ctx.arc(x + a * u, b * u, s * u, 0, 7); ctx.fill(); ctx.fillStyle = '#e2b13c'; ctx.beginPath(); ctx.arc(x + a * u, b * u, s * .45 * u, 0, 7); ctx.fill(); });
+      for (let i = 0; i < 26; i++) { ctx.fillStyle = i % 3 ? '#F58024' : '#d9691a'; ctx.beginPath(); ctx.arc(w * (.44 + r() * .16), h * (.8 + r() * .14), 3.2 * u, 0, 7); ctx.fill(); }
+    },
+    'winter-latte'(ctx, w, h, r) {
+      // a cream latte on a cafe table by a snowy window
+      sky(ctx, w, h, ['#5b3f30', '#7a5641']);
+      ctx.fillStyle = '#2f4a66'; ctx.fillRect(w * .06, h * .08, w * .88, h * .58);
+      hills(ctx, w, h * .66, h * .5, h * .06, '#e6eef3', r, 5);
+      ctx.fillStyle = '#7a5641'; ctx.fillRect(0, 0, w * .06, h); ctx.fillRect(w * .94, 0, w * .06, h);
+      ctx.fillStyle = '#2f6b4b'; [[.17, .3], [.27, .22], [.78, .26], [.87, .18]].forEach(([x, s]) => { ctx.beginPath(); ctx.moveTo(w * x, h * (.6 - s)); ctx.lineTo(w * x + h * s * .45, h * .62); ctx.lineTo(w * x - h * s * .45, h * .62); ctx.fill(); });
+      for (let i = 0; i < 60; i++) { ctx.fillStyle = 'rgba(255,255,255,' + (.4 + r() * .6) + ')'; ctx.beginPath(); ctx.arc(w * (.07 + r() * .86), h * (.1 + r() * .53), 1 + r() * 2, 0, 7); ctx.fill(); }
+      ctx.strokeStyle = '#4a3225'; ctx.lineWidth = h * .035; ctx.strokeRect(w * .06, h * .08, w * .88, h * .58); ctx.beginPath(); ctx.moveTo(w * .34, h * .08); ctx.lineTo(w * .34, h * .66); ctx.moveTo(w * .66, h * .08); ctx.lineTo(w * .66, h * .66); ctx.stroke();
+      ctx.fillStyle = '#c08a55'; ctx.fillRect(0, h * .76, w, h * .24); ctx.fillStyle = '#d9a56c'; ctx.fillRect(0, h * .76, w, h * .03);
+      const x = w * .5, u = h / 100;
+      ctx.fillStyle = '#f3ead9'; ctx.beginPath(); ctx.ellipse(x, 88 * u, 34 * u, 6 * u, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#f7f1e4'; ctx.lineWidth = 5 * u; ctx.beginPath(); ctx.arc(x + 23 * u, 66 * u, 9 * u, -1.4, 1.5); ctx.stroke();
+      ctx.fillStyle = '#fbf6ea'; ctx.beginPath(); ctx.moveTo(x - 23 * u, 50 * u); ctx.lineTo(x + 23 * u, 50 * u); ctx.quadraticCurveTo(x + 22 * u, 86 * u, x + 10 * u, 87 * u); ctx.lineTo(x - 10 * u, 87 * u); ctx.quadraticCurveTo(x - 22 * u, 86 * u, x - 23 * u, 50 * u); ctx.fill();
+      ctx.fillStyle = '#fffdf6'; [[-13, 47, 10], [13, 47, 10], [0, 43, 13], [-3, 33, 8]].forEach(([a, b, s]) => { ctx.beginPath(); ctx.arc(x + a * u, b * u, s * u, 0, 7); ctx.fill(); });
+      ctx.strokeStyle = '#c4722c'; ctx.lineWidth = 2.2 * u; ctx.beginPath(); ctx.moveTo(x - 17 * u, 43 * u); ctx.lineTo(x - 7 * u, 36 * u); ctx.lineTo(x - 2 * u, 45 * u); ctx.lineTo(x + 7 * u, 36 * u); ctx.lineTo(x + 16 * u, 45 * u); ctx.stroke();
+      ctx.lineWidth = 4 * u; ctx.strokeStyle = '#8a4b22'; ctx.beginPath(); ctx.moveTo(x + 8 * u, 38 * u); ctx.lineTo(x + 20 * u, 18 * u); ctx.stroke();
+    },
+    'convention'(ctx, w, h, r) {
+      // a convention stage with a globe on screen, a lectern and rows of seats
+      sky(ctx, w, h, ['#14233f', '#22385f']);
+      ctx.fillStyle = 'rgba(255,240,200,.10)'; [[.2, .4], [.8, .6]].forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(w * a, 0); ctx.lineTo(w * (b - .14), h * .72); ctx.lineTo(w * (b + .14), h * .72); ctx.fill(); });
+      ctx.fillStyle = '#d9ecf3'; ctx.fillRect(w * .28, h * .08, w * .44, h * .5);
+      const x = w * .5, y = h * .33, s = h * .19;
+      ctx.fillStyle = '#2f8fb5'; ctx.beginPath(); ctx.arc(x, y, s, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1.5; [1, .45].forEach(k => { ctx.beginPath(); ctx.ellipse(x, y, s * k, s, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x, y, s, s * k * .5, 0, 0, 7); ctx.stroke(); });
+      ctx.fillStyle = '#F58024'; [[.33], [.63]].forEach(([a]) => { for (let i = 0; i < 3; i++) ctx.fillRect(w * a, h * (.2 + i * .1), w * .045, h * .035); });
+      ctx.fillStyle = '#8a5f3c'; ctx.fillRect(0, h * .62, w, h * .12);
+      ctx.fillStyle = '#5e3d25'; ctx.fillRect(w * .185, h * .42, w * .05, h * .22); ctx.fillStyle = '#e9b98f'; ctx.beginPath(); ctx.arc(w * .21, h * .3, h * .05, 0, 7); ctx.fill(); ctx.fillStyle = '#30435f'; ctx.fillRect(w * .19, h * .35, w * .04, h * .08);
+      const cols = ['#c94f3d', '#3f7a8c', '#e0b04a', '#5d8a5a'];
+      for (let i = 0; i < 9; i++) { ctx.fillStyle = cols[i % 4]; const px = w * (.76 + (i % 9) * .022); ctx.fillRect(px, h * .34, w * .016, h * .1); ctx.fillStyle = '#c9ced2'; ctx.fillRect(px, h * .32, 1.5, h * .31); }
+      for (let j = 0; j < 2; j++) for (let i = 0; i < 16; i++) { const px = w * ((i + (j ? .5 : 0)) / 15), py = h * (.82 + j * .13); ctx.fillStyle = j ? '#0b1528' : '#101d36'; ctx.beginPath(); ctx.arc(px, py, h * .05, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(px, py + h * .13, h * .09, h * .1, 0, 0, 7); ctx.fill(); }
     },
     sea(ctx, w, h, r) {
       sky(ctx, w, h, ['#5aa7c9', '#bfe3ee']);
