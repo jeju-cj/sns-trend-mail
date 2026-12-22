@@ -1,0 +1,972 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>식품 트렌드 카드뉴스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one horizontal swipe track of 4:5 cards (card-news format), counter + dots + arrows below. Cards carry painted Jeju scenes; page chrome follows the viewer's theme. */
+:root {
+  --bg: #f1efe9;
+  --fg: #1d2224;
+  --muted: #5d6669;
+  --line: #d6d2c8;
+  --chip: #ffffff;
+  --accent: #e8772e;      /* 감귤 */
+  --sea: #1f6f78;         /* 포인트 청록 */
+  --card-ink: #ffffff;
+  --font-display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15191a; --fg: #ecebe6; --muted: #9aa3a5; --line: #2c3335; --chip: #202628;
+    --accent: #f08a42; --sea: #4fb0b8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15191a; --fg: #ecebe6; --muted: #9aa3a5; --line: #2c3335; --chip: #202628;
+  --accent: #f08a42; --sea: #4fb0b8; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); padding-inline: 16px; padding-block: 20px 32px; }
+.wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+header h1 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; margin: 0; letter-spacing: .01em; }
+header h1 span { color: var(--accent); }
+.meta { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); text-align: right; line-height: 1.5; }
+
+.track {
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  border-radius: 18px;
+}
+.track::-webkit-scrollbar { display: none; }
+.card {
+  position: relative; flex: 0 0 100%; aspect-ratio: 4 / 5; max-width: 100%;
+  scroll-snap-align: center; border-radius: 18px; overflow: hidden; color: var(--card-ink);
+  background: #22303a; isolation: isolate;
+}
+.card canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(8,12,14,.4) 0%, rgba(8,12,14,0) 18%, rgba(8,12,14,.55) 31%, rgba(8,12,14,.86) 50%, rgba(8,12,14,.94) 100%);
+}
+.inner { position: absolute; inset: 0; padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tag {
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em; padding: 5px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.25);
+}
+.tag.hot { background: #e8772e; border-color: #e8772e; }
+.num { font-family: var(--font-mono); font-size: .74rem; opacity: .85; }
+.body { margin-top: auto; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.date { font-family: var(--font-mono); font-size: .72rem; color: #ffc48f; letter-spacing: .04em; }
+.card h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.45rem, 6.4vw, 1.95rem); line-height: 1.22; margin: 0; text-wrap: balance; word-break: keep-all; }
+.card p { margin: 0; font-size: .9rem; line-height: 1.6; color: rgba(255,255,255,.88); word-break: keep-all; }
+.card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.card li { font-size: .84rem; line-height: 1.5; padding-left: 14px; position: relative; color: rgba(255,255,255,.92); word-break: keep-all; }
+.card li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #f5a35c; }
+.src { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: .7rem; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.18); }
+.src a { color: rgba(255,255,255,.75); text-decoration: none; }
+.src a:hover, .src a:focus-visible { color: #fff; text-decoration: underline; }
+.cover .body h2 { font-size: clamp(2rem, 9vw, 2.7rem); }
+.cover .lede { font-size: .95rem; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; }
+.toc span { font-size: .72rem; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2); }
+
+.ctrl { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ctrl button {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--chip); color: var(--fg);
+  font-size: 1.1rem; cursor: pointer; display: grid; place-items: center; flex: 0 0 auto;
+}
+.ctrl button:hover { border-color: var(--accent); color: var(--accent); }
+.ctrl button:focus-visible, .dots button:focus-visible, .src a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ctrl button:disabled { opacity: .35; cursor: default; border-color: var(--line); color: var(--fg); }
+.mid { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.counter { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.counter b { color: var(--fg); }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.dots button { width: 8px; height: 8px; padding: 0; border-radius: 999px; border: 0; background: var(--line); cursor: pointer; transition: width .2s, background .2s; }
+.dots button[aria-current="true"] { width: 22px; background: var(--accent); }
+.note { font-size: .76rem; color: var(--muted); line-height: 1.6; margin: 0; }
+.inner { overflow-y: auto; scrollbar-width: none; }
+.inner::-webkit-scrollbar { display: none; }
+@media (max-width: 400px) {
+  .inner { padding: 16px 16px 18px; gap: 8px; }
+  .body { gap: 7px; }
+  .card p { font-size: .82rem; line-height: 1.5; }
+  .card li { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } .dots button { transition: none; } }
+/* 영상 썸네일(thumbs 필드가 있을 때): 첫 썸네일을 흐리게 깔아 배경 분위기를 만들고, 또렷한 세로 썸네일 1~3장을 카드 윗부분에 나란히 세운다 */
+.card .thumb-bg { position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover; z-index: -2; filter: blur(18px) saturate(1.1) brightness(.6); display: block; }
+.card .posters { flex: 1 1 0; min-height: 0; max-height: 46%; display: flex; justify-content: center; align-items: stretch; gap: 10px; padding-block: 4px 2px; }
+.card .posters a { position: relative; height: 100%; max-width: 31%; aspect-ratio: 9 / 16; display: block; border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(255,255,255,.45); box-shadow: 0 6px 18px rgba(0,0,0,.4); background: #22303a; -webkit-tap-highlight-color: transparent; }
+.card .posters img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .posters a::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: rgba(8,12,14,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M12 9.5v11l9-5.5z' fill='white'/%3E%3C/svg%3E") center/100% no-repeat; border: 1px solid rgba(255,255,255,.4); }
+.card .posters a:hover { border-color: #fff; }
+@media (max-width: 400px) { .card.has-thumbs .body > p { display: none; } }
+.card .posters { min-height: 84px; }
+.card .posters a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* seasonal table card: content sits at the top over a darker veil */
+.card.table-card::after { background: linear-gradient(180deg, rgba(8,12,14,.62) 0%, rgba(8,12,14,.2) 45%, rgba(8,12,14,.55) 100%); }
+.table-card .season { background: rgba(8,12,14,.58); border-radius: 10px; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.table-card .season th { padding-top: 7px; }
+.table-card .src { background: rgba(8,12,14,.5); border-radius: 8px; padding: 6px 8px; border-top: 0; }
+.table-card .body { margin-top: 2px; gap: 8px; }
+.table-card h2 { font-size: clamp(1.3rem, 5.6vw, 1.7rem); }
+.table-card p { font-size: .8rem; }
+.season { width: 100%; border-collapse: collapse; font-size: .74rem; line-height: 1.35; table-layout: fixed; }
+.season th { text-align: left; font-weight: 700; font-size: .66rem; letter-spacing: .06em; color: #ffc48f; padding: 0 6px 5px; border-bottom: 1px solid rgba(255,255,255,.3); }
+.season td { padding: 6px 7px; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,.12); word-break: keep-all; color: rgba(255,255,255,.9); }
+.season td:first-child { font-weight: 700; color: #fff; }
+.season th:nth-child(1) { width: 40%; }
+.season .grp { margin-right: 3px; vertical-align: 1px; }
+.table-card .body > p { display: none; }
+.season .grp { display: inline-block; font-size: .64rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,.14); }
+.season .grp.g-fish { background: rgba(79,176,184,.35); } .season .grp.g-fruit { background: rgba(232,119,46,.45); } .season .grp.g-farm { background: rgba(106,168,79,.4); }
+@media (max-width: 400px) { .season { font-size: .68rem; } .season td { padding: 4px 4px; } }
+/* 급상승 검색어 카드 (keywords 필드가 있을 때): 순위·키워드·증가율 막대 표 + 영업 포인트 한 줄 */
+.kw { display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.2); }
+.kw-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) 72px 54px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: .84rem; }
+.kw-rank { font-family: var(--font-mono); font-size: .72rem; color: #ffc48f; }
+.kw-word { font-weight: 700; color: #fff; word-break: keep-all; line-height: 1.3; }
+.kw-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.16); overflow: hidden; }
+.kw-bar i { display: block; height: 100%; border-radius: 3px; background: #f5a35c; }
+.kw-pct { font-family: var(--font-mono); font-size: .74rem; color: #9fe0b2; text-align: right; }
+.kw-note { font-size: .78rem; line-height: 1.55; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.12); color: rgba(255,255,255,.92); word-break: keep-all; }
+@media (max-width: 400px) { .kw-row { grid-template-columns: 16px minmax(0, 1fr) 50px 48px; gap: 6px; padding: 5px 0; font-size: .78rem; } .kw-note { font-size: .74rem; padding: 6px 8px; } .card.has-kw .body > p { display: none; } }
+/* 급상승 카드: 어두운 단색 배경 + 초록 포인트 */
+.card.has-kw { background:#16211f; }
+.card.has-kw canvas, .card.has-kw::after { display:none; }
+.card.has-kw .tag { background:#2F7A4F; border-color:#3f9a64; color:#fff; backdrop-filter:none; }
+.card.has-kw .tag.hot { background:#2F7A4F; border-color:#3f9a64; }
+.card.has-kw .top { padding-bottom:9px; border-bottom:3px double rgba(143,224,170,.55); }
+.card.has-kw .body { margin-top:6px; gap:9px; }
+.card.has-kw .date { color:#9fe0b2; }
+.card.has-kw h2 { font-weight:900; font-family:'Noto Sans KR',var(--font-display),sans-serif; font-size:clamp(1.5rem,7vw,2rem); }
+.card.has-kw .kw { border-top:2px solid rgba(255,255,255,.7); }
+.card.has-kw .kw-row { padding:8px 0; }
+.card.has-kw .kw-rank { color:#9fe0b2; font-weight:700; font-size:.9rem; }
+.card.has-kw .kw-bar { background:rgba(255,255,255,.14); }
+.card.has-kw .kw-bar i { background:#4fb06f; }
+.card.has-kw .kw-pct { color:#9fe0b2; font-weight:700; }
+.card.has-kw .kw-note { border-left:3px solid #4fb06f; border-radius:6px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>SNS 식품 <span>트렌드</span> 뉴스</h1>
+    <div class="meta" id="meta"></div>
+  </header>
+  <div class="track" id="track" tabindex="0" aria-label="카드뉴스, 좌우로 넘겨 보세요"></div>
+  <div class="ctrl">
+    <button id="prev" aria-label="이전 카드">←</button>
+    <div class="mid">
+      <div class="counter" id="counter"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <button id="next" aria-label="다음 카드">→</button>
+  </div>
+  <p class="note">식품·유통 뉴스와 SNS 화제를 모아 정리합니다. 카드마다 기사·게시물 날짜와 출처 링크를 달았고, 확인하지 못한 것은 확인하지 못했다고 적었어요. 배경은 각 소식의 주제를 그린 일러스트입니다.</p>
+</div>
+
+<!--
+  DATA BLOCK — the scheduled update replaces only the JSON inside this script tag.
+  scene options (pick the one that matches the card topic):
+    noodles (라면·면·표지), price (원가·가격), dessert (디저트·떡·빵), store (편의점·마트·유통),
+    frozen (냉동·만두·핫도그), phone (SNS 영상·릴스·틱톡·쇼츠), sauce (소스·양념·장류),
+    pack (신제품·리뉴얼·경쟁사), rice (햇반·밥·CJ 브랜드), cafe (카페·음료·가을 메뉴), chart (시장 숫자·수출),
+    health (건강식·단백질·저당·닭가슴살), winter (겨울 간식·군고구마·붕어빵·어묵),
+    kimchi (김치·반찬·장독), steambun (호빵·찐빵·만두 찜기),
+    strawberry (딸기·딸기 디저트·겨울 과일), grape (포도·샤인머스캣·과일 수출),
+    egg (달걀·계란값·유제품), fish (생선·생선구이·수산 간편식)
+  card fields: tag, hot(bool), scene, date, title, text, points[], sources[{name,url}]; first card has cover:true (with toc[])
+  thumbs (선택, 영상 카드만): ["thumbs/yt-<videoId>.jpg", …] 최대 3개. 있으면 scene 그림 대신 흐린 썸네일 배경과 세로 썸네일들이 그려진다. publish의 files로 함께 올린 파일만 쓴다.
+    각 썸네일을 누르면 원본 영상이 열린다: 파일명의 영상 ID가 들어간 sources URL로 연결되므로, 썸네일을 넣은 영상은 sources에 그 영상 URL을 꼭 넣는다.
+  keywords (선택, 급상승 검색어 카드만): [{"word":"키워드","growth":310}, …] 최대 5개(growth는 7일 증가율 %, 숫자). note는 영업 포인트 한 줄(선택). 있으면 순위·키워드·증가율 막대 표로 그려진다. tag는 "급상승 검색어", scene은 chart.
+-->
+<script id="cards-data" type="application/json">
+{
+ "updated": "2026-12-21 06:30",
+ "range": "자료 기준 12월 21일",
+ "cards": [
+  {
+   "cover": true,
+   "scene": "noodles",
+   "tag": "업데이트 : 매주 월, 목",
+   "title": "채소값 급등, 조미김 '김국' 열풍",
+   "text": "채소값, 김국·컵라면 숏폼, 머랭롤 경쟁, 성탄 케이크, 라면 행사, 경쟁사 신제품, 비비고 국물요리를 모았어요. 옆으로 넘겨 보세요.",
+   "toc": [
+    "채소값 급등",
+    "틱톡: 조미김 '김국'",
+    "릴스: 불닭탕면·쪽파라면",
+    "머랭롤 2라운드",
+    "성탄 케이크 완판",
+    "이마트 라면 33%",
+    "오뚜기·풀무원·대상",
+    "비비고 국물 인스타 3.6배",
+    "간편식 '비용 절감' 38.5%"
+   ]
+  },
+  {
+   "tag": "원가·가격",
+   "hot": true,
+   "scene": "price",
+   "date": "12월 17일 보도",
+   "title": "깻잎 134%·상추 124%↑, 일조량 부족에 채소값 급등",
+   "text": "일조량이 줄어 시설채소 생육이 늦어지면서 쌈채소 값이 한 주 만에 크게 뛰었어요.",
+   "points": [
+    "깻잎 1kg 16,174원(전주比 134.2%↑), 상추 8,472원(124%↑), 12/16 기준",
+    "거래 상위 22개 농산물 중 16개 상승, 농산물가격지수 6.7%↑",
+    "지난달 하순 출하량 상추 11.1%, 깻잎 12.7% 감소(전년比)"
+   ],
+   "sources": [
+    {
+     "name": "한국경제 12/17",
+     "url": "https://www.hankyung.com/article/202612176674i"
+    }
+   ]
+  },
+  {
+   "tag": "틱톡",
+   "hot": true,
+   "scene": "phone",
+   "date": "12월 21일 vidIQ 기준",
+   "title": "틱톡: 조미김 넣어 끓이는 '김국' 37만 뷰",
+   "text": "조미김을 국에 통째로 넣는 초간단 김국 레시피가 숏폼에서 잇따라 퍼지고 있어요.",
+   "points": [
+    "계란김국 레시피 37.2만 회, 평소 15.0배(12/16)",
+    "조미김 2봉 김국 레시피 19.5만 회, 평소 5.7배(12/15)",
+    "재료: 조미김 3~4봉·달걀·대파·멸치육수"
+   ],
+   "sources": [
+    {
+     "name": "틱톡: 계란김국",
+     "url": "https://www.tiktok.com/@yummyyumtv/video/7719918950984781064"
+    },
+    {
+     "name": "틱톡: 김국",
+     "url": "https://www.tiktok.com/@bing_ol_/video/7719498545748790529"
+    },
+    {
+     "name": "vidIQ 데이터",
+     "url": "https://vidiq.com"
+    }
+   ]
+  },
+  {
+   "tag": "인스타 릴스",
+   "hot": true,
+   "scene": "phone",
+   "date": "12월 21일 vidIQ 기준",
+   "title": "릴스: 불닭탕면 치즈 조합 79만 뷰, 쪽파라면 8.8배",
+   "text": "컵라면에 우동사리·치즈를 더하는 조합과 쪽파를 듬뿍 올린 라면이 크게 퍼졌어요.",
+   "points": [
+    "불닭탕면+우동사리·어묵·치즈 조합 79.4만 회, 평소 8.3배(12/17)",
+    "끓이면서 먹는 '쪽파라면' 43.9만 회, 평소 8.8배(12/19)",
+    "불닭 소스 추가 후 치즈가 녹을 때까지 전자레인지 조리"
+   ],
+   "thumbs": [
+    "thumbs/ig-DhDHOuNyFf2.jpg",
+    "thumbs/ig-DhHJHV2Sb5B.jpg"
+   ],
+   "sources": [
+    {
+     "name": "릴스: 불닭탕면 조합",
+     "url": "https://www.instagram.com/reel/DhDHOuNyFf2/"
+    },
+    {
+     "name": "릴스: 쪽파라면",
+     "url": "https://www.instagram.com/reel/DhHJHV2Sb5B/"
+    },
+    {
+     "name": "vidIQ 데이터",
+     "url": "https://vidiq.com"
+    }
+   ]
+  },
+  {
+   "tag": "편의점 신상",
+   "hot": true,
+   "scene": "store",
+   "date": "12월 18일 보도",
+   "title": "머랭롤 2라운드, 세븐일레븐 22일 선판매",
+   "text": "CU가 17일 머랭롤을 먼저 내놓았고 세븐일레븐이 뒤따르며 편의점 디저트 속도전이 이어져요.",
+   "points": [
+    "세븐일레븐 머랭롤 22일 선판매, 30일 정식 판매 예정",
+    "올해 유행 디저트 5종 중 4종은 CU가 가장 먼저 출시",
+    "CU 디저트 매출 2025년 62.3%↑, 올해 1~11월 43.2%↑"
+   ],
+   "sources": [
+    {
+     "name": "지디넷코리아 12/18",
+     "url": "https://zdnet.co.kr/view/?no=20261218164551"
+    }
+   ]
+  },
+  {
+   "tag": "시즌 메뉴",
+   "scene": "dessert",
+   "date": "12월 19일 보도",
+   "title": "1만원대 미니 케이크 완판, 성탄 아이스크림 케이크 경쟁",
+   "text": "작은 크기의 크리스마스 케이크와 아이스크림 케이크가 연말 시즌 메뉴로 인기예요.",
+   "points": [
+    "벤슨 1만원대 '쁘띠 케이크' 3종, 예약 중 완판해 추가 생산",
+    "배스킨라빈스 성탄 케이크 24종, 예약 1위 '팡팡! 홀리데이'",
+    "하겐다즈 '미니블랑' 24,900원, 스타벅스 첫 아이스크림 케이크"
+   ],
+   "sources": [
+    {
+     "name": "세계일보 12/19",
+     "url": "https://www.segye.com/newsView/20261219502290"
+    }
+   ]
+  },
+  {
+   "tag": "마트 행사",
+   "scene": "noodles",
+   "date": "12월 16일 보도",
+   "title": "이마트 창립 33주년, 라면 5개 테마관 최대 33% 할인",
+   "text": "17~23일 고객감사제에서 라면을 테마관으로 묶어 할인하고 스탬프 경품을 걸었어요.",
+   "points": [
+    "인기·갓 만든·단독·매운·해물 라면 5개 테마 구역",
+    "구역별 구매 시 앱 스탬프 최대 2개, 약 7,000명 추첨",
+    "삼겹살·한우 40%(신세계포인트 적립 시), 딸기 20% 할인"
+   ],
+   "sources": [
+    {
+     "name": "헤럴드경제 12/16",
+     "url": "https://biz.heraldcorp.com/article/10970761"
+    }
+   ]
+  },
+  {
+   "tag": "경쟁사 신제품",
+   "scene": "pack",
+   "date": "12월 17·18일 보도",
+   "title": "오뚜기 글루텐프리 스프, 풀무원 '본격', 청정원 소스 새 옷",
+   "text": "건강 콘셉트 즉석스프와 외식 수준 간편식, 소스 리뉴얼이 이어졌어요.",
+   "points": [
+    "오뚜기 '비밀' 상온 즉석스프 2종, 쌀가루 사용·양송이 함량 55%↑",
+    "풀무원 '본격' 떡볶이·우동·볶음밥, 우동은 8단 제면 공법",
+    "대상 청정원 파스타 소스 12년 만에 새 패키지, 2종 신규"
+   ],
+   "sources": [
+    {
+     "name": "위클리오늘 12/18",
+     "url": "http://www.weeklytoday.com/news/articleView.html?idxno=806065"
+    },
+    {
+     "name": "푸드투데이 12/17",
+     "url": "https://www.foodtoday.or.kr/news/article.html?no=210713"
+    }
+   ]
+  },
+  {
+   "tag": "CJ제일제당",
+   "hot": true,
+   "scene": "rice",
+   "date": "12월 18·20일 보도",
+   "title": "비비고 국물요리 인스타 3.6배, 햇반 30주년 생일파티",
+   "text": "겨울 들어 비비고 곰탕·육수 후기가 늘었고, 햇반은 컬리푸드페스타에서 30주년 부스를 열었어요.",
+   "points": [
+    "12/1~19 비비고 국물요리 게시물 887건, 전년比 34.2%↑",
+    "인스타그램 3.6배·블로그 77.1%↑, 연관어 곰탕·육수",
+    "컬리푸드페스타(12/17~20) '햇반의 30번째 생일파티' 부스"
+   ],
+   "sources": [
+    {
+     "name": "빅데이터뉴스 12/20",
+     "url": "https://www.thebigdata.co.kr/view.php?ud=202612201548466079d0a8833aad_23"
+    },
+    {
+     "name": "뉴스핌 12/18",
+     "url": "https://www.newspim.com/news/view/20261218000145"
+    }
+   ]
+  },
+  {
+   "tag": "시장 숫자",
+   "scene": "chart",
+   "date": "12월 11일 발표",
+   "title": "간편식 사는 이유 1위 '비용 절감' 38.5%",
+   "text": "농촌경제연구원 식품소비행태조사에서 아껴 쓰는 방식의 변화가 보였어요.",
+   "points": [
+    "실질 식료품 구매액 2.0% 감소(명목 2.1%↑)",
+    "온라인 식품 구매 경험 71.3%, 가공식품 온라인 비중 32.9%",
+    "1인 가구 35.9%, 맞벌이 63.5%"
+   ],
+   "sources": [
+    {
+     "name": "식품저널 12/16",
+     "url": "https://www.foodnews.co.kr/news/articleView.html?idxno=121432"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<script>
+(function () {
+  const data = JSON.parse(document.getElementById('cards-data').textContent);
+  try {
+    const season = JSON.parse(document.getElementById('seasonal-data').textContent);
+    if (season && season.table) data.cards.push(Object.assign({ isTable: true }, season));
+  } catch (e) { /* seasonal block missing or invalid: show news cards only */ }
+  const track = document.getElementById('track');
+  const dots = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  document.getElementById('meta').innerHTML = esc(data.range) + '<br>업데이트 ' + esc(data.updated);
+
+  function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  const total = data.cards.length;
+  // 썸네일 → 원본 영상 링크: 파일명의 영상 ID가 들어간 출처 URL, 없으면 k번째 영상 출처
+  function thumbUrl(c, t, k) {
+    const src = c.sources || [], id = (t.match(/(?:yt|ig|tt)-(.+)\.jpg$/) || [])[1] || '';
+    const vids = src.filter(s => /youtube\.com|youtu\.be|instagram\.com|tiktok\.com/.test(s.url || ''));
+    const hit = id && src.find(s => (s.url || '').includes(id));
+    return (hit || vids[k] || vids[0] || src[0] || {}).url || '#';
+  }
+
+  data.cards.forEach((c, i) => {
+    const el = document.createElement('article');
+    el.className = 'card' + (c.cover ? ' cover' : '') + (c.isTable ? ' table-card' : '') + ((c.thumbs || []).length ? ' has-thumbs' : '') + ((c.keywords || []).length ? ' has-kw' : '');
+    el.setAttribute('aria-label', (i + 1) + ' / ' + total + ': ' + c.title);
+    const grpClass = g => /생선|해산물/.test(g) ? 'g-fish' : /과일/.test(g) ? 'g-fruit' : 'g-farm';
+    // group chip + item share the first column so each row fits on one line at phone width
+    const tbl = c.table ? '<table class="season"><thead><tr><th scope="col">' + esc(c.table.columns[1]) + '</th><th scope="col">' + esc(c.table.columns[2]) + '</th></tr></thead><tbody>' +
+      c.table.rows.map(r => '<tr><td><span class="grp ' + grpClass(r[0]) + '">' + esc(r[0]) + '</span> ' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>').join('') +
+      '</tbody></table>' : '';
+    const pts = (c.points || []).map(p => '<li>' + esc(p) + '</li>').join('');
+    const src = (c.sources || []).map(s => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + ' ↗</a>').join('');
+    const toc = c.toc ? '<div class="toc">' + c.toc.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' : '';
+    const kwList = (c.keywords || []).slice(0, 5);
+    const kwMax = Math.max.apply(null, kwList.map(k => Number(k.growth) || 0).concat([1]));
+    const kwHtml = kwList.length
+      ? '<div class="kw" role="list">' + kwList.map((k, j) => {
+          const g = Number(k.growth) || 0;
+          return '<div class="kw-row" role="listitem"><span class="kw-rank">' + (j + 1) + '</span><span class="kw-word">' + esc(k.word) + '</span><span class="kw-bar" aria-hidden="true"><i style="width:' + Math.max(6, Math.round(g / kwMax * 100)) + '%"></i></span><span class="kw-pct">+' + Math.round(g) + '%</span></div>';
+        }).join('') + '</div>' + (c.note ? '<div class="kw-note">' + esc(c.note) + '</div>' : '')
+      : '';
+    const th = (c.thumbs || []).slice(0, 3);
+    const art = th.length
+      ? '<img class="thumb-bg" src="' + esc(th[0]) + '" alt="" aria-hidden="true">'
+      : '<canvas data-scene="' + esc(c.scene) + '" data-seed="' + (i * 97 + 13) + '" aria-hidden="true"></canvas>';
+    el.innerHTML =
+      art +
+      '<div class="inner"><div class="top"><span class="tag' + (c.hot ? ' hot' : '') + '">' + esc(c.tag) + '</span>' +
+      '<span class="num">' + String(i + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0') + '</span></div>' +
+      (th.length ? '<div class="posters">' + th.map((t, k) => '<a href="' + esc(thumbUrl(c, t, k)) + '" target="_blank" rel="noopener" aria-label="원본 영상 보기 ' + (k + 1) + '"><img src="' + esc(t) + '" alt="영상 썸네일" onerror="this.parentNode.remove()"></a>').join('') + '</div>' : '') +
+      '<div class="body">' + (c.date ? '<div class="date">' + esc(c.date) + '</div>' : '') +
+      '<h2>' + esc(c.title) + '</h2>' + (c.text ? '<p class="' + (c.cover ? 'lede' : '') + '">' + esc(c.text) + '</p>' : '') +
+      (pts ? '<ul>' + pts + '</ul>' : '') + kwHtml + tbl + toc + (src ? '<div class="src">' + src + '</div>' : '') + '</div></div>';
+    track.appendChild(el);
+    const d = document.createElement('button');
+    d.setAttribute('aria-label', (i + 1) + '번 카드로 이동');
+    d.addEventListener('click', () => go(i));
+    dots.appendChild(d);
+  });
+
+  let cur = 0;
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    track.scrollTo({ left: track.children[i].offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function update() {
+    const w = track.clientWidth + 12;
+    cur = Math.round(track.scrollLeft / w);
+    counter.innerHTML = '<b>' + String(cur + 1).padStart(2, '0') + '</b> / ' + String(total).padStart(2, '0');
+    [...dots.children].forEach((d, j) => d.setAttribute('aria-current', j === cur ? 'true' : 'false'));
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').disabled = cur === total - 1;
+  }
+  document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('next').addEventListener('click', () => go(cur + 1));
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  update();
+
+  /* ---------- painted scenes ---------- */
+  function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+  function sky(ctx, w, h, stops) {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c));
+    ctx.fillStyle = g; ctx.fillRect(-w * 2, -h * 2, w * 5, h * 5);
+  }
+  function hills(ctx, w, h, base, amp, color, r, n) {
+    ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, h);
+    const pts = n || 6;
+    ctx.lineTo(0, base);
+    for (let i = 0; i <= pts; i++) {
+      const x = (i / pts) * w, y = base - Math.sin(i * 1.3 + r() * 2) * amp - r() * amp * .5;
+      ctx.quadraticCurveTo(x - w / pts / 2, y - amp * .6, x, y);
+    }
+    ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+  }
+  function cloud(ctx, x, y, s, a) {
+    ctx.fillStyle = 'rgba(255,255,255,' + a + ')';
+    [[0, 0, 1], [.9, -.3, .8], [1.7, 0, .9], [.8, .25, .9]].forEach(([dx, dy, k]) => {
+      ctx.beginPath(); ctx.ellipse(x + dx * s, y + dy * s, s * k, s * k * .6, 0, 0, 7); ctx.fill();
+    });
+  }
+  function rrect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+  function star(ctx, cx, cy, R, r2, n) {
+    ctx.beginPath();
+    for (let i = 0; i < n * 2; i++) {
+      const a = i * Math.PI / n - Math.PI / 2, rad = i % 2 ? r2 : R;
+      const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function flake(ctx, x, y, s) {
+    ctx.beginPath();
+    for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; ctx.moveTo(x - Math.cos(a) * s, y - Math.sin(a) * s); ctx.lineTo(x + Math.cos(a) * s, y + Math.sin(a) * s); }
+    ctx.stroke();
+  }
+  function heart(ctx, x, y, s) {
+    ctx.beginPath(); ctx.moveTo(x, y + s * .3);
+    ctx.bezierCurveTo(x - s, y - s * .5, x - s * .3, y - s * 1.1, x, y - s * .4);
+    ctx.bezierCurveTo(x + s * .3, y - s * 1.1, x + s, y - s * .5, x, y + s * .3); ctx.fill();
+  }
+  function leaf(ctx, x, y, s, rot, color) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(0, -s); ctx.quadraticCurveTo(s * .8, 0, 0, s); ctx.quadraticCurveTo(-s * .8, 0, 0, -s); ctx.fill(); ctx.restore();
+  }
+
+  // Each scene keeps its subject in the top ~45% so the caption text below stays readable.
+  const scenes = {
+    strawberry(ctx, w, h, r) {
+      sky(ctx, w, h, ['#f9dfe3', '#f6efe6']);
+      for (let i = 0; i < 14; i++) { ctx.fillStyle = ['#f3a6b8', '#ffffff', '#f6d36b'][i % 3]; ctx.beginPath(); ctx.arc(r() * w, r() * h * .45, 2 + r() * 3, 0, 7); ctx.fill(); }
+      // plate
+      const cx = w * .5, cy = h * .34;
+      ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(cx + 6, cy + 10, w * .36, h * .07, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(cx, cy, w * .36, h * .07, 0, 0, 7); ctx.fill();
+      function berry(x, y, s, rot) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+        ctx.fillStyle = '#e2333f'; ctx.beginPath(); ctx.moveTo(0, s * 1.1);
+        ctx.bezierCurveTo(-s * 1.1, s * .3, -s * .9, -s * .8, 0, -s * .7);
+        ctx.bezierCurveTo(s * .9, -s * .8, s * 1.1, s * .3, 0, s * 1.1); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.beginPath(); ctx.ellipse(-s * .35, -s * .2, s * .15, s * .3, -.4, 0, 7); ctx.fill();
+        ctx.fillStyle = '#ffe9a8';
+        for (let k = 0; k < 9; k++) { ctx.beginPath(); ctx.ellipse(((k % 3) - 1) * s * .4, (Math.floor(k / 3) - .6) * s * .45 + s * .1, 1.6, 2.4, 0, 0, 7); ctx.fill(); }
+        [-.9, -.3, .3, .9].forEach(a => leaf(ctx, Math.sin(a) * s * .45, -s * .75, s * .35, a * 1.4, '#3f9a4f'));
+        ctx.restore();
+      }
+      // strawberry shortcake slice in the middle
+      ctx.fillStyle = '#fff8ee'; rrect(ctx, cx - w * .13, cy - h * .14, w * .26, h * .13, 10); ctx.fill();
+      ctx.fillStyle = '#f3d29a'; ctx.fillRect(cx - w * .13, cy - h * .1, w * .26, h * .025); ctx.fillRect(cx - w * .13, cy - h * .05, w * .26, h * .025);
+      ctx.fillStyle = '#f07c8a'; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(cx - w * .1 + k * w * .05, cy - h * .074, w * .014, 0, 7); ctx.fill(); }
+      berry(cx, cy - h * .17, w * .05, .1);
+      berry(cx - w * .25, cy - h * .02, w * .06, -.4);
+      berry(cx + w * .25, cy - h * .015, w * .055, .5);
+      berry(cx - w * .3, h * .1, w * .045, .3);
+      berry(cx + w * .3, h * .09, w * .05, -.3);
+    },
+    grape(ctx, w, h, r) {
+      sky(ctx, w, h, ['#1e2f3c', '#2f4a5a']);
+      ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1;
+      for (let i = 1; i < 8; i++) { ctx.beginPath(); ctx.moveTo(0, h * .065 * i); ctx.lineTo(w, h * .065 * i); ctx.stroke(); }
+      function bunch(x, y, s, c1, c2) {
+        ctx.strokeStyle = '#7a5a34'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x, y - s * 1.3); ctx.quadraticCurveTo(x + s * .3, y - s * 1.8, x + s * .1, y - s * 2.1); ctx.stroke();
+        leaf(ctx, x + s * .7, y - s * 1.5, s * .7, 1.1, '#4f9a5a');
+        const rows = [4, 4, 3, 3, 2, 1];
+        rows.forEach((n, ri) => {
+          for (let k = 0; k < n; k++) {
+            const gx = x + (k - (n - 1) / 2) * s * .72, gy = y - s + ri * s * .62;
+            ctx.fillStyle = ri % 2 ? c2 : c1; ctx.beginPath(); ctx.arc(gx, gy, s * .4, 0, 7); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.arc(gx - s * .13, gy - s * .14, s * .1, 0, 7); ctx.fill();
+          }
+        });
+      }
+      bunch(w * .3, h * .2, w * .07, '#b6d75a', '#9cc443');
+      bunch(w * .55, h * .17, w * .06, '#6b3a7a', '#58306a');
+      // export box with upward arrow
+      ctx.save(); ctx.translate(w * .8, h * .3);
+      ctx.fillStyle = '#c99a58'; rrect(ctx, -w * .12, -h * .02, w * .24, h * .12, 6); ctx.fill();
+      ctx.fillStyle = '#a77b3e'; ctx.fillRect(-w * .12, h * .02, w * .24, 5);
+      ctx.fillStyle = '#9cc443'; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(-w * .08 + k * w * .04, -h * .025, w * .022, 0, 7); ctx.fill(); }
+      ctx.restore();
+      ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(w * .62, h * .44); ctx.lineTo(w * .72, h * .38); ctx.lineTo(w * .8, h * .41); ctx.lineTo(w * .88, h * .17); ctx.stroke();
+      ctx.fillStyle = '#ffd27a'; ctx.beginPath(); ctx.moveTo(w * .91, h * .1); ctx.lineTo(w * .82, h * .17); ctx.lineTo(w * .93, h * .2); ctx.fill();
+    },
+    steambun(ctx, w, h, r) {
+      sky(ctx, w, h, ['#4a2f22', '#7a4a32']);
+      for (let i = 0; i < 12; i++) { ctx.fillStyle = 'rgba(255,220,180,' + (.06 + r() * .08) + ')'; ctx.beginPath(); ctx.arc(r() * w, r() * h * .5, 3 + r() * 6, 0, 7); ctx.fill(); }
+      const cx = w * .5, cy = h * .34, R = w * .38;
+      // bamboo steamer basket (side view)
+      ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(cx + 6, cy + h * .1, R, h * .03, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#c99a58'; rrect(ctx, cx - R, cy - h * .02, R * 2, h * .11, 10); ctx.fill();
+      ctx.strokeStyle = '#a77b3e'; ctx.lineWidth = 3;
+      for (let k = 1; k < 3; k++) { const y = cy - h * .02 + k * h * .037; ctx.beginPath(); ctx.moveTo(cx - R + 4, y); ctx.lineTo(cx + R - 4, y); ctx.stroke(); }
+      ctx.fillStyle = '#e2b977'; ctx.beginPath(); ctx.ellipse(cx, cy - h * .02, R, h * .035, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#8a6a3a'; ctx.beginPath(); ctx.ellipse(cx, cy - h * .02, R * .9, h * .028, 0, 0, 7); ctx.fill();
+      // steamed buns (호빵): white, pink-red, green, yellow
+      [[-.2, -.06, '#fbf6ec'], [0, -.075, '#f2b8a8'], [.2, -.06, '#d8e7c2'], [-.1, -.03, '#f6e2b0'], [.1, -.03, '#fbf6ec']].forEach(([dx, dy, col]) => {
+        const x = cx + w * dx, y = cy + h * dy, s = w * .11;
+        ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(x + 3, y + s * .45, s, s * .3, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(x, y + s * .3, s, s * .42, 0, Math.PI, 0); ctx.ellipse(x, y + s * .3, s, s * .2, 0, 0, Math.PI); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y + s * .25, s * .82, Math.PI * 1.08, Math.PI * 1.92); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.ellipse(x - s * .35, y - s * .15, s * .22, s * .12, -.5, 0, 7); ctx.fill();
+      });
+      // steam
+      ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      [-.22, -.05, .12, .26].forEach(d => { const x = cx + w * d; ctx.beginPath(); ctx.moveTo(x, cy - h * .13); ctx.bezierCurveTo(x - 14, cy - h * .18, x + 14, cy - h * .23, x, cy - h * .29); ctx.stroke(); });
+    },
+    kimchi(ctx, w, h, r) {
+      sky(ctx, w, h, ['#f3e6d3', '#e9d6bd']);
+      for (let i = 0; i < 10; i++) { ctx.fillStyle = 'rgba(200,60,40,' + (.12 + r() * .15) + ')'; ctx.beginPath(); ctx.arc(r() * w, r() * h * .45, 2 + r() * 3, 0, 7); ctx.fill(); }
+      // onggi jar on the left
+      const jx = w * .27, jy = h * .29;
+      ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.beginPath(); ctx.ellipse(jx + 6, jy + h * .14, w * .15, h * .02, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#6b3d24'; ctx.beginPath(); ctx.moveTo(jx - w * .09, jy - h * .1);
+      ctx.bezierCurveTo(jx - w * .2, jy - h * .05, jx - w * .18, jy + h * .12, jx - w * .1, jy + h * .14);
+      ctx.lineTo(jx + w * .1, jy + h * .14); ctx.bezierCurveTo(jx + w * .18, jy + h * .12, jx + w * .2, jy - h * .05, jx + w * .09, jy - h * .1); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#4e2a17'; rrect(ctx, jx - w * .1, jy - h * .13, w * .2, h * .035, 6); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(jx - w * .08, jy, w * .025, h * .06, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,230,200,.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(jx - w * .12, jy + h * .03); ctx.quadraticCurveTo(jx, jy + h * .06, jx + w * .12, jy + h * .03); ctx.stroke();
+      // white bowl with napa cabbage kimchi on the right
+      const cx = w * .66, cy = h * .33;
+      ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.beginPath(); ctx.ellipse(cx + 6, cy + h * .09, w * .22, h * .025, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(cx - w * .22, cy); ctx.lineTo(cx + w * .22, cy);
+      ctx.quadraticCurveTo(cx + w * .2, cy + h * .09, cx, cy + h * .095); ctx.quadraticCurveTo(cx - w * .2, cy + h * .09, cx - w * .22, cy); ctx.fill();
+      // kimchi pile: red-orange leaves with pale stems
+      for (let k = 0; k < 9; k++) {
+        const lx = cx - w * .17 + k * w * .043, ly = cy - h * (.02 + r() * .05), rot = (r() - .5) * 1.1;
+        ctx.save(); ctx.translate(lx, ly); ctx.rotate(rot);
+        ctx.fillStyle = ['#c8321f', '#d9452a', '#b52a1a'][k % 3];
+        ctx.beginPath(); ctx.ellipse(0, 0, w * .045, h * .055, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,236,210,.75)'; ctx.beginPath(); ctx.ellipse(0, h * .012, w * .014, h * .04, 0, 0, 7); ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#4f8a3c'; for (let i = 0; i < 6; i++) { ctx.fillRect(cx - w * .12 + r() * w * .24, cy - h * .06 + r() * h * .04, 10, 3); }
+      ctx.fillStyle = '#f4f0e6'; for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.ellipse(cx - w * .15 + r() * w * .3, cy - h * .07 + r() * h * .06, 2, 1.2, r() * 3, 0, 7); ctx.fill(); }
+      ctx.strokeStyle = '#eee6d8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx - w * .22, cy); ctx.lineTo(cx + w * .22, cy); ctx.stroke();
+      // small 1kg pack tag
+      ctx.save(); ctx.translate(w * .47, h * .1); ctx.rotate(.18);
+      ctx.fillStyle = '#2f8f83'; rrect(ctx, -w * .07, -h * .045, w * .14, h * .09, 8); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(-w * .045, -h * .012, w * .09, 5); ctx.fillRect(-w * .03, h * .008, w * .06, 4);
+      ctx.restore();
+    },
+    health(ctx, w, h, r) {
+      sky(ctx, w, h, ['#d9efdc', '#f6f1de']);
+      for (let i = 0; i < 9; i++) leaf(ctx, r() * w, r() * h * .12 + h * .02, 12 + r() * 10, r() * 6, ['#6fb36a', '#8fc97e', '#4f9a5a'][i % 3]);
+      const cx = w * .5, cy = h * .3;
+      ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.beginPath(); ctx.ellipse(cx + 6, cy + 12, w * .32, h * .11, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(cx, cy, w * .32, h * .11, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#eef3ea'; ctx.beginPath(); ctx.ellipse(cx, cy, w * .25, h * .08, 0, 0, 7); ctx.fill();
+      [[-.14, .01], [-.04, -.025], [.07, -.01], [.16, .015], [-.08, .035], [.03, .04]].forEach(([dx, dy]) => {
+        const s = w * .052;
+        ctx.fillStyle = '#c98a4b'; ctx.beginPath(); ctx.arc(cx + w * dx, cy + h * dy, s, 0, 7); ctx.fill();
+        ctx.fillStyle = '#a96a33'; ctx.beginPath(); ctx.arc(cx + w * dx + s * .25, cy + h * dy + s * .25, s * .7, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(cx + w * dx - s * .35, cy + h * dy - s * .4, s * .25, s * .15, -.6, 0, 7); ctx.fill();
+      });
+      leaf(ctx, cx - w * .24, cy - h * .01, 14, -.8, '#4f9a5a'); leaf(ctx, cx + w * .23, cy + h * .03, 14, .9, '#6fb36a');
+      ctx.save(); ctx.translate(w * .5, h * .07);
+      ctx.fillStyle = '#4a5a66'; ctx.fillRect(-w * .07, -4, w * .14, 8); ctx.fillRect(-w * .09, -w * .035, w * .025, w * .07); ctx.fillRect(w * .065, -w * .035, w * .025, w * .07);
+      ctx.fillRect(-w * .115, -w * .025, w * .02, w * .05); ctx.fillRect(w * .095, -w * .025, w * .02, w * .05);
+      ctx.restore();
+    },
+    winter(ctx, w, h, r) {
+      sky(ctx, w, h, ['#1d2a44', '#3a4a6d']);
+      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2;
+      for (let i = 0; i < 14; i++) flake(ctx, r() * w, r() * h * .2, 5 + r() * 7);
+      const cx = w * .5, cy = h * .3;
+      ctx.fillStyle = '#c9a36b'; ctx.beginPath(); ctx.moveTo(cx - w * .34, cy - h * .01); ctx.lineTo(cx + w * .34, cy - h * .01); ctx.lineTo(cx + w * .28, cy + h * .13); ctx.lineTo(cx - w * .28, cy + h * .13); ctx.closePath(); ctx.fill();
+      ctx.save(); ctx.translate(cx - w * .12, cy + h * .01); ctx.rotate(-.35);
+      ctx.fillStyle = '#7b3f55'; ctx.beginPath(); ctx.ellipse(0, 0, w * .14, h * .05, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#f2a33a'; ctx.beginPath(); ctx.ellipse(w * .05, -h * .005, w * .07, h * .028, 0, 0, 7); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(cx + w * .16, cy - h * .04); ctx.rotate(.3);
+      ctx.fillStyle = '#d99a3e'; ctx.beginPath(); ctx.ellipse(0, 0, w * .11, h * .055, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(w * .09, 0); ctx.lineTo(w * .17, -h * .04); ctx.lineTo(w * .17, h * .04); ctx.fill();
+      ctx.fillStyle = '#6b3b1f'; ctx.beginPath(); ctx.arc(-w * .07, -h * .008, 3, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(107,59,31,.5)'; ctx.lineWidth = 2; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(w * .01 + k * 12, 0, 9, -1, 1); ctx.stroke(); } ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      [-.18, 0, .18].forEach(d => { const x = cx + w * d; ctx.beginPath(); ctx.moveTo(x, cy - h * .1); ctx.bezierCurveTo(x - 12, cy - h * .14, x + 12, cy - h * .17, x, cy - h * .21); ctx.stroke(); });
+    },
+    egg(ctx, w, h, r) {
+      sky(ctx, w, h, ['#f6e7c8', '#efe0c2']);
+      for (let i = 0; i < 10; i++) { ctx.fillStyle = 'rgba(214,170,90,' + (.15 + r() * .15) + ')'; ctx.beginPath(); ctx.arc(r() * w, r() * h * .45, 2 + r() * 3, 0, 7); ctx.fill(); }
+      // egg carton tray (top view, slight perspective)
+      const tx = w * .14, ty = h * .2, tw = w * .72, th = h * .22;
+      ctx.fillStyle = 'rgba(0,0,0,.14)'; rrect(ctx, tx + 6, ty + 8, tw, th, 14); ctx.fill();
+      ctx.fillStyle = '#c9b79a'; rrect(ctx, tx, ty, tw, th, 14); ctx.fill();
+      const cols = 5, rows = 2;
+      for (let row = 0; row < rows; row++) for (let c = 0; c < cols; c++) {
+        const cx = tx + tw * (c + .5) / cols, cy = ty + th * (row + .5) / rows, s = Math.min(tw / cols, th / rows) * .42;
+        ctx.fillStyle = '#b3a080'; ctx.beginPath(); ctx.ellipse(cx, cy + s * .25, s * 1.05, s * .75, 0, 0, 7); ctx.fill();
+        if ((row * cols + c) % 7 === 3) continue;
+        ctx.fillStyle = '#f2d2a6'; ctx.beginPath(); ctx.ellipse(cx, cy, s * .82, s * 1.0, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.ellipse(cx - s * .28, cy - s * .35, s * .18, s * .28, -.4, 0, 7); ctx.fill();
+      }
+      // cracked egg with yolk on the left top
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(w * .24, h * .1, w * .1, h * .045, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#f5b324'; ctx.beginPath(); ctx.arc(w * .24, h * .098, w * .04, 0, 7); ctx.fill();
+      // price arrows: down (wholesale) and up (retail)
+      ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#2f8f83'; ctx.beginPath(); ctx.moveTo(w * .62, h * .04); ctx.lineTo(w * .62, h * .13); ctx.stroke();
+      ctx.fillStyle = '#2f8f83'; ctx.beginPath(); ctx.moveTo(w * .57, h * .12); ctx.lineTo(w * .67, h * .12); ctx.lineTo(w * .62, h * .17); ctx.fill();
+      ctx.strokeStyle = '#e8572e'; ctx.beginPath(); ctx.moveTo(w * .78, h * .17); ctx.lineTo(w * .78, h * .08); ctx.stroke();
+      ctx.fillStyle = '#e8572e'; ctx.beginPath(); ctx.moveTo(w * .73, h * .09); ctx.lineTo(w * .83, h * .09); ctx.lineTo(w * .78, h * .04); ctx.fill();
+    },
+    fish(ctx, w, h, r) {
+      sky(ctx, w, h, ['#1f3a4a', '#35606e']);
+      for (let i = 0; i < 12; i++) { ctx.fillStyle = 'rgba(255,255,255,' + (.05 + r() * .08) + ')'; ctx.beginPath(); ctx.arc(r() * w, r() * h * .45, 2 + r() * 4, 0, 7); ctx.fill(); }
+      const cx = w * .5, cy = h * .3;
+      // long rectangular plate
+      ctx.fillStyle = 'rgba(0,0,0,.25)'; rrect(ctx, cx - w * .4 + 6, cy - h * .09 + 8, w * .8, h * .18, 18); ctx.fill();
+      ctx.fillStyle = '#f4f1ea'; rrect(ctx, cx - w * .4, cy - h * .09, w * .8, h * .18, 18); ctx.fill();
+      ctx.fillStyle = '#e6e1d6'; rrect(ctx, cx - w * .35, cy - h * .065, w * .7, h * .13, 14); ctx.fill();
+      // grilled fish body
+      ctx.save(); ctx.translate(cx - w * .02, cy); ctx.rotate(-.05);
+      const L = w * .27, T = h * .05;
+      ctx.fillStyle = '#c98a3e'; ctx.beginPath(); ctx.moveTo(-L, 0);
+      ctx.bezierCurveTo(-L * .6, -T * 1.3, L * .5, -T * 1.2, L * .8, 0);
+      ctx.bezierCurveTo(L * .5, T * 1.2, -L * .6, T * 1.3, -L, 0); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(L * .72, 0); ctx.lineTo(L * 1.08, -T * .9); ctx.quadraticCurveTo(L * .98, 0, L * 1.08, T * .9); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#e3b06a'; ctx.beginPath(); ctx.ellipse(-L * .1, T * .35, L * .6, T * .4, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#6b3d1a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      for (let k = 0; k < 4; k++) { const x = -L * .45 + k * L * .28; ctx.beginPath(); ctx.moveTo(x - 6, -T * .7); ctx.lineTo(x + 6, T * .6); ctx.stroke(); }
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-L * .78, -T * .2, T * .16, 0, 7); ctx.fill();
+      ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(-L * .78, -T * .2, T * .08, 0, 7); ctx.fill();
+      ctx.restore();
+      // lemon wedge and leaves
+      ctx.fillStyle = '#f5d33a'; ctx.beginPath(); ctx.moveTo(cx + w * .3, cy + h * .02); ctx.arc(cx + w * .3, cy + h * .02, w * .06, Math.PI, Math.PI * 1.5); ctx.closePath(); ctx.fill();
+      leaf(ctx, cx - w * .32, cy + h * .03, 12, -.6, '#5ea152'); leaf(ctx, cx - w * .29, cy + h * .045, 10, .5, '#4f8a3c');
+      // salmon steak above
+      ctx.save(); ctx.translate(w * .78, h * .1);
+      ctx.fillStyle = '#f08a5a'; ctx.beginPath(); ctx.ellipse(0, 0, w * .09, h * .045, .2, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,240,225,.85)'; ctx.lineWidth = 3;
+      for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.arc(k * w * .03, h * .03, w * .05, -2.4, -1.2); ctx.stroke(); }
+      ctx.restore();
+      // steam
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      [-.12, .05].forEach(d => { const x = cx + w * d; ctx.beginPath(); ctx.moveTo(x, cy - h * .1); ctx.bezierCurveTo(x - 12, cy - h * .14, x + 12, cy - h * .17, x, cy - h * .21); ctx.stroke(); });
+    },
+    noodles(ctx, w, h, r) {
+      sky(ctx, w, h, ['#3b2a22', '#5b3e2e']);
+      for (let i = 0; i < 12; i++) { ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(0, i * h / 12, w, 2); }
+      const cx = w * .5, cy = h * .3, R = w * .36;
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.arc(cx + 8, cy + 12, R, 0, 7); ctx.fill();
+      ctx.fillStyle = '#f2ece2'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+      ctx.fillStyle = '#e8dccb'; ctx.beginPath(); ctx.arc(cx, cy, R * .86, 0, 7); ctx.fill();
+      ctx.fillStyle = '#c9542a'; ctx.beginPath(); ctx.arc(cx, cy, R * .8, 0, 7); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R * .78, 0, 7); ctx.clip();
+      for (let i = 0; i < 50; i++) {
+        ctx.strokeStyle = 'rgba(250,236,200,.92)'; ctx.lineWidth = 3;
+        const y0 = cy - R + r() * R * 2;
+        ctx.beginPath(); ctx.moveTo(cx - R, y0);
+        ctx.bezierCurveTo(cx - R * .3, y0 + (r() - .5) * 60, cx + R * .3, y0 + (r() - .5) * 60, cx + R, y0 + (r() - .5) * 30); ctx.stroke();
+      }
+      ctx.fillStyle = '#fff6dc'; ctx.beginPath(); ctx.ellipse(cx + R * .25, cy - R * .1, R * .2, R * .26, .4, 0, 7); ctx.fill();
+      ctx.fillStyle = '#f2b43a'; ctx.beginPath(); ctx.ellipse(cx + R * .25, cy - R * .1, R * .09, R * .12, .4, 0, 7); ctx.fill();
+      ctx.fillStyle = '#4f8a3c'; for (let i = 0; i < 22; i++) { ctx.beginPath(); ctx.arc(cx - R * .45 + r() * R * .5, cy + R * .1 + r() * R * .5, 3, 0, 7); ctx.fill(); }
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i++) { const x = cx - R * .3 + i * R * .3; ctx.beginPath(); ctx.moveTo(x, cy - R * 1.0); ctx.bezierCurveTo(x - 14, cy - R * 1.15, x + 14, cy - R * 1.3, x, cy - R * 1.45); ctx.stroke(); }
+    },
+    price(ctx, w, h, r) {
+      sky(ctx, w, h, ['#24384a', '#3f5a70']);
+      ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1;
+      for (let i = 1; i < 8; i++) { ctx.beginPath(); ctx.moveTo(0, h * .07 * i); ctx.lineTo(w, h * .07 * i); ctx.stroke(); }
+      for (let k = 0; k < 8; k++) {
+        const x = w * (.07 + k * .12), base = h * .5, tall = h * (.14 + r() * .08);
+        ctx.strokeStyle = '#d9b45a'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x, base); ctx.quadraticCurveTo(x + 6, base - tall * .5, x + (r() - .5) * 12, base - tall); ctx.stroke();
+        ctx.fillStyle = '#e8c76a';
+        for (let g = 0; g < 6; g++) { const gy = base - tall + g * h * .017; ctx.beginPath(); ctx.ellipse(x - 5, gy, 4, 9, -.5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(x + 7, gy + 4, 4, 9, .5, 0, 7); ctx.fill(); }
+      }
+      ctx.strokeStyle = '#ff6a4d'; ctx.lineWidth = 10; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(w * .1, h * .22); ctx.lineTo(w * .3, h * .15); ctx.lineTo(w * .44, h * .2); ctx.lineTo(w * .7, h * .07); ctx.stroke();
+      ctx.fillStyle = '#ff6a4d'; ctx.beginPath(); ctx.moveTo(w * .82, h * .04); ctx.lineTo(w * .68, h * .03); ctx.lineTo(w * .77, h * .13); ctx.fill();
+      ctx.save(); ctx.translate(w * .8, h * .32); ctx.rotate(.25);
+      ctx.fillStyle = '#f4efe4'; ctx.beginPath(); ctx.moveTo(-w * .1, -w * .07); ctx.lineTo(w * .1, -w * .07); ctx.lineTo(w * .1, w * .09); ctx.lineTo(-w * .1, w * .09); ctx.lineTo(-w * .14, w * .01); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#3f5a70'; ctx.beginPath(); ctx.arc(-w * .095, w * .01, 4, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ff6a4d'; ctx.fillRect(-w * .05, -w * .02, w * .12, w * .025); ctx.fillRect(-w * .05, w * .02, w * .08, w * .02);
+      ctx.restore();
+    },
+    dessert(ctx, w, h, r) {
+      sky(ctx, w, h, ['#f7d9d3', '#f3e3cd']);
+      ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(w * .5 + 6, h * .32 + 10, w * .38, h * .12, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fffaf3'; ctx.beginPath(); ctx.ellipse(w * .5, h * .32, w * .38, h * .12, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#f1e6d6'; ctx.beginPath(); ctx.ellipse(w * .5, h * .32, w * .3, h * .09, 0, 0, 7); ctx.fill();
+      [[.34, .3], [.5, .28], [.66, .31]].forEach(([x, y], i) => {
+        const s = w * .1; ctx.fillStyle = ['#ffffff', '#f9e0e8', '#e3efd2'][i];
+        rrect(ctx, w * x - s / 2, h * y - s / 2, s, s * .9, 10); ctx.fill();
+        ctx.fillStyle = 'rgba(120,70,60,.55)';
+        for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(w * x - s * .3 + r() * s * .6, h * y - s * .3 + r() * s * .5, 2.2, 0, 7); ctx.fill(); }
+      });
+      ctx.save(); ctx.translate(w * .62, h * .07);
+      ctx.fillStyle = '#e8c48b'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w * .2, -h * .01); ctx.lineTo(w * .2, h * .06); ctx.lineTo(0, h * .07); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fff6e6'; ctx.fillRect(0, h * .025, w * .2, h * .012);
+      ctx.fillStyle = '#b5683c'; ctx.beginPath(); ctx.arc(w * .1, -h * .005, w * .025, 0, 7); ctx.fill();
+      ctx.restore();
+      for (let i = 0; i < 16; i++) { ctx.fillStyle = ['#f3a6b8', '#f6d36b', '#9fd1c3'][i % 3]; ctx.beginPath(); ctx.arc(r() * w, r() * h * .5, 2 + r() * 3, 0, 7); ctx.fill(); }
+    },
+    store(ctx, w, h, r) {
+      sky(ctx, w, h, ['#183049', '#27506f']);
+      const aw = h * .09, n = 10;
+      for (let i = 0; i < n; i++) {
+        ctx.fillStyle = i % 2 ? '#f4f4f4' : '#2fa66a'; ctx.beginPath();
+        ctx.moveTo(w * i / n, 0); ctx.lineTo(w * (i + 1) / n, 0); ctx.lineTo(w * (i + 1) / n, aw);
+        ctx.arc(w * (i + .5) / n, aw, w / n / 2, 0, Math.PI); ctx.lineTo(w * i / n, aw); ctx.fill();
+      }
+      const cols = ['#e8772e', '#f2c14e', '#d94f4f', '#7cc3b5', '#9db4e8', '#f3b6c4'];
+      for (let s = 0; s < 3; s++) {
+        const y = h * (.2 + s * .11);
+        ctx.fillStyle = '#0f1f2f'; ctx.fillRect(w * .06, y + h * .075, w * .88, 5);
+        let x = w * .08;
+        while (x < w * .88) {
+          const bw = w * (.05 + r() * .04), bh = h * (.04 + r() * .03);
+          ctx.fillStyle = cols[Math.floor(r() * cols.length)]; rrect(ctx, x, y + h * .075 - bh, bw, bh, 4); ctx.fill(); x += bw + w * .012;
+        }
+      }
+    },
+    frozen(ctx, w, h, r) {
+      sky(ctx, w, h, ['#a9d8ee', '#e4f3fa']);
+      ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 2;
+      for (let i = 0; i < 14; i++) flake(ctx, r() * w, r() * h * .5, 6 + r() * 10);
+      [[.28, .32, 1], [.52, .36, 1.15], [.4, .18, .9]].forEach(([x, y, k]) => {
+        const s = w * .1 * k;
+        ctx.fillStyle = '#fffdf6'; ctx.beginPath(); ctx.moveTo(w * x - s, h * y);
+        ctx.quadraticCurveTo(w * x, h * y - s * 1.3, w * x + s, h * y); ctx.quadraticCurveTo(w * x, h * y + s * .5, w * x - s, h * y); ctx.fill();
+        ctx.strokeStyle = '#d9cba8'; ctx.lineWidth = 2;
+        for (let p = -3; p <= 3; p++) { const yy = h * y - s * (.9 - Math.abs(p) * .12); ctx.beginPath(); ctx.moveTo(w * x + p * s * .28, yy); ctx.lineTo(w * x + p * s * .28 + 2, yy + 9); ctx.stroke(); }
+      });
+      ctx.save(); ctx.translate(w * .8, h * .26); ctx.rotate(-.45);
+      ctx.strokeStyle = '#caa46a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, h * .14); ctx.lineTo(0, -h * .17); ctx.stroke();
+      ctx.fillStyle = '#d9954a'; rrect(ctx, -w * .05, -h * .1, w * .1, h * .2, w * .05); ctx.fill();
+      ctx.strokeStyle = '#f2c14e'; ctx.lineWidth = 3; ctx.beginPath();
+      for (let y = -h * .08; y < h * .08; y += h * .025) { ctx.moveTo(-w * .05, y); ctx.lineTo(w * .05, y + h * .01); }
+      ctx.stroke(); ctx.restore();
+    },
+    phone(ctx, w, h, r) {
+      sky(ctx, w, h, ['#2a1745', '#7a2f6e', '#e9724a']);
+      const px = w * .32, py = h * .04, pw = w * .36, ph = h * .44;
+      ctx.fillStyle = '#0d0a14'; rrect(ctx, px, py, pw, ph, 22); ctx.fill();
+      ctx.fillStyle = '#ffb35c'; rrect(ctx, px + 8, py + 10, pw - 16, ph - 20, 16); ctx.fill();
+      ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.ellipse(px + pw / 2, py + ph * .62, pw * .3, pw * .18, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#d94f2a'; ctx.beginPath(); ctx.ellipse(px + pw / 2, py + ph * .6, pw * .24, pw * .12, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath(); ctx.moveTo(px + pw * .42, py + ph * .2); ctx.lineTo(px + pw * .42, py + ph * .34); ctx.lineTo(px + pw * .6, py + ph * .27); ctx.fill();
+      [[.15, .22, 14, '#ff8fb1'], [.84, .14, 18, '#ffd27a'], [.86, .38, 12, '#ff8fb1'], [.13, .4, 10, '#ffd27a'], [.2, .08, 8, '#ffffff']].forEach(([x, y, s, c]) => { ctx.fillStyle = c; heart(ctx, w * x, h * y, s); });
+    },
+    sauce(ctx, w, h, r) {
+      sky(ctx, w, h, ['#2d120d', '#6a2616']);
+      ctx.fillStyle = '#c8321f'; rrect(ctx, w * .1, h * .2, w * .3, h * .2, 12); ctx.fill();
+      ctx.fillStyle = '#8e1f12'; rrect(ctx, w * .08, h * .16, w * .34, h * .06, 8); ctx.fill();
+      ctx.fillStyle = '#f4e3c0'; rrect(ctx, w * .17, h * .26, w * .16, h * .08, 6); ctx.fill();
+      ctx.fillStyle = '#2a1a12'; rrect(ctx, w * .48, h * .12, w * .14, h * .3, 14); ctx.fill(); ctx.fillRect(w * .52, h * .07, w * .06, h * .06);
+      ctx.fillStyle = '#e8b04a'; rrect(ctx, w * .5, h * .24, w * .1, h * .09, 4); ctx.fill();
+      ctx.fillStyle = '#e23b25'; ctx.beginPath(); ctx.moveTo(w * .72, h * .42); ctx.lineTo(w * .68, h * .2); ctx.lineTo(w * .74, h * .14); ctx.lineTo(w * .84, h * .2); ctx.lineTo(w * .8, h * .42); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f2c14e'; ctx.beginPath(); ctx.moveTo(w * .74, h * .14); ctx.lineTo(w * .76, h * .07); ctx.lineTo(w * .78, h * .14); ctx.fill();
+      [[.12, .46, -.2], [.5, .48, .1]].forEach(([x, y, rot]) => {
+        ctx.save(); ctx.translate(w * x, h * y); ctx.rotate(rot); const len = w * .26;
+        ctx.fillStyle = '#d6301c'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(len * .5, -len * .18, len, len * .05); ctx.quadraticCurveTo(len * .5, len * .12, 0, len * .06); ctx.fill();
+        ctx.fillStyle = '#4f8a3c'; ctx.fillRect(-8, 0, 10, 6); ctx.restore();
+      });
+    },
+    pack(ctx, w, h, r) {
+      sky(ctx, w, h, ['#dbe7ef', '#bcd0de']);
+      [[.22, .24, -.12, '#e8772e'], [.5, .2, .05, '#2f8f83'], [.77, .25, .14, '#d94f4f']].forEach(([x, y, rot, col]) => {
+        ctx.save(); ctx.translate(w * x, h * y); ctx.rotate(rot);
+        ctx.fillStyle = 'rgba(0,0,0,.15)'; rrect(ctx, -w * .1 + 6, -h * .12 + 8, w * .2, h * .24, 8); ctx.fill();
+        ctx.fillStyle = col; rrect(ctx, -w * .1, -h * .12, w * .2, h * .24, 8); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.beginPath(); ctx.arc(0, -h * .02, w * .06, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(-w * .07, h * .07, w * .14, 5); ctx.restore();
+      });
+      ctx.fillStyle = '#f2c14e'; star(ctx, w * .86, h * .08, w * .07, w * .045, 12); ctx.fill();
+    },
+    rice(ctx, w, h, r) {
+      sky(ctx, w, h, ['#cfe0ee', '#f3ede0']);
+      const cx = w * .5, cy = h * .3;
+      ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(cx + k * w * .1, cy - h * .12); ctx.bezierCurveTo(cx + k * w * .1 - 14, cy - h * .17, cx + k * w * .1 + 14, cy - h * .21, cx + k * w * .1, cy - h * .26); ctx.stroke(); }
+      ctx.fillStyle = '#fffdf8'; ctx.beginPath(); ctx.ellipse(cx, cy, w * .19, h * .1, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#e4e0d4'; for (let i = 0; i < 40; i++) { const a = r() * Math.PI, d = r(); ctx.beginPath(); ctx.ellipse(cx - Math.cos(a) * w * .17 * d, cy - Math.sin(a) * h * .09 * d, 3, 1.6, r() * 3, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#2f5e9e'; ctx.beginPath(); ctx.moveTo(cx - w * .24, cy); ctx.lineTo(cx + w * .24, cy);
+      ctx.quadraticCurveTo(cx + w * .2, cy + h * .14, cx, cy + h * .15); ctx.quadraticCurveTo(cx - w * .2, cy + h * .14, cx - w * .24, cy); ctx.fill();
+      ctx.strokeStyle = '#f4f1e8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx - w * .24, cy); ctx.lineTo(cx + w * .24, cy); ctx.stroke();
+    },
+    cafe(ctx, w, h, r) {
+      sky(ctx, w, h, ['#3a281d', '#6a4a33']);
+      ctx.fillStyle = '#f6efe4'; ctx.beginPath(); ctx.ellipse(w * .36, h * .36, w * .24, h * .05, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fffaf1'; ctx.beginPath(); ctx.moveTo(w * .22, h * .2); ctx.lineTo(w * .5, h * .2);
+      ctx.quadraticCurveTo(w * .48, h * .36, w * .36, h * .36); ctx.quadraticCurveTo(w * .24, h * .36, w * .22, h * .2); ctx.fill();
+      ctx.fillStyle = '#b98a5e'; ctx.beginPath(); ctx.ellipse(w * .36, h * .2, w * .14, h * .025, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#f3e3cc'; heart(ctx, w * .36, h * .205, 9);
+      ctx.strokeStyle = '#fffaf1'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(w * .52, h * .26, h * .03, -1.2, 1.2); ctx.stroke();
+      [[.72, .3, .4], [.8, .18, -.5]].forEach(([x, y, rot]) => {
+        ctx.save(); ctx.translate(w * x, h * y); ctx.rotate(rot);
+        ctx.fillStyle = '#8a3d52'; ctx.beginPath(); ctx.ellipse(0, 0, w * .1, h * .04, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = '#f0b04a'; ctx.beginPath(); ctx.ellipse(w * .03, 0, w * .05, h * .025, 0, 0, 7); ctx.fill(); ctx.restore();
+      });
+      [[.62, .42], [.7, .44], [.56, .45]].forEach(([x, y]) => {
+        const s = w * .035; ctx.fillStyle = '#6b3b1f'; ctx.beginPath(); ctx.ellipse(w * x, h * y, s, s * 1.1, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.ellipse(w * x - s * .3, h * y - s * .3, s * .3, s * .4, 0, 0, 7); ctx.fill();
+      });
+      for (let i = 0; i < 7; i++) leaf(ctx, r() * w, r() * h * .45, 8 + r() * 6, r() * 6, ['#c8531f', '#e08a2a', '#a63a1b'][i % 3]);
+    },
+    chart(ctx, w, h, r) {
+      sky(ctx, w, h, ['#0f2438', '#1d4a6c']);
+      ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1;
+      for (let i = 1; i < 8; i++) { ctx.beginPath(); ctx.moveTo(0, h * .065 * i); ctx.lineTo(w, h * .065 * i); ctx.stroke(); }
+      const bars = [.12, .16, .2, .27, .34, .42], base = h * .44, tops = [];
+      bars.forEach((v, i) => {
+        const bw = w * .1, x = w * (.1 + i * .14);
+        const bh = h * v * .85; ctx.fillStyle = i === 5 ? '#ff8a4d' : '#3cc3b6'; rrect(ctx, x, base - bh, bw, bh, 4); ctx.fill(); tops.push([x + bw / 2, base - bh - h * .03]);
+      });
+      ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.beginPath();
+      tops.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+      ctx.fillStyle = '#ffd27a'; tops.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); });
+    }
+  };
+
+
+  function paint(cv) {
+    const rect = cv.getBoundingClientRect();
+    if (!rect.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(rect.width * dpr); cv.height = Math.round(rect.height * dpr);
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const fn = scenes[cv.dataset.scene] || scenes.noodles;
+    const k = .7; ctx.save(); ctx.translate(rect.width * (1 - k) / 2, rect.height * .015); ctx.scale(k, k);
+    fn(ctx, rect.width, rect.height, rng(+cv.dataset.seed)); ctx.restore();
+  }
+  function paintAll() { document.querySelectorAll('.card canvas').forEach(paint); }
+  paintAll();
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { paintAll(); update(); }, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+})();
+</script>
+<style>
+#cover-view { display: none; }
+html.cover-mode .wrap { display: none; }
+html.cover-mode #cover-view { display: flex; justify-content: center; padding-block: 8px; }
+#cover-view img { width: 100%; max-width: 560px; height: auto; display: block; border-radius: 10px; }
+</style>
+<div id="cover-view"><img src="cover.png" alt="식품 트렌드 카드뉴스 첫 화면" onerror="document.documentElement.classList.remove('cover-mode')"></div>
+<script>
+/* 주소 끝에 #cover 를 붙이면 최신 첫 화면 이미지만 보여준다 (로그인 없이 열리는 공개 링크용). */
+(function () {
+  function sync() { document.documentElement.classList.toggle('cover-mode', location.hash === '#cover'); }
+  sync(); window.addEventListener('hashchange', sync);
+})();
+</script>
+
+</body></html>

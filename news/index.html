@@ -1,0 +1,1231 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>데일리 뉴스 브리핑</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* Layout concept: a header band (date + day line) sits above a
+     card grid; each story is one card tagged with a colored category
+     chip, so the five beats (국내/세계/IT·테크/F1/식품) read at a glance
+     without needing section dividers. */
+  :root{
+    --bg:#F5F4F0;
+    --surface:#FFFFFF;
+    --surface-2:#EEEDE7;
+    --ink:#1B1D22;
+    --ink-soft:#5B5E68;
+    --line:#E2E0D8;
+    --accent:#20386B;
+    --tag-domestic:#2451C7;
+    --tag-world:#0E8F6E;
+    --tag-tech:#7A3FE0;
+    --tag-f1:#D3392D;
+    --tag-food:#C77A1E;
+    --tag-jeju:#0B84A5;
+    --map-sea:#DCEEF0;
+    --map-land-1:#EDE9D8;
+    --map-land-2:#D7E6D3;
+    --map-land-stroke:#B9CFBC;
+    --temp-lo:#2F6FE0;
+    --temp-hi:#E0432F;
+    --storm-weak:#D98C2B;
+    --storm-strong:#C73B2F;
+    --font-display:'Noto Serif KR', serif;
+    --font-body:'Noto Sans KR', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#15161A;
+      --surface:#1D1F25;
+      --surface-2:#25272E;
+      --ink:#F0EFEA;
+      --ink-soft:#A6A9B4;
+      --line:#33353D;
+      --accent:#8FB0FF;
+      --tag-domestic:#6C93F2;
+      --tag-world:#4FC79A;
+      --tag-tech:#B08BFF;
+      --tag-f1:#FF7A6E;
+      --tag-food:#F0A94E;
+      --tag-jeju:#5BC3DE;
+      --map-sea:#102126;
+      --map-land-1:#2B2E25;
+      --map-land-2:#223229;
+      --map-land-stroke:#3C4A3C;
+      --temp-lo:#7FADFF;
+      --temp-hi:#FF8669;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#15161A;
+    --surface:#1D1F25;
+    --surface-2:#25272E;
+    --ink:#F0EFEA;
+    --ink-soft:#A6A9B4;
+    --line:#33353D;
+    --accent:#8FB0FF;
+    --tag-domestic:#6C93F2;
+    --tag-world:#4FC79A;
+    --tag-tech:#B08BFF;
+    --tag-f1:#FF7A6E;
+    --tag-food:#F0A94E;
+    --tag-jeju:#5BC3DE;
+    --map-sea:#102126;
+    --map-land-1:#2B2E25;
+    --map-land-2:#223229;
+    --map-land-stroke:#3C4A3C;
+    --temp-lo:#7FADFF;
+    --temp-hi:#FF8669;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    padding-inline:20px;
+    padding-block:36px 56px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:1040px;margin:0 auto;}
+
+  .weather{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px 0;
+    margin-bottom:24px;
+    display:grid;
+    grid-template-columns:0.4fr 0.6fr;
+    align-items:stretch;
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .weather:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 22px -12px rgba(0,0,0,.35);
+    border-color:var(--tag-jeju);
+  }
+  .weather > div{padding:0 22px;min-width:0;display:flex;flex-direction:column;}
+  .wx-weeklist{border-left:1px solid var(--line);}
+  .weather > div.wx-summary{
+    flex-direction:row;
+  }
+  .wx-summary{
+    grid-column:1 / -1;
+    padding-bottom:16px;
+    margin-bottom:16px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    gap:22px;
+    align-items:stretch;
+  }
+  .wx-summary-col{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;}
+  .wx-summary-main{text-decoration:none;color:inherit;}
+  .wx-hj-sub{
+    margin-top:auto;
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+    display:block;
+    text-decoration:none;
+    color:inherit;
+  }
+  .wx-hj-sub .wx-col-label{margin-bottom:6px;}
+  .wx-hj-sub .wx-col-label::after{content:" →";}
+  .wx-hj-sub:hover .wx-col-label{color:var(--tag-jeju);}
+  .wx-hj-sub ul{margin-top:0;}
+  .wx-hj{
+    flex:0 0 292px;
+    padding-left:22px;
+    border-left:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-width:0;
+    text-decoration:none;
+    color:inherit;
+  }
+  .wx-hj-head{display:flex;justify-content:space-between;align-items:baseline;}
+  .wx-hj-head .wx-col-label{margin-bottom:0;}
+  .wx-hj-src{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-soft);}
+  .wx-hj-src::after{content:" →";}
+  .wx-hj:hover .wx-hj-src{color:var(--tag-jeju);}
+  .wx-hj-now{display:flex;align-items:center;gap:10px;}
+  .wx-hj-now svg{width:28px;height:28px;color:var(--tag-jeju);flex-shrink:0;}
+  .wx-hj-now-text{display:flex;flex-direction:column;min-width:0;}
+  .wx-hj-temp{font-family:var(--font-display);font-weight:700;font-size:19px;line-height:1.2;}
+  .wx-hj-temp .deg{font-size:13px;vertical-align:top;}
+  .wx-hj-temp .cond{font-family:var(--font-body);font-size:11px;font-weight:400;color:var(--ink-soft);margin-left:4px;}
+  .wx-hj-desc{font-size:10.5px;color:var(--ink-soft);margin-top:3px;line-height:1.4;}
+  .wx-hj-night{font-size:10.5px;color:var(--ink-soft);line-height:1.4;}
+  .wx-hj-night b{color:var(--ink);font-weight:700;}
+  .wx-hj-5day-label{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-soft);letter-spacing:.02em;}
+  .wx-hj-5day-label span{opacity:.8;}
+  .wx-hj-5day{display:flex;justify-content:space-between;gap:3px;margin-top:1px;}
+  .wx-hj-day{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--ink-soft);}
+  .wx-hj-day svg{width:15px;height:15px;color:var(--tag-jeju);}
+  .wx-hj-day .t{font-family:var(--font-mono);font-size:9px;font-weight:600;white-space:nowrap;}
+  .wx-hj-day .t .hi{color:var(--temp-hi);}
+  .wx-hj-day .t .lo{color:var(--temp-lo);}
+  .wx-hj-day .pop{font-family:var(--font-mono);font-size:8.5px;color:var(--ink-soft);}
+  .wx-hj-day .pop.wet{color:var(--tag-jeju);font-weight:700;}
+  @media (max-width:760px){
+    .weather > div.wx-summary{flex-direction:column;}
+    .wx-hj{flex:none;border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:14px;}
+  }
+  .wx-summary ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-top:4px;
+  }
+  .wx-summary li{
+    position:relative;
+    padding-left:16px;
+    font-size:13px;
+    line-height:1.55;
+    color:var(--ink);
+  }
+  .wx-summary li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:7px;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--tag-jeju);
+  }
+  .wx-summary strong{color:var(--tag-jeju);font-weight:700;}
+  .wx-link-hint{
+    position:absolute;
+    top:14px;
+    right:20px;
+    font-family:var(--font-mono);
+    font-size:10px;
+    color:var(--tag-jeju);
+    white-space:nowrap;
+    z-index:1;
+  }
+  @media (max-width:760px){
+    .wx-link-hint{position:static;display:block;text-align:right;padding:0 22px 8px;}
+  }
+
+  .wx-left{gap:0;}
+  .wx-col-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+
+  .wx-hero{
+    padding-bottom:16px;
+    margin-bottom:16px;
+    border-bottom:1px solid var(--line);
+  }
+  .wx-hero-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .wx-hero-main{display:flex;align-items:center;gap:12px;}
+  .wx-hero-icon svg{width:44px;height:44px;color:var(--tag-jeju);flex-shrink:0;}
+  .wx-hero-text{display:flex;flex-direction:column;gap:1px;}
+  .wx-hero-temp{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:32px;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .wx-hero-temp .deg{font-size:18px;vertical-align:top;}
+  .wx-hero-range{
+    font-size:12.5px;
+    font-weight:600;
+    margin-top:3px;
+  }
+  .wx-hero-range .lo{color:var(--temp-lo);}
+  .wx-hero-range .hi{color:var(--temp-hi);}
+  .wx-hero-range .sep{color:var(--ink-soft);font-weight:400;margin:0 2px;}
+  .wx-hero-desc{
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .wx-chips{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+  }
+  .wx-chip{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    background:var(--surface-2);
+    border-radius:8px;
+    padding:5px 10px;
+    min-width:116px;
+  }
+  .wx-chip .c-label{
+    font-family:var(--font-mono);
+    font-size:9.5px;
+    color:var(--ink-soft);
+    letter-spacing:.03em;
+  }
+  .wx-chip .c-val{
+    font-size:11.5px;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .wx-weeklist{justify-content:center;}
+  .wx-weeklist-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    margin-bottom:4px;
+    padding-inline:4px;
+  }
+  .wx-weeklist-sub .lo{color:var(--temp-lo);}
+  .wx-weeklist-sub .hi{color:var(--temp-hi);}
+  .wx-wrow{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:9px 6px;
+    border-bottom:1px solid var(--line);
+  }
+  .wx-wrow:last-child{border-bottom:none;}
+  .wx-wrow.today{background:var(--surface-2);border-radius:10px;}
+  .wd-day{
+    flex:0 0 60px;
+    font-size:13px;
+    font-weight:600;
+  }
+  .wd-day em{
+    display:block;
+    font-style:normal;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    font-weight:400;
+    color:var(--ink-soft);
+  }
+  .wd-pop{
+    flex:1;
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    min-width:0;
+  }
+  .pop-part{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .pop-part svg{width:16px;height:16px;color:var(--tag-jeju);flex-shrink:0;}
+  .wd-temp{
+    flex:0 0 74px;
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    font-weight:700;
+    font-size:14px;
+    font-variant-numeric:tabular-nums;
+  }
+  .wd-temp .lo{color:var(--temp-lo);}
+  .wd-temp .hi{color:var(--temp-hi);}
+
+  @media (max-width:480px){
+    .wd-pop{gap:8px;}
+    .wd-day{flex:0 0 48px;font-size:12px;}
+    .wx-hero-temp{font-size:28px;}
+  }
+
+  .wx-map-wrap{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:6px;
+    flex:1;
+    min-height:0;
+  }
+  .wx-map{width:100%;height:auto;display:block;margin:0 auto;}
+  .wx-island{stroke:var(--map-land-stroke);stroke-width:2;}
+  .wx-ripples ellipse{stroke:var(--tag-jeju);stroke-opacity:.14;}
+  .wx-mountain{fill:var(--ink-soft);}
+  .wx-mountain-snow{fill:var(--surface);}
+  .wx-pin-label{font-family:var(--font-mono);font-size:12px;font-weight:500;fill:var(--ink);text-anchor:middle;}
+  .wx-pin-badge{fill:var(--surface);stroke:var(--tag-jeju);stroke-width:1.2;}
+  .wx-pin-icon{color:var(--tag-jeju);}
+  .wx-pin-temp{font-family:var(--font-mono);font-size:11.5px;font-weight:700;text-anchor:middle;font-variant-numeric:tabular-nums;}
+  .wx-pin-temp .lo{fill:var(--temp-lo);}
+  .wx-pin-temp .hi{fill:var(--temp-hi);}
+  .wx-pin-temp .sep{fill:var(--ink-soft);font-weight:400;}
+  .wx-source{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--ink-soft);
+    text-align:center;
+    margin-top:2px;
+  }
+
+  @media (max-width:760px){
+    .weather{grid-template-columns:1fr;}
+    .wx-weeklist{border-left:none;border-top:1px solid var(--line);padding-top:18px;margin-top:16px;}
+  }
+
+  .masthead{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:12px;
+    padding-bottom:22px;
+    margin-bottom:28px;
+    border-bottom:2px solid var(--ink);
+  }
+  .masthead .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.12em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .masthead h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(28px,4.2vw,42px);
+    margin:6px 0 0;
+    text-wrap:balance;
+    letter-spacing:-.01em;
+  }
+  .masthead .greet{
+    max-width:46ch;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    text-align:right;
+  }
+  @media (max-width:520px){
+    .masthead .greet{text-align:left;max-width:100%;}
+  }
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:28px;
+  }
+  .legend span{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    padding:5px 10px;
+    border-radius:999px;
+    background:var(--surface-2);
+    color:var(--ink-soft);
+  }
+  .legend span::before{
+    content:"";
+    display:inline-block;
+    width:7px;height:7px;
+    border-radius:50%;
+    margin-right:6px;
+    background:var(--dot);
+    position:relative;
+    top:-1px;
+  }
+  .legend .l-domestic{--dot:var(--tag-domestic);}
+  .legend .l-world{--dot:var(--tag-world);}
+  .legend .l-tech{--dot:var(--tag-tech);}
+  .legend .l-f1{--dot:var(--tag-f1);}
+  .legend .l-food{--dot:var(--tag-food);}
+  .legend .l-jeju{--dot:var(--tag-jeju);}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(270px,1fr));
+    gap:16px;
+  }
+
+  a.card{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 20px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-width:0;
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  a.card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 22px -12px rgba(0,0,0,.35);
+    border-color:var(--tagcolor);
+  }
+  a.card:focus-visible{
+    outline:2px solid var(--tagcolor);
+    outline-offset:2px;
+  }
+  .card .date{
+    position:absolute;
+    top:16px;
+    right:18px;
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;
+  }
+  .card .tag{
+    align-self:flex-start;
+    margin-right:48px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    font-weight:500;
+    color:#fff;
+    padding:4px 9px;
+    border-radius:6px;
+    background:var(--tagcolor);
+  }
+  .card.domestic{--tagcolor:var(--tag-domestic);}
+  .card.world{--tagcolor:var(--tag-world);}
+  .card.tech{--tagcolor:var(--tag-tech);}
+  .card.f1{--tagcolor:var(--tag-f1);}
+  .card.food{--tagcolor:var(--tag-food);}
+  .card.jeju{--tagcolor:var(--tag-jeju);}
+
+  .card h2{
+    font-family:var(--font-display);
+    font-size:19px;
+    line-height:1.35;
+    font-weight:700;
+    margin:0;
+    text-wrap:balance;
+  }
+  .card p{
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+  .card .src{
+    margin-top:auto;
+    padding-top:8px;
+    font-size:12.5px;
+    font-family:var(--font-mono);
+    color:var(--tagcolor);
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .card .src::after{
+    content:"→";
+  }
+
+  .typhoon{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+    margin-top:28px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .typhoon:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 22px -12px rgba(0,0,0,.35);
+    border-color:var(--tag-jeju);
+  }
+  .ty-link-hint{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--tag-jeju);
+    white-space:nowrap;
+  }
+  .ty-head{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:8px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:10px;
+  }
+  .ty-badge{font-family:var(--font-display);font-weight:700;font-size:17px;}
+  .ty-updated{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);}
+  .ty-body{display:flex;gap:22px;flex-wrap:wrap;}
+  .ty-map{flex:0 0 300px;max-width:100%;}
+  .ty-map svg{width:100%;height:auto;display:block;}
+  .ty-wi-icon{color:var(--tag-jeju);}
+  .ty-info{flex:1;min-width:240px;display:flex;flex-direction:column;gap:10px;}
+  .ty-row{display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:var(--surface-2);border-radius:10px;}
+  .ty-row-label{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);letter-spacing:.04em;}
+  .ty-row-label em{font-style:normal;color:var(--ink);font-weight:600;margin-left:4px;}
+  .ty-row-main{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;}
+  .ty-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0;}
+  .ty-dot.weak{background:var(--storm-weak);}
+  .ty-dot.strong{background:var(--storm-strong);}
+  .ty-row-sub{font-size:12.5px;color:var(--ink-soft);}
+  .ty-impact{
+    font-size:13px;
+    line-height:1.6;
+    background:var(--surface-2);
+    border-left:3px solid var(--tag-jeju);
+    padding:10px 12px;
+    border-radius:8px;
+  }
+  .ty-impact strong{color:var(--tag-jeju);}
+  .ty-note{font-size:12px;color:var(--ink-soft);}
+  .ty-source{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);}
+
+  .ty-sea{fill:var(--map-sea);}
+  .ty-grat{stroke:var(--map-land-stroke);stroke-width:.75;stroke-dasharray:1.5 3;opacity:.45;}
+  .ty-grat-label{font-family:var(--font-mono);font-size:7px;fill:var(--ink-soft);opacity:.75;}
+  .ty-landmass{fill:var(--surface-2);stroke:var(--map-land-stroke);stroke-width:1.3;}
+  .ty-islet{fill:var(--surface-2);stroke:var(--map-land-stroke);stroke-width:1;}
+  .ty-jeju-dot{fill:var(--tag-jeju);}
+  .ty-guam-dot{fill:var(--ink-soft);}
+  .ty-cone{fill:var(--storm-weak);opacity:.16;stroke:var(--storm-weak);stroke-width:1;stroke-dasharray:2 2;stroke-opacity:.5;}
+  .ty-past-line{stroke:var(--ink-soft);stroke-width:1.5;fill:none;}
+  .ty-past-dot{fill:var(--ink-soft);}
+  .ty-track-line{stroke:var(--storm-strong);stroke-width:1.5;stroke-dasharray:4 3;fill:none;}
+  .ty-point-weak{fill:var(--storm-weak);}
+  .ty-point-strong{fill:var(--storm-strong);}
+  .ty-point-ring{fill:none;stroke:var(--storm-strong);stroke-width:1.5;opacity:.5;}
+  .ty-map-label{font-family:var(--font-mono);font-size:9px;fill:var(--ink-soft);}
+  .ty-map-tag{font-family:var(--font-mono);font-size:9px;fill:var(--ink);font-weight:600;}
+  .ty-legend-bg{fill:var(--surface);stroke:var(--line);stroke-width:1;opacity:.95;}
+  .ty-legend-text{font-family:var(--font-mono);font-size:7.5px;fill:var(--ink-soft);}
+
+  @media (max-width:640px){
+    .ty-body{flex-direction:column;}
+    .ty-map{flex:none;}
+  }
+
+  .standings{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+    margin-top:28px;
+  }
+  .st-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .st-title{font-family:var(--font-display);font-weight:700;font-size:17px;}
+  .st-updated{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);}
+  .st-body{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  .st-col{min-width:0;}
+  .st-col + .st-col{border-left:1px solid var(--line);padding-left:20px;}
+  .st-col-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.05em;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .st-table{width:100%;border-collapse:collapse;font-size:12px;}
+  .st-table th{
+    font-family:var(--font-mono);
+    font-size:9.5px;
+    letter-spacing:.03em;
+    color:var(--ink-soft);
+    text-align:left;
+    font-weight:500;
+    padding:3px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  .st-table th:first-child, .st-table td:first-child{width:22px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .st-table th:last-child, .st-table td:last-child{text-align:right;font-variant-numeric:tabular-nums;}
+  .st-table td{padding:3.5px 4px;border-bottom:1px solid var(--line);}
+  .st-table tr:last-child td{border-bottom:none;}
+  .st-highlight td{font-weight:700;color:var(--tag-f1);background:var(--surface-2);}
+  .st-highlight td:first-child{border-radius:6px 0 0 6px;}
+  .st-highlight td:last-child{border-radius:0 6px 6px 0;}
+  .st-source{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--ink-soft);
+    margin-top:14px;
+  }
+  .st-table-wrap{overflow-x:auto;}
+  .st-table-k{font-size:10.5px;white-space:nowrap;}
+  .st-table-k th, .st-table-k td{padding:3.5px 3px;text-align:center;}
+  .st-table-k th:first-child, .st-table-k td:first-child{width:16px;}
+  .st-table-k th:nth-child(2), .st-table-k td:nth-child(2){text-align:left;padding-left:2px;}
+  .st-table-k td:last-child, .st-table-k th:last-child{text-align:center;}
+  .st-form{display:inline-flex;gap:1px;font-weight:700;}
+  .st-form .fw{color:var(--tag-world);}
+  .st-form .fd{color:var(--ink-soft);font-weight:600;}
+  .st-form .fl{color:var(--tag-f1);}
+  .st-form .fu{color:var(--ink-soft);font-weight:400;}
+  .st-fixtures{
+    margin-top:12px;
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+  }
+  .st-fx-label{
+    font-family:var(--font-mono);
+    font-size:10px;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .st-fx-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:8px;
+    font-size:11.5px;
+    padding:3px 0;
+  }
+  .fx-date{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--tag-jeju);
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .fx-match{color:var(--ink);text-align:right;}
+  .fx-match em{font-style:normal;color:var(--ink-soft);font-size:10px;margin-left:4px;}
+  @media (max-width:760px){
+    .st-body{grid-template-columns:1fr;}
+    .st-col + .st-col{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:14px;margin-top:14px;}
+  }
+
+  .foot{
+    margin-top:32px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:12px;
+    color:var(--ink-soft);
+    font-family:var(--font-mono);
+  }
+</style>
+
+<div class="wrap">
+
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="wx-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="12" y1="1" x2="12" y2="4"/>
+        <line x1="12" y1="20" x2="12" y2="23"/>
+        <line x1="1" y1="12" x2="4" y2="12"/>
+        <line x1="20" y1="12" x2="23" y2="12"/>
+        <line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/>
+        <line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/>
+        <line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/>
+        <line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/>
+      </g>
+    </symbol>
+    <symbol id="wx-cloud-sun" viewBox="0 0 24 24">
+      <circle cx="8" cy="7" r="4" fill="currentColor" opacity=".75"/>
+      <path d="M6 19a4.5 4.5 0 01-.3-9 6 6 0 0111.4-2.2A4.8 4.8 0 0118.5 19H6z" fill="currentColor"/>
+    </symbol>
+    <symbol id="wx-cloud" viewBox="0 0 24 24">
+      <path d="M6 18a4.5 4.5 0 01-.3-9 6 6 0 0111.4-2.2A4.8 4.8 0 0118.5 18H6z" fill="currentColor"/>
+    </symbol>
+    <symbol id="wx-rain" viewBox="0 0 24 24">
+      <path d="M6 14a4.5 4.5 0 01-.3-9 6 6 0 0111.4-2.2A4.8 4.8 0 0118.5 14H6z" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="8" y1="17" x2="7" y2="21"/>
+        <line x1="12" y1="17" x2="11" y2="21"/>
+        <line x1="16" y1="17" x2="15" y2="21"/>
+      </g>
+    </symbol>
+    <symbol id="wx-snow" viewBox="0 0 24 24">
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="12" y1="2" x2="12" y2="22"/>
+        <line x1="3.5" y1="7" x2="20.5" y2="17"/>
+        <line x1="20.5" y1="7" x2="3.5" y2="17"/>
+        <line x1="12" y1="2" x2="9" y2="5"/><line x1="12" y1="2" x2="15" y2="5"/>
+        <line x1="12" y1="22" x2="9" y2="19"/><line x1="12" y1="22" x2="15" y2="19"/>
+        <line x1="3.5" y1="7" x2="6.8" y2="7.3"/><line x1="3.5" y1="7" x2="5.2" y2="9.8"/>
+        <line x1="20.5" y1="17" x2="17.2" y2="16.7"/><line x1="20.5" y1="17" x2="18.8" y2="14.2"/>
+        <line x1="20.5" y1="7" x2="17.2" y2="7.3"/><line x1="20.5" y1="7" x2="18.8" y2="9.8"/>
+        <line x1="3.5" y1="17" x2="6.8" y2="16.7"/><line x1="3.5" y1="17" x2="5.2" y2="14.2"/>
+      </g>
+    </symbol>
+    <symbol id="wx-wind" viewBox="0 0 24 24">
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M2 8h12a3 3 0 1 0-2.8-4"/>
+        <path d="M2 13h16a3 3 0 1 1-2.5 4.7"/>
+        <path d="M2 18h9"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">2026.12.22 (화) · Asia/Seoul</div>
+      <h1>쌀쌀하게 시작하는 화요일, 오후엔 구름 걷히며 포근해져요</h1>
+    </div>
+    <p class="greet">국내·세계·IT·F1·식품업계·제주 소식을 카드 6묶음으로 정리했습니다.</p>
+  </header>
+
+  <div class="legend">
+    <span class="l-domestic">국내 뉴스</span>
+    <span class="l-world">세계 뉴스</span>
+    <span class="l-tech">IT·테크 &amp; AI</span>
+    <span class="l-f1">F1</span>
+    <span class="l-food">식품업계 신제품</span>
+    <span class="l-jeju">제주 뉴스·관광</span>
+  </div>
+
+  <div class="weather">
+    <div class="wx-summary">
+      <div class="wx-summary-col">
+        <a class="wx-summary-main" href="https://www.weather.go.kr/w/special-report/list.do?prevStn=108&amp;prevKind=cmt&amp;prevCmtCd=&amp;stn=184&amp;kind=cmt&amp;date=2026-12-22" target="_blank" rel="noopener" aria-label="제주 날씨 — 기상청 특보 바로가기" style="display:contents">
+        <div class="wx-col-label">기상청 날씨해설 요약</div>
+        <ul>
+          <li>오늘(22일 화)은 구름많다가 늦은 오후부터 차차 맑아지겠으며, 낮 최고기온은 <strong>11~12℃</strong>(평년 11~13℃)로 평년과 비슷함</li>
+          <li>내일(23일) 아침 최저 <strong>6~7℃</strong>로 대부분 지역이 7℃ 이하이고 바람이 약간 강해 체감온도는 더 낮겠으며, 24일은 대체로 맑다가 밤부터 흐려지고 바닷물 높이가 높은 시기라 해안 저지대는 안전사고 유의</li>
+          <li>성탄절(25일) 새벽 3~6시부터 비(중산간·산지는 비 또는 눈)가 오는 곳이 있고, 오후부터 찬 공기가 내려와 <strong>기온이 떨어지고 바람이 강해져</strong> 추워질 전망</li>
+        </ul>
+        </a>
+        <a class="wx-hj-sub" href="https://www.accuweather.com/ko/kr/hyeopjae-ri/3369170/weather-forecast/3369170?type=locality" target="_blank" rel="noopener" aria-label="협재 날씨 — AccuWeather 바로가기">
+          <div class="wx-col-label">협재 날씨 요약</div>
+          <ul>
+            <li>협재는 오늘(화) 이른 아침 <strong>6℃</strong>(체감 5℃)로 쌀쌀하게 시작해 낮에는 <strong>12℃</strong>까지 오르며, 밤에는 <strong>7℃</strong> 안팎으로 내려갈 전망</li>
+            <li>오늘 강수확률은 낮 <strong>1%</strong>·밤 <strong>2%</strong>로 비 걱정이 없지만, 목요일 밤(61%)과 성탄절 금요일(80%)에는 비 소식이 있음</li>
+            <li>바람은 낮 동안 북북동 <strong>6km/h</strong>(돌풍 17km/h), 밤에는 동풍 <strong>7km/h</strong>(돌풍 19km/h)로 약하겠으나, 금요일에는 북북서 19km/h(돌풍 61km/h)로 강해질 전망</li>
+          </ul>
+        </a>
+      </div>
+      <a class="wx-hj" href="https://www.accuweather.com/ko/kr/hyeopjae-ri/3369170/weather-forecast/3369170?type=locality" target="_blank" rel="noopener" aria-label="협재 날씨 — AccuWeather 바로가기">
+        <div class="wx-hj-head">
+          <div class="wx-col-label">협재 날씨</div>
+          <span class="wx-hj-src">AccuWeather</span>
+        </div>
+        <div class="wx-hj-now">
+          <svg><use href="#wx-cloud-sun"/></svg>
+          <div class="wx-hj-now-text">
+            <div class="wx-hj-temp">6<span class="deg">°</span><span class="cond">구름 조금</span></div>
+            <div class="wx-hj-desc">체감 5° · 바람 동 7km/h(돌풍 9km/h)</div>
+          </div>
+        </div>
+        <div class="wx-hj-night">오늘 밤 <b>7°</b> · 바람 동 7km/h(돌풍 19km/h) · 강수확률 2%로 비 소식 없음</div>
+        <div class="wx-hj-5day-label">5일 예보 <span>(최저/최고 · 강수확률)</span></div>
+        <div class="wx-hj-5day">
+          <div class="wx-hj-day"><span>화</span><svg><use href="#wx-cloud-sun"/></svg><span class="t"><span class="lo">7°</span>/<span class="hi">12°</span></span><span class="pop">2%</span></div>
+          <div class="wx-hj-day"><span>수</span><svg><use href="#wx-cloud"/></svg><span class="t"><span class="lo">10°</span>/<span class="hi">14°</span></span><span class="pop">25%</span></div>
+          <div class="wx-hj-day"><span>목</span><svg><use href="#wx-rain"/></svg><span class="t"><span class="lo">8°</span>/<span class="hi">13°</span></span><span class="pop wet">61%</span></div>
+          <div class="wx-hj-day"><span>금</span><svg><use href="#wx-rain"/></svg><span class="t"><span class="lo">1°</span>/<span class="hi">10°</span></span><span class="pop wet">80%</span></div>
+          <div class="wx-hj-day"><span>토</span><svg><use href="#wx-cloud"/></svg><span class="t"><span class="lo">1°</span>/<span class="hi">3°</span></span><span class="pop wet">49%</span></div>
+        </div>
+      </a>
+    </div>
+    <div class="wx-left">
+    <a class="wx-left-link" href="https://www.weather.go.kr/w/special-report/list.do?prevStn=108&amp;prevKind=cmt&amp;prevCmtCd=&amp;stn=184&amp;kind=cmt&amp;date=2026-12-22" target="_blank" rel="noopener" aria-label="제주 날씨 — 기상청 특보 바로가기" style="display:contents">
+    <span class="wx-link-hint">기상청 제주 특보 보기 →</span>
+    <div class="wx-hero">
+      <div class="wx-col-label">현재 날씨</div>
+      <div class="wx-hero-row">
+        <div class="wx-hero-main">
+          <div class="wx-hero-icon"><svg><use href="#wx-cloud-sun"/></svg></div>
+          <div class="wx-hero-text">
+            <div class="wx-hero-temp">6<span class="deg">°</span></div>
+            <div class="wx-hero-range">최저 <span class="lo">5°</span><span class="sep">·</span>최고 <span class="hi">12°</span></div>
+            <div class="wx-hero-desc">구름 조금 · 12/22(화) 제주</div>
+          </div>
+        </div>
+        <div class="wx-chips">
+          <div class="wx-chip"><span class="c-label">체감</span><span class="c-val">5°(현재)</span></div>
+          <div class="wx-chip"><span class="c-label">풍속</span><span class="c-val">동 7km/h(돌풍 9km/h)</span></div>
+          <div class="wx-chip"><span class="c-label">일교차</span><span class="c-val">7°</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wx-map-wrap">
+      <div class="wx-col-label">지역별 오늘 날씨</div>
+      <svg class="wx-map" viewBox="0 0 560 300" role="img" aria-label="제주 지역별 오늘 날씨 지도">
+        <defs>
+          <radialGradient id="seaGrad" cx="50%" cy="46%" r="62%">
+            <stop offset="0%" stop-color="var(--map-sea)" stop-opacity="1"/>
+            <stop offset="100%" stop-color="var(--map-sea)" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="landGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+            <stop offset="0%" stop-color="var(--map-land-1)"/>
+            <stop offset="100%" stop-color="var(--map-land-2)"/>
+          </linearGradient>
+          <filter id="pinShadow" x="-60%" y="-60%" width="220%" height="220%">
+            <feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#000" flood-opacity="0.28"/>
+          </filter>
+        </defs>
+
+        <rect x="0" y="0" width="560" height="300" fill="url(#seaGrad)"/>
+        <g class="wx-ripples" fill="none">
+          <ellipse cx="282" cy="148" rx="225" ry="116"/>
+          <ellipse cx="282" cy="148" rx="252" ry="130"/>
+        </g>
+
+        <path class="wx-island" fill="url(#landGrad)" d="M100,150 C95,108 130,75 185,62 C215,55 245,42 285,44 C330,46 370,52 405,70 C435,85 460,100 468,128 C476,155 465,180 440,198 C425,209 430,222 415,230 C398,239 378,230 362,222 C338,210 310,214 285,220 C250,228 210,222 180,205 C150,188 108,185 100,150 Z"/>
+
+        <g class="wx-landmark" transform="translate(280,116)" filter="url(#pinShadow)">
+          <path class="wx-mountain" d="M-18,13 L-6,-11 L0,-2 L7,-14 L21,13 Z"/>
+          <path class="wx-mountain-snow" d="M7,-14 L10,-8 L4,-8 Z"/>
+        </g>
+        <text class="wx-pin-label" x="280" y="143">한라산</text>
+
+        <g class="wx-pin" transform="translate(266,74)">
+          <svg class="wx-pin-icon" x="-13" y="-34" width="26" height="26" filter="url(#pinShadow)"><use href="#wx-cloud-sun"/></svg>
+        </g>
+        <text class="wx-pin-label" x="266" y="88">제주시</text>
+        <rect class="wx-pin-badge" x="246" y="93" width="40" height="16" rx="8"/>
+        <text class="wx-pin-temp" x="266" y="104"><tspan class="lo">5°</tspan><tspan class="sep">/</tspan><tspan class="hi">12°</tspan></text>
+
+        <g class="wx-pin" transform="translate(150,118)">
+          <svg class="wx-pin-icon" x="-13" y="-34" width="26" height="26" filter="url(#pinShadow)"><use href="#wx-cloud-sun"/></svg>
+        </g>
+        <text class="wx-pin-label" x="150" y="132">한림·애월</text>
+        <rect class="wx-pin-badge" x="130" y="137" width="40" height="16" rx="8"/>
+        <text class="wx-pin-temp" x="150" y="148"><tspan class="lo">7°</tspan><tspan class="sep">/</tspan><tspan class="hi">12°</tspan></text>
+
+        <g class="wx-pin" transform="translate(430,114)">
+          <svg class="wx-pin-icon" x="-13" y="-34" width="26" height="26" filter="url(#pinShadow)"><use href="#wx-cloud"/></svg>
+        </g>
+        <text class="wx-pin-label" x="430" y="128">성산</text>
+        <rect class="wx-pin-badge" x="410" y="133" width="40" height="16" rx="8"/>
+        <text class="wx-pin-temp" x="430" y="144"><tspan class="lo">8°</tspan><tspan class="sep">/</tspan><tspan class="hi">12°</tspan></text>
+
+        <g class="wx-pin" transform="translate(298,198)">
+          <svg class="wx-pin-icon" x="-13" y="-34" width="26" height="26" filter="url(#pinShadow)"><use href="#wx-cloud-sun"/></svg>
+        </g>
+        <text class="wx-pin-label" x="298" y="212">서귀포시</text>
+        <rect class="wx-pin-badge" x="278" y="217" width="40" height="16" rx="8"/>
+        <text class="wx-pin-temp" x="298" y="228"><tspan class="lo">7°</tspan><tspan class="sep">/</tspan><tspan class="hi">12°</tspan></text>
+      </svg>
+      <div class="wx-source">AccuWeather 지점 예보(제주시 삼도2동·협재·난산리·서귀포 중앙동, 12/22 07:35 기준, 최저는 오늘 밤 기준) · 기상청 날씨해설(12/22 04:20)</div>
+    </div>
+    </a>
+    </div>
+
+    <div class="wx-weeklist">
+    <a class="wx-weeklist-link" href="https://www.weather.go.kr/w/special-report/list.do?prevStn=108&amp;prevKind=cmt&amp;prevCmtCd=&amp;stn=184&amp;kind=cmt&amp;date=2026-12-22" target="_blank" rel="noopener" aria-label="제주 날씨 — 기상청 특보 바로가기" style="display:contents">
+      <div class="wx-weeklist-head">
+        <span>일간예보</span>
+        <span class="wx-weeklist-sub"><span class="lo">최저</span> · <span class="hi">최고</span></span>
+      </div>
+      <div class="wx-wrow today">
+        <div class="wd-day">오늘<em>12.22</em></div>
+        <div class="wd-pop">
+          <span class="pop-part"><svg><use href="#wx-cloud-sun"/></svg>1%</span>
+          <span class="pop-part"><svg><use href="#wx-cloud-sun"/></svg>2%</span>
+        </div>
+        <div class="wd-temp"><span class="lo">7°</span><span class="hi">12°</span></div>
+      </div>
+      <div class="wx-wrow">
+        <div class="wd-day">수<em>12.23</em></div>
+        <div class="wd-pop">
+          <span class="pop-part"><svg><use href="#wx-cloud"/></svg>25%</span>
+          <span class="pop-part"><svg><use href="#wx-cloud-sun"/></svg>8%</span>
+        </div>
+        <div class="wd-temp"><span class="lo">10°</span><span class="hi">14°</span></div>
+      </div>
+      <div class="wx-wrow">
+        <div class="wd-day">목<em>12.24</em></div>
+        <div class="wd-pop">
+          <span class="pop-part"><svg><use href="#wx-cloud-sun"/></svg>10%</span>
+          <span class="pop-part"><svg><use href="#wx-rain"/></svg>61%</span>
+        </div>
+        <div class="wd-temp"><span class="lo">8°</span><span class="hi">13°</span></div>
+      </div>
+      <div class="wx-wrow">
+        <div class="wd-day">금<em>12.25</em></div>
+        <div class="wd-pop">
+          <span class="pop-part"><svg><use href="#wx-rain"/></svg>80%</span>
+          <span class="pop-part"><svg><use href="#wx-rain"/></svg>55%</span>
+        </div>
+        <div class="wd-temp"><span class="lo">1°</span><span class="hi">10°</span></div>
+      </div>
+      <div class="wx-wrow">
+        <div class="wd-day">토<em>12.26</em></div>
+        <div class="wd-pop">
+          <span class="pop-part"><svg><use href="#wx-rain"/></svg>49%</span>
+          <span class="pop-part"><svg><use href="#wx-cloud"/></svg>25%</span>
+        </div>
+        <div class="wd-temp"><span class="lo">1°</span><span class="hi">3°</span></div>
+      </div>
+    </a>
+    </div>
+  </div>
+  <section class="grid">
+
+    <a class="card domestic" href="https://www.newsis.com/view/NISX20261221_0003917747" target="_blank" rel="noopener">
+      <span class="tag">국내</span>
+      <span class="date">12.21</span>
+      <h2>법관대표회의 "대법원장 탄핵소추·직무정지에 깊은 우려·유감"</h2>
+      <p>전국법관대표회의가 21일 임시회의에서 조희대 대법원장 탄핵소추와 직무정지에 대해 깊은 우려와 유감을 표명했습니다. 재석 101명 중 80명이 입장 표명에 찬성했고, 헌재 심판을 존중한다는 문구를 뺀 수정안이 70명의 지지로 가결됐습니다.</p>
+      <span class="src">뉴시스</span>
+    </a>
+
+    <a class="card domestic" href="https://www.newsis.com/view/NISX20261221_0003917686" target="_blank" rel="noopener">
+      <span class="tag">국내</span>
+      <span class="date">12.21</span>
+      <h2>2027년부터 '선택적 모병제'…현역병 대신 기술 부사관 3년 복무 선택</h2>
+      <p>국방부가 2027년부터 청년이 현역병과 드론·사이버·AI 등 첨단 분야 기술집약 부사관 중 병역 이행 방식을 고르는 제도를 시행한다고 발표했습니다. 부사관 임관 장려금은 1200만원으로 오르고, 2030년까지 5만명을 선발할 계획입니다.</p>
+      <span class="src">뉴시스</span>
+    </a>
+
+    <a class="card world" href="https://www.newsis.com/view/NISX20261221_0003917254" target="_blank" rel="noopener">
+      <span class="tag">세계</span>
+      <span class="date">12.21</span>
+      <h2>호르무즈 해협 선박 피격, "기뢰보다 미사일·드론 공격 추정"</h2>
+      <p>AFP통신이 전쟁 발발 이후 호르무즈 해협에서 피격된 선박 약 200건을 검토한 결과 기뢰 접촉으로 보이는 폭발 사례는 없었다고 보도했습니다. 해운·보험 단체들은 미사일이나 드론 공격을 보고했지만, 이란 혁명수비대는 기뢰 폭발을 주장하고 있습니다.</p>
+      <span class="src">뉴시스</span>
+    </a>
+
+    <a class="card tech" href="https://www.newsis.com/view/NISX20261221_0003916653" target="_blank" rel="noopener">
+      <span class="tag">IT·테크 &amp; AI</span>
+      <span class="date">12.21</span>
+      <h2>보안 점검용 AI '아텍스', 해킹 무기로…60개국 290여 기관 공격</h2>
+      <p>보안 점검용으로 만들어진 AI 도구 '아텍스'가 사이버 범죄에 쓰이고 있다고 WSJ가 보도했습니다. AI 지원 공격은 7월 5건에서 11월 457건으로 늘었고, 한 해킹 조직은 한국 금융기관에서 6만8000명의 개인정보를 빼낸 것으로 전해졌습니다.</p>
+      <span class="src">뉴시스</span>
+    </a>
+
+    <a class="card tech" href="https://www.newsis.com/view/NISX20261221_0003916985" target="_blank" rel="noopener">
+      <span class="tag">IT·테크 &amp; AI</span>
+      <span class="date">12.21</span>
+      <h2>SK하이닉스 일본 팹 후보지 미야기현 가보니…"전력·용수 다 갖춰"</h2>
+      <p>SK하이닉스의 유력 후보지로 거론되는 일본 미야기현 오히라무라 산업용지는 약 9만2000평 규모로 부지 조성과 용수·전력 기반을 마쳤습니다. 주민들은 기대감을 보이면서도 신중한 반응이고, SK하이닉스는 확정된 사항이 없다고 재확인했습니다.</p>
+      <span class="src">뉴시스</span>
+    </a>
+
+    <a class="card f1" href="https://www.planetf1.com/news/honda-f1-2027-engine-upgrade-targets" target="_blank" rel="noopener">
+      <span class="tag">F1</span>
+      <span class="date">12.20</span>
+      <h2>혼다, 2027 엔진 "신뢰성·출력 개선"…개막전 사양 확정</h2>
+      <p>혼다는 2027시즌 바레인 개막전에 쓸 내연기관이 신뢰성·반응성·출력 모두 좋아졌고 사양이 확정됐다고 밝혔습니다. 다만 개막전부터 선두권을 따라잡긴 어렵다며 시즌 중 큰 업그레이드를 예고했습니다. 애스턴마틴은 혼다와의 첫 시즌에 7점에 그쳤습니다.</p>
+      <span class="src">PlanetF1</span>
+    </a>
+
+    <a class="card f1" href="https://www.planetf1.com/news/fred-vasseur-regrets-lewis-hamilton-ferrari-guenther-steiner" target="_blank" rel="noopener">
+      <span class="tag">F1</span>
+      <span class="date">12.20</span>
+      <h2>슈타이너 "바세르, 해밀턴 페라리 영입 후회"</h2>
+      <p>전 하스 팀 대표 귄터 슈타이너가 팟캐스트에서 프레드 바세르가 루이스 해밀턴 영입을 후회하고 있다고 주장했습니다. 해밀턴은 2026시즌 팀 동료 르클레르보다 21점 앞섰지만 몬차·멕시코시티·라스베이거스에서 충돌이 있었고, 바세르는 이미 팀 대표에서 물러났습니다.</p>
+      <span class="src">PlanetF1</span>
+    </a>
+
+    <a class="card food" href="https://viva100.com/article/20261221500107" target="_blank" rel="noopener">
+      <span class="tag">식품업계 신제품</span>
+      <span class="date">12.21</span>
+      <h2>편의점 4사, 연말 홈파티 공략…셰프 협업 도시락부터 치즈 플래터까지</h2>
+      <p>이마트24는 박은영 셰프와 손잡고 '여신로제마라샹궈'(6900원) 등을 내놨고, GS25는 에드워드 리 셰프 협업 도시락을 출시했습니다. CU는 치즈 플래터(1만900원~), 세븐일레븐은 '옛날통닭한마리'(1만900원, 앱 당일픽업 8900원)를 선보였습니다.</p>
+      <span class="src">비바100</span>
+    </a>
+
+    <a class="card food" href="https://viva100.com/article/20261221500931" target="_blank" rel="noopener">
+      <span class="tag">식품업계 신제품</span>
+      <span class="date">12.21</span>
+      <h2>텐퍼센트커피, '잔망루피' 협업 겨울 딸기 음료 5종</h2>
+      <p>텐퍼센트커피가 캐릭터 '잔망루피'와 처음 협업한 겨울 딸기 시즌 음료를 22일부터 전국 매장에서 판매합니다. 딸기 치즈폼 라떼·딸기리치 스파클링 등 4종과 상시 메뉴 리얼딸기라떼로 구성되며, 25일까지 앱 주문 시 토핑 추가가 무료입니다.</p>
+      <span class="src">비바100</span>
+    </a>
+
+    <a class="card jeju" href="https://www.jejumaeil.net/news/articleView.html?idxno=407986" target="_blank" rel="noopener">
+      <span class="tag">제주 뉴스·관광</span>
+      <span class="date">12.21</span>
+      <h2>우박 피해 제주 농가에 긴급 예산 63억·특별융자 875억</h2>
+      <p>제주도가 6일 서귀포 일대 우박 피해 농가를 위해 긴급 예산 63억6000만원과 특별융자 875억원을 투입합니다. 피해 노지감귤 1만5000톤을 시장격리하고 월동무 방제비도 지원하며, 농가 피해 신고는 24일까지 읍면동에서 받습니다.</p>
+      <span class="src">제주매일</span>
+    </a>
+
+    <a class="card jeju" href="https://www.jejusori.net/news/articleView.html?idxno=509507" target="_blank" rel="noopener">
+      <span class="tag">제주 뉴스·관광</span>
+      <span class="date">12.21</span>
+      <h2>개관 10년 김창열미술관, 역대 최다 관람객 9만명 돌파</h2>
+      <p>제주도립 김창열미술관의 올해 누적 관람객이 20일 기준 9만1346명으로 2016년 개관 이후 가장 많았습니다. 개관 첫해의 약 6.7배로, 작가 인지도 상승과 10주년 특별기획전, 저지문화예술인마을 미술관들과의 연계가 효과를 냈다는 분석입니다.</p>
+      <span class="src">제주의소리</span>
+    </a>
+
+    <a class="card jeju" href="https://isplus.com/article/view/isp202612150104" target="_blank" rel="noopener">
+      <span class="tag">제주SK FC</span>
+      <span class="date">12.16</span>
+      <h2>벤투·슈퍼매치·사제 대결까지…흥행 카드 풍성해진 2027 K리그</h2>
+      <p>2027시즌 K리그1의 주요 볼거리 중 하나로 제주SK 세르지우 코스타 감독과 전북현대 파울루 벤투 감독의 '사제 대결'이 꼽혔습니다. 코스타 감독은 과거 벤투 감독의 수석코치였던 인연으로, 이번엔 적장으로 마주하게 돼 새로운 관전 포인트로 소개됩니다.</p>
+      <span class="src">일간스포츠</span>
+    </a>
+
+</section>
+
+  <a class="typhoon" href="https://www.weather.go.kr/w/special-report/list.do?prevStn=108&amp;prevKind=cmt&amp;prevCmtCd=&amp;stn=184&amp;kind=cmt&amp;date=2026-12-22" target="_blank" rel="noopener" aria-label="대설·강풍 특보 현황 — 기상청 제주 특보 바로가기">
+    <div class="ty-head">
+      <span class="ty-badge">대설·강풍 특보 없음 · 성탄절 오후부터 바람 강해짐 유의</span>
+      <span class="ty-updated">기상청 특보 현황(제주)·AccuWeather 바람·적설 예보 종합(12/22 기준)</span>
+      <span class="ty-link-hint">기상청 제주 특보 보기 →</span>
+    </div>
+    <div class="ty-body">
+      <div class="ty-map">
+        <svg viewBox="0 0 320 280" role="img" aria-label="제주 대설·강풍 현황 요약 (12/22 기준)">
+          <rect class="ty-sea" x="0" y="0" width="320" height="280" rx="14"/>
+
+          <g transform="translate(80,92)">
+            <svg class="ty-wi-icon" x="-28" y="-28" width="56" height="56"><use href="#wx-snow"/></svg>
+          </g>
+          <text class="ty-map-tag" x="80" y="150" text-anchor="middle">대설</text>
+          <text class="ty-map-label" x="80" y="166" text-anchor="middle">오늘 적설 없음 · 25일 산지 비/눈</text>
+
+          <line class="ty-grat" x1="160" y1="30" x2="160" y2="190"/>
+
+          <g transform="translate(240,92)">
+            <svg class="ty-wi-icon" x="-28" y="-28" width="56" height="56"><use href="#wx-wind"/></svg>
+          </g>
+          <text class="ty-map-tag" x="240" y="150" text-anchor="middle">강풍</text>
+          <text class="ty-map-label" x="240" y="166" text-anchor="middle">오늘 약함 · 25일 돌풍 61km/h</text>
+
+          <g>
+            <rect class="ty-legend-bg" x="10" y="200" width="300" height="58" rx="8"/>
+            <text class="ty-legend-text" x="160" y="221" text-anchor="middle">기상청 날씨해설(제주, 12/22 04:20 발표) · 오늘 구름많다가 늦은 오후부터 맑아짐</text>
+            <text class="ty-legend-text" x="160" y="238" text-anchor="middle">21일 강풍·풍랑주의보는 22일 새벽까지 해제 예고 · 25일 오후부터 바람 강해짐</text>
+          </g>
+        </svg>
+      </div>
+      <div class="ty-info">
+        <div class="ty-row">
+          <div class="ty-row-label">대설 특보 현황<em>12/22 06시 기준</em></div>
+          <div class="ty-row-main"><span class="ty-dot weak"></span>대설특보 없음 · 오늘 눈 소식 없음</div>
+          <div class="ty-row-sub">기상청 날씨해설에는 오늘 강수 언급이 없고, AccuWeather 협재 예보도 오늘 적설 확률 1%입니다. 다만 성탄절(25일) 새벽 3~6시부터 비가 내리기 시작해 중산간·산지에는 비 또는 눈이 올 수 있습니다.</div>
+        </div>
+        <div class="ty-row">
+          <div class="ty-row-label">강풍 특보 현황<em>12/22 06시 기준</em></div>
+          <div class="ty-row-main"><span class="ty-dot weak"></span>강풍특보 없음 · 오늘 바람 약함</div>
+          <div class="ty-row-sub">21일 제주시동부에 내려졌던 강풍주의보와 해상 풍랑주의보는 22일 새벽까지 순차 해제가 예고됐습니다. AccuWeather 협재 예보로 오늘 바람은 북북동 6km/h(돌풍 17km/h)로 약하지만, 25일에는 북북서 19km/h(돌풍 61km/h), 밤에는 돌풍 70km/h까지 강해질 전망입니다.</div>
+        </div>
+        <div class="ty-impact">
+          <strong>제주 영향:</strong> 오늘은 바람이 약해 이동에 큰 불편은 없겠지만, 24일 밤부터 해안 저지대는 높은 물결에 유의하고 성탄절 오후에는 찬 바람과 함께 기온이 떨어져 산간 도로 결빙과 항공기 운항 차질 가능성에 대비하는 것이 좋습니다.
+        </div>
+        <div class="ty-note">대설·강풍 특보가 새로 발표되면 기상청이 정보를 갱신합니다. 이 박스는 겨울철(12~2월) 태풍 박스를 대신해 표시됩니다.</div>
+        <div class="ty-source">기상청 특보 현황(제주, 12/22 기준) · AccuWeather 바람·적설 예보 종합</div>
+      </div>
+    </div>
+  </a>
+
+  <section class="standings" aria-label="스포츠 순위">
+    <div class="st-head">
+      <span class="st-title">스포츠 순위</span>
+      <span class="st-updated">K리그1 2026시즌 승강PO까지 완전 종료 — 광주FC가 12일 승강PO 2차전서 서울이랜드에 2-1 연장 역전승(합계 3-2)을 거두며 극적으로 1부 잔류, 2027시즌도 K리그1에서 활약(제주SK는 파이널B 1위·종합 7위 확정) · F1은 시즌 최종전 아부다비 그랑프리(12/6)에서 베르스타펜 우승, 안토넬리가 드라이버 챔피언(442점)·메르세데스가 컨스트럭터 챔피언(734점)으로 2026시즌 마감. 2027시즌 개막전은 3월 14일 바레인 GP(스프린트 포함)로 확정</span>
+    </div>
+    <div class="st-body">
+      <div class="st-col">
+        <div class="st-col-label">K리그1</div>
+        <div class="st-table-wrap">
+        <table class="st-table st-table-k">
+          <thead><tr><th>순위</th><th>팀</th><th>승</th><th>무</th><th>패</th><th>승점</th><th>득점</th><th>실점</th><th>최근5</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>FC서울</td><td>22</td><td>8</td><td>8</td><td>74</td><td>68</td><td>34</td><td><span class="st-form"><span class="fl">패</span><span class="fl">패</span><span class="fw">승</span><span class="fw">승</span><span class="fd">무</span></span></td></tr>
+            <tr><td>2</td><td>대전하나</td><td>16</td><td>11</td><td>11</td><td>59</td><td>62</td><td>47</td><td><span class="st-form"><span class="fd">무</span><span class="fw">승</span><span class="fw">승</span><span class="fl">패</span><span class="fw">승</span></span></td></tr>
+            <tr><td>3</td><td>울산HD</td><td>17</td><td>6</td><td>15</td><td>57</td><td>59</td><td>56</td><td><span class="st-form"><span class="fw">승</span><span class="fw">승</span><span class="fl">패</span><span class="fl">패</span><span class="fl">패</span></span></td></tr>
+            <tr><td>4</td><td>강원FC</td><td>13</td><td>16</td><td>9</td><td>55</td><td>50</td><td>39</td><td><span class="st-form"><span class="fl">패</span><span class="fw">승</span><span class="fl">패</span><span class="fw">승</span><span class="fd">무</span></span></td></tr>
+            <tr><td>5</td><td>전북현대</td><td>14</td><td>13</td><td>11</td><td>55</td><td>49</td><td>39</td><td><span class="st-form"><span class="fd">무</span><span class="fl">패</span><span class="fl">패</span><span class="fw">승</span><span class="fw">승</span></span></td></tr>
+            <tr><td>6</td><td>인천</td><td>14</td><td>10</td><td>14</td><td>52</td><td>48</td><td>44</td><td><span class="st-form"><span class="fw">승</span><span class="fl">패</span><span class="fw">승</span><span class="fl">패</span><span class="fl">패</span></span></td></tr>
+            <tr class="st-highlight"><td>7</td><td>제주SK</td><td>14</td><td>12</td><td>12</td><td>54</td><td>45</td><td>40</td><td><span class="st-form"><span class="fd">무</span><span class="fd">무</span><span class="fw">승</span><span class="fl">패</span><span class="fw">승</span></span></td></tr>
+            <tr><td>8</td><td>안양</td><td>13</td><td>14</td><td>11</td><td>53</td><td>45</td><td>51</td><td><span class="st-form"><span class="fw">승</span><span class="fl">패</span><span class="fd">무</span><span class="fw">승</span><span class="fw">승</span></span></td></tr>
+            <tr><td>9</td><td>포항</td><td>11</td><td>12</td><td>15</td><td>45</td><td>37</td><td>51</td><td><span class="st-form"><span class="fd">무</span><span class="fd">무</span><span class="fd">무</span><span class="fl">패</span><span class="fl">패</span></span></td></tr>
+            <tr><td>10</td><td>김천상무</td><td>8</td><td>20</td><td>10</td><td>44</td><td>41</td><td>45</td><td><span class="st-form"><span class="fd">무</span><span class="fw">승</span><span class="fl">패</span><span class="fw">승</span><span class="fw">승</span></span></td></tr>
+            <tr><td>11</td><td>부천FC1995</td><td>7</td><td>12</td><td>19</td><td>33</td><td>38</td><td>60</td><td><span class="st-form"><span class="fl">패</span><span class="fd">무</span><span class="fl">패</span><span class="fl">패</span><span class="fl">패</span></span></td></tr>
+            <tr><td>12</td><td>광주FC</td><td>5</td><td>14</td><td>19</td><td>29</td><td>40</td><td>76</td><td><span class="st-form"><span class="fd">무</span><span class="fd">무</span><span class="fw">승</span><span class="fw">승</span><span class="fl">패</span></span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="st-fixtures">
+          <div class="st-fx-label">제주SK FC 2026시즌 최종전 결과</div>
+          <div class="st-fx-row"><span class="fx-date">12.05(토) 홈</span><span class="fx-match">부천 3-0 승<em>파이널B 7위 확정</em></span></div>
+        </div>
+      </div>
+
+      <div class="st-col">
+        <div class="st-col-label">F1 드라이버 챔피언십</div>
+        <table class="st-table">
+          <thead><tr><th>순위</th><th>드라이버</th><th>포인트</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>안토넬리</td><td>442</td></tr>
+            <tr><td>2</td><td>베르스타펜</td><td>341</td></tr>
+            <tr><td>3</td><td>러셀</td><td>292</td></tr>
+            <tr><td>4</td><td>노리스</td><td>286</td></tr>
+            <tr class="st-highlight"><td>5</td><td>해밀턴</td><td>283</td></tr>
+            <tr class="st-highlight"><td>6</td><td>르클레르</td><td>262</td></tr>
+            <tr><td>7</td><td>피아스트리</td><td>200</td></tr>
+            <tr><td>8</td><td>하자르</td><td>130</td></tr>
+            <tr><td>9</td><td>로슨</td><td>91</td></tr>
+            <tr><td>10</td><td>가슬리</td><td>54</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="st-col">
+        <div class="st-col-label">F1 컨스트럭터 챔피언십</div>
+        <table class="st-table">
+          <thead><tr><th>순위</th><th>팀</th><th>포인트</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>메르세데스</td><td>734</td></tr>
+            <tr class="st-highlight"><td>2</td><td>페라리</td><td>545</td></tr>
+            <tr><td>3</td><td>맥라렌</td><td>486</td></tr>
+            <tr><td>4</td><td>레드불</td><td>485</td></tr>
+            <tr><td>5</td><td>레이싱불스</td><td>116</td></tr>
+            <tr><td>6</td><td>알핀</td><td>89</td></tr>
+            <tr><td>7</td><td>하스</td><td>32</td></tr>
+            <tr><td>8</td><td>아우디</td><td>29</td></tr>
+            <tr><td>9</td><td>윌리엄스</td><td>16</td></tr>
+            <tr><td>10</td><td>애스턴마틴</td><td>7</td></tr>
+            <tr><td>11</td><td>캐딜락</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <div class="st-fixtures">
+          <div class="st-fx-label">2026시즌 종료 · 2027시즌 개막전(한국시간, 일정 확정 시 갱신)</div>
+          <div class="st-fx-row"><span class="fx-date">2027.03.14 예정</span><span class="fx-match">바레인 GP<em>개막전</em></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="st-source">연맹 공식 경기결과·fotmob.com(K리그1) · formula1.com·racefans.net·skysports.com(F1) 종합 · 강조 표시 = 제주SK FC · 페라리</div>
+  </section>
+
+  <footer class="foot">매일 아침 자동으로 업데이트되는 데일리 뉴스 브리핑 · 이 페이지를 즐겨찾기 해두면 매일 같은 링크에서 새 소식을 볼 수 있습니다.</footer>
+</div>
+
+</body></html>
