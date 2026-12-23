@@ -182,7 +182,8 @@ header h1 span { color: var(--accent); }
     health (건강식·단백질·저당·닭가슴살), winter (겨울 간식·군고구마·붕어빵·어묵),
     kimchi (김치·반찬·장독), steambun (호빵·찐빵·만두 찜기),
     strawberry (딸기·딸기 디저트·겨울 과일), grape (포도·샤인머스캣·과일 수출),
-    egg (달걀·계란값·유제품), fish (생선·생선구이·수산 간편식)
+    egg (달걀·계란값·유제품), fish (생선·생선구이·수산 간편식),
+    toast (토스트·샌드위치·길거리 간식)
   card fields: tag, hot(bool), scene, date, title, text, points[], sources[{name,url}]; first card has cover:true (with toc[])
   thumbs (선택, 영상 카드만): ["thumbs/yt-<videoId>.jpg", …] 최대 3개. 있으면 scene 그림 대신 흐린 썸네일 배경과 세로 썸네일들이 그려진다. publish의 files로 함께 올린 파일만 쓴다.
     각 썸네일을 누르면 원본 영상이 열린다: 파일명의 영상 ID가 들어간 sources URL로 연결되므로, 썸네일을 넣은 영상은 sources에 그 영상 URL을 꼭 넣는다.
@@ -190,103 +191,117 @@ header h1 span { color: var(--accent); }
 -->
 <script id="cards-data" type="application/json">
 {
- "updated": "2026-12-23 06:30",
- "range": "자료 기준 12월 23일",
+ "updated": "2026-12-24 06:30",
+ "range": "자료 기준 12월 24일",
  "cards": [
   {
    "cover": true,
    "scene": "noodles",
    "tag": "업데이트 : 매주 월, 목",
-   "title": "칸쵸 호빵 품절, 호박값 2배",
-   "text": "채소값과 SNS 간식, 연말 홈파티, 경쟁사·CJ 소식, 요거트 시장을 모았어요. 옆으로 넘겨 보세요.",
+   "title": "이삭토스트 열풍, 편의점 케이크 완판",
+   "text": "원가·물가와 SNS 화제 먹거리, 겨울 제철 회, 경쟁사·CJ 소식, 수출 숫자를 모았어요. 옆으로 넘겨 보세요.",
    "toc": [
-    "호박값 2배",
-    "머랭롤 4,900원",
-    "칸쵸 호빵",
+    "밀가루·라면 가격",
+    "이삭토스트",
+    "안성탕면 조합",
+    "유튜브 쇼츠",
     "라면 릴스",
-    "겨울 딸기빙수",
-    "연말 홈파티",
-    "연말 신제품",
-    "농심 150억 투자",
-    "다시다 스낵",
-    "햇반·비비고 밥상",
-    "제로 요거트"
+    "겨울 방어회",
+    "편의점 케이크",
+    "겨울 한정 디저트",
+    "삼양 중국공장",
+    "CJ더마켓 개편",
+    "농식품 수출"
    ]
   },
   {
    "tag": "원가·가격",
    "hot": true,
    "scene": "price",
-   "date": "12월 21·22일 보도",
-   "title": "호박 생산자가격 한 달 새 2배, 돼지고기는 7.1%↓",
-   "text": "11월 생산자물가는 전월보다 0.4% 내렸지만, 호박은 일조량 감소와 바이러스 피해로 크게 올랐어요.",
+   "date": "12월 23일 보도",
+   "title": "밀가루값 11.3%↓, 컵라면은 7.2%↑",
+   "text": "담합 제재가 있었던 올해, 밀가루값은 연초보다 내렸지만, 가공식품 물가 상승 폭은 더 커졌어요.",
    "points": [
-    "호박 생산자가격 전월比 101.6%↑",
-    "애호박 소매가 개당 2,823원, 전년比 71.7%↑",
-    "시금치 100g 1,137원, 전년比 23.3%↑"
+    "밀가루 100g 연초 231원→11월 205원",
+    "컵라면 100g 8월 1,198원→11월 1,284원",
+    "가공식품 물가 9월 2.1%→11월 3.2% 상승"
    ],
    "sources": [
     {
-     "name": "허프포스트 12/22",
-     "url": "https://www.huffingtonpost.kr/article/263133"
-    },
-    {
-     "name": "서울신문 12/22",
-     "url": "https://www.seoul.co.kr/news/economy/2026/12/23/20261223031004"
-    },
-    {
-     "name": "위키트리 12/21",
-     "url": "https://www.wikitree.co.kr/articles/1184947"
+     "name": "데일리안 12/23",
+     "url": "https://www.dailian.co.kr/news/view/1731092/%EA%B2%A9%EB%B3%80-2026-%EA%B3%B5%EC%A0%95%EC%9C%84-%EC%8B%9D%ED%92%88-%EB%8B%B4%ED%95%A9-1%EC%A1%B0-2026"
     }
    ]
   },
   {
-   "tag": "SNS 유행 디저트",
+   "tag": "SNS 유행 먹거리",
    "hot": true,
-   "scene": "dessert",
-   "date": "12월 21·22일 보도",
-   "title": "백화점 오픈런 머랭롤, 편의점에서 4,900원",
-   "text": "얇은 머랭 시트에 생크림과 과일을 만 디저트예요. 백화점 오픈런 뒤 3주 만에 편의점에 들어왔어요.",
+   "scene": "toast",
+   "date": "12월 22·23일 보도",
+   "title": "알바생 영상 4,200만 뷰, 이삭토스트 최대 매출",
+   "text": "아르바이트생 '이순채'의 근무 영상이 유튜브에서 퍼지며 전국 매장에 주문이 몰렸어요.",
    "points": [
-    "CU 17일 업계 첫 출시, 사흘 만에 1만 개 판매",
-    "백화점은 한 조각 8,000~13,000원에 판매",
-    "최근 30일 검색 398,830회로 디저트 2위(12/22)"
+    "영상 3편 합계 4,200만 회 돌파",
+    "12월 첫째 주 일평균 매출, 11월보다 약 27%↑(업계)",
+    "12일 브랜드 출범 이후 역대 최대 매출"
    ],
    "sources": [
     {
-     "name": "한국경제 12/21",
-     "url": "https://www.hankyung.com/article/202612201085i"
+     "name": "MTN 12/22",
+     "url": "https://news.mtn.co.kr/article/2026122215591558925"
     },
     {
-     "name": "한국경제 12/21 지면",
-     "url": "https://www.hankyung.com/article/2026122135401"
-    },
-    {
-     "name": "디저트레이더 12/22",
-     "url": "https://dessertradar.com/trend/2026-12"
+     "name": "머니투데이(서플) 12/23",
+     "url": "https://supple.kr/news/cmxz76k861476cmlonlyzance"
     }
    ]
   },
   {
-   "tag": "SNS 유행 간식",
-   "hot": true,
-   "scene": "steambun",
-   "date": "12월 17·22일 보도",
-   "title": "칸쵸 초코호빵, 하루 300박스에 주문 3,000박스",
-   "text": "호빵에 새긴 이름을 찾아 인증하는 재미로 품절이 이어지고 있어요.",
+   "tag": "SNS 유행 조합",
+   "scene": "noodles",
+   "date": "12월 23일 보도",
+   "title": "대만 SNS 달군 안성탕면+죽순절임",
+   "text": "안성탕면에 현지 죽순절임 통조림 반 캔을 넣는 조리법이 대만 SNS에서 퍼졌어요.",
    "points": [
-    "칸쵸 호빵 전체 판매량 전년 동기比 77%↑",
-    "12/1~16 게시물 3,524건, 직전 2주比 61.4%↑",
-    "단팥·야채·피자·옥수수·초코 5종, 이름 300→500개 확대 계획"
+    "대만 편의점, 16~20일 라면 2봉+죽순 1캔 묶음 행사",
+    "양배추·팽이버섯·달걀·두부를 더하기도",
+    "1~11월 안성탕면 대만 수출액 23.6%↑(농심 집계, 유행과는 별개)"
    ],
    "sources": [
     {
-     "name": "뷰어스 12/22",
-     "url": "https://theviewers.co.kr/View.aspx?No=4370205"
+     "name": "데일리25 12/23",
+     "url": "https://daily25news.com/news/articleView.html?idxno=10620"
+    }
+   ]
+  },
+  {
+   "tag": "유튜브 쇼츠",
+   "hot": true,
+   "scene": "phone",
+   "date": "12월 24일 vidIQ 기준",
+   "title": "쇼츠: 마늘장아찌 54만 뷰, 보름달빵 케이크 27만 뷰",
+   "text": "집밥 저장 반찬과 시판 빵으로 만드는 크리스마스 케이크 레시피가 인기예요.",
+   "points": [
+    "마늘장아찌 54.6만 회, 시간당 6,024회",
+    "보름달빵 케이크 27.5만 회, 시간당 5,281회",
+    "찜기로 15분, 팥시루떡 32.4만 회(12/18)"
+   ],
+   "thumbs": [
+    "thumbs/yt-foCeCwpTL0I.jpg",
+    "thumbs/yt-Evx3dqVDyMM.jpg"
+   ],
+   "sources": [
+    {
+     "name": "마늘장아찌",
+     "url": "https://www.youtube.com/shorts/foCeCwpTL0I"
     },
     {
-     "name": "빅데이터뉴스 12/17",
-     "url": "https://www.thebigdata.co.kr/view.php?ud=202612171334543693d0a8833aad_23"
+     "name": "보름달빵 케이크",
+     "url": "https://www.youtube.com/shorts/Evx3dqVDyMM"
+    },
+    {
+     "name": "vidIQ 데이터",
+     "url": "https://vidiq.com"
     }
    ]
   },
@@ -322,155 +337,120 @@ header h1 span { color: var(--accent); }
    ]
   },
   {
-   "tag": "시즌 메뉴",
-   "scene": "strawberry",
-   "date": "12월 20·21일 보도",
-   "title": "한겨울 딸기빙수, 일주일 만에 20만 개",
-   "text": "설빙 생딸기 시리즈가 겨울에도 잘 팔려요. 딸기 소매가격도 한 달 전보다 크게 내렸어요.",
+   "tag": "제철 메뉴",
+   "scene": "fish",
+   "date": "12월 20일 보도",
+   "title": "제철 방어 시세 15%↓, 마트 매출은 14%↑",
+   "text": "기름이 오르는 12~1월이 가장 맛있는 때예요. 시세는 내리고 마트 매출은 늘었어요.",
    "points": [
-    "생딸기설빙 하루 평균 2만 8,500개 이상 판매",
-    "설향 딸기 500g 10,549원, 전월比 42.5%↓",
-    "이디야는 딸기 과육을 넣은 '메리베리 말차' 출시"
+    "롯데마트 자연산 방어회 300g 29,900원",
+    "12월 자연산 방어 시세, 전년比 약 15%↓",
+    "11월 롯데마트 자연산 방어 매출 약 14%↑"
    ],
    "sources": [
     {
-     "name": "세계일보 12/20",
-     "url": "https://www.segye.com/newsView/20261220500949"
-    },
-    {
-     "name": "위키트리 12/21",
-     "url": "https://www.wikitree.co.kr/articles/1184947"
-    },
-    {
-     "name": "연합뉴스(서플) 12/19",
-     "url": "https://supple.kr/news/cmxtlph65mp2xsz9uc1niaego"
+     "name": "한국경제 12/20",
+     "url": "https://www.hankyung.com/article/2026122012621"
     }
    ]
   },
   {
    "tag": "편의점·마트",
    "hot": true,
-   "scene": "store",
-   "date": "12월 21·23일 보도",
-   "title": "집에서 하는 연말 모임, CU 안주 플래터 매출 7.5배",
-   "text": "편의점은 플래터와 치킨, 이마트는 24~30일 2차 창립 행사로 홈파티 수요를 노려요.",
+   "scene": "dessert",
+   "date": "12월 23일 보도",
+   "title": "1만원대 편의점 케이크, 예약 물량 완판",
+   "text": "호텔 케이크가 최고 60만원까지 오르자 2030 수요가 편의점으로 몰렸어요.",
    "points": [
-    "CU 플래터 매출 1~11월 652.6%↑(전년比)",
-    "세븐일레븐 옛날통닭 24일부터 월말까지 10,900원",
-    "이마트 블랙앵거스 최대 50%(24~25일, 포인트 적립 시)"
+    "세븐일레븐 예약 케이크 2만 5,000개 완판, 예약 고객 62%가 2030",
+    "GS25 1만 8,800원 우유케이크 준비 물량 700개, 엿새 만에 품절",
+    "CU 4,000원 생딸기 초코 케이크, 닷새 만에 3만 개↑"
    ],
    "sources": [
     {
-     "name": "브릿지경제 12/21",
-     "url": "https://www.viva100.com/article/20261221500107"
-    },
-    {
-     "name": "지디넷코리아 12/23",
-     "url": "https://zdnet.co.kr/view/?no=20261222170108"
+     "name": "한국경제 12/23",
+     "url": "https://www.hankyung.com/article/2026122386891"
     }
    ]
   },
   {
    "tag": "경쟁사 신제품",
    "scene": "pack",
-   "date": "12월 19·22일 보도",
-   "title": "레드벨벳·해리포터·3배 오예스, 연말 간식 경쟁",
-   "text": "제과·빙과 업체가 레드벨벳 맛과 캐릭터, 큰 크기로 연말 신제품을 내놓았어요.",
+   "date": "12월 23일 보도",
+   "title": "해태 뱅쇼맛 사브레, GS25엔 아이스 딸기 찹쌀떡",
+   "text": "해외 디저트에서 착안한 과자와 요거트, 떡이 연말 디저트 자리를 노려요.",
    "points": [
-    "크라운 빅콘 레드벨벳 80만 봉, 키커바는 CU 단독 30만 개 한정",
-    "빙그레 끌레도르 '호그와트 기숙사 배정 모자' 아이스크림",
-    "해태 '오예스 빅위시케이크', 기존보다 3배 이상 크게"
+    "해태 겨울 한정 오예스 메도빅·사브레 뱅쇼맛·롤리폴리 밀크파르페맛",
+    "풀무원다논, '요거톡' 3종을 홈파티 디저트로 제안",
+    "모모즈랩 아이스 딸기 찹쌀떡, 23일 GS25 출시"
    ],
    "sources": [
     {
-     "name": "한국경제 12/22",
-     "url": "https://hankyung.com/article/202612224501g"
+     "name": "웹이코노미 12/23",
+     "url": "https://webeconomy.co.kr/news/articleView.html?idxno=2428577"
     },
     {
-     "name": "웹이코노미 12/22",
-     "url": "https://www.webeconomy.co.kr/news/articleView.html?idxno=2426408"
-    },
-    {
-     "name": "연합뉴스(서플) 12/19",
-     "url": "https://supple.kr/news/cmxtlph65mp2xsz9uc1niaego"
+     "name": "스포츠경향 12/23",
+     "url": "https://sports.khan.co.kr/article/202612231233003/"
     }
    ]
   },
   {
    "tag": "경쟁사 동향",
    "hot": true,
-   "scene": "frozen",
-   "date": "12월 22일 보도",
-   "title": "농심, 냉동김밥 '올곧'에 150억원 투자",
-   "text": "미국 트레이더조에서 품절을 일으킨 냉동김밥 업체의 전환사채를 인수했어요.",
+   "scene": "noodles",
+   "date": "12월 23일 보도",
+   "title": "삼양, 2,072억 들인 중국 공장 준공",
+   "text": "중국 자싱공장이 내년 1월 본격 가동해요. 생산한 라면은 모두 중국 내수로 공급해요.",
    "points": [
-    "농심은 단순 투자라며 경영 참여는 아니라고 설명",
-    "올곧 지난해 매출 81억원, 해외 비중 60%",
-    "'바바김밥'으로 미국·캐나다·유럽·호주 수출"
+    "연간 최대 11억 개 생산, 당초 계획보다 약 34%↑",
+    "삼양 전체 생산능력 연 40억 개 전망",
+    "중국법인 3분기 누적 매출 5,563억원, 28.7%↑"
    ],
    "sources": [
     {
-     "name": "아시아경제 12/22",
-     "url": "https://view.asiae.co.kr/article/2026122221351667648"
+     "name": "웹이코노미 12/23",
+     "url": "https://webeconomy.co.kr/news/articleView.html?idxno=2428577"
     }
    ]
   },
   {
    "tag": "CJ제일제당",
-   "hot": true,
-   "scene": "sauce",
-   "date": "12월 22일 보도",
-   "title": "다시다, 팝콘·나쵸로 변신해 인스타 4.5배",
-   "text": "조미료 다시다 맛을 입힌 스낵이 화제가 되면서 온라인 언급이 늘었어요.",
+   "scene": "store",
+   "date": "12월 23일 발표",
+   "title": "CJ더마켓, AI로 장보기 화면 새 단장",
+   "text": "자사몰 화면 디자인을 통일하고, 서비스 운영과 콘텐츠 기획에 AI 활용을 늘려요.",
    "points": [
-    "12/1~21 다시다 게시물 3,228건, 전년比 29.8%↑",
-    "인스타그램 572건으로 지난해의 4.5배",
-    "다시다를 활용한 요리 레시피 글도 다수"
+    "버튼·아이콘 등 화면 요소 600개 이상 정리",
+    "AI가 고객 리뷰 사진을 자동 분석해 콘텐츠 기획에 활용",
+    "누적 회원 487만 6,000명, 전년比 15.6%↑(9월 말)"
    ],
    "sources": [
     {
-     "name": "빅데이터뉴스 12/22",
-     "url": "https://www.thebigdata.co.kr/view.php?ud=202612221007001585d0a8833aad_23"
-    }
-   ]
-  },
-  {
-   "tag": "CJ제일제당",
-   "scene": "rice",
-   "date": "12월 22일 보도",
-   "title": "작아지는 햇반 110g, 비비고 밥상은 마닐라로",
-   "text": "적게 먹는 식단 관리 흐름에 작은 즉석밥이 커지고, 한식당 '비비고 밥상'은 필리핀에 진출했어요.",
-   "points": [
-    "즉석밥 중 작은 공기 비중 2022년 4%대→올해 상반기 16%대",
-    "햇반 백미 미니밥, 대형마트 등으로 확대 계획",
-    "비비고 밥상 필리핀 1호점 12일 개점, 네 번째 진출국"
-   ],
-   "sources": [
-    {
-     "name": "디지털데일리 12/22",
-     "url": "https://www.ddaily.co.kr/page/view/2026122212013915662"
-    },
-    {
-     "name": "소비자가만드는신문 12/22",
-     "url": "https://www.consumernews.co.kr/news/articleView.html?idxno=771088"
+     "name": "헤럴드경제 12/23",
+     "url": "https://biz.heraldcorp.com/article/10978411"
     }
    ]
   },
   {
    "tag": "시장 숫자",
-   "scene": "health",
-   "date": "12월 18일 발표",
-   "title": "무당·저당 요거트 7,540억원, 11.9% 성장",
-   "text": "엠브레인 구매 분석에서 일반 발효유는 줄고 당을 낮춘 제품은 2년째 두 자릿수로 늘었어요.",
+   "scene": "chart",
+   "date": "12월 23일 발표",
+   "title": "농식품 수출 104.7억 달러, 작년 연간 실적 넘었다",
+   "text": "12월 12일까지의 수출액이 지난해 전체 103억 9,000만 달러를 이미 넘어섰어요.",
    "points": [
-    "일반 발효유는 8,966억원으로 4.7% 감소",
-    "연령별 증가율 50대 16.9%, 60대 15.3%로 상위",
-    "떠먹는 제품 5.3%↑, 마시는 제품 2.7%↓"
+    "중남미 29.4%↑, 유럽 24.2%↑, 북미 11.7%↑",
+    "1~10월 한국산 포도 대미 수출 177.3%↑",
+    "코스트코·타깃 등에 라면·간편식 정규 매대 입점 추진"
    ],
    "sources": [
     {
-     "name": "아시아경제 12/19",
-     "url": "https://view.asiae.co.kr/article/2026121812060140856"
+     "name": "이투데이 12/24",
+     "url": "https://www.etoday.co.kr/news/view/2664563"
+    },
+    {
+     "name": "파이낸셜투데이 12/23",
+     "url": "https://www.ftoday.co.kr/news/articleView.html?idxno=372633"
     }
    ]
   }
@@ -617,6 +597,35 @@ header h1 span { color: var(--accent); }
 
   // Each scene keeps its subject in the top ~45% so the caption text below stays readable.
   const scenes = {
+    toast(ctx, w, h, r) {
+      sky(ctx, w, h, ['#f6c65b', '#f3dfae']);
+      const n = 12;
+      for (let i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.35)' : 'rgba(214,84,48,.28)'; ctx.fillRect(w * i / n, 0, w / n, h * .07); }
+      ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.beginPath(); ctx.ellipse(w * .5 + 6, h * .4, w * .36, h * .035, 0, 0, 7); ctx.fill();
+      ctx.save(); ctx.translate(w * .5, h * .27); ctx.rotate(-.06);
+      const bw = w * .56, t = h * .055;
+      const bread = (y) => {
+        ctx.fillStyle = '#b8743a'; rrect(ctx, -bw / 2, y, bw, t, t * .4); ctx.fill();
+        ctx.fillStyle = '#f0cf95'; rrect(ctx, -bw / 2 + 6, y + 5, bw - 12, t - 10, t * .28); ctx.fill();
+        ctx.fillStyle = 'rgba(160,95,45,.4)';
+        for (let k = 0; k < 14; k++) { ctx.beginPath(); ctx.arc(-bw * .44 + r() * bw * .88, y + t * .28 + r() * t * .44, 1.6, 0, 7); ctx.fill(); }
+      };
+      const wavy = (y, hh, c, amp) => {
+        ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-bw * .52, y);
+        ctx.lineTo(bw * .52, y);
+        for (let k = 0; k <= 12; k++) ctx.quadraticCurveTo(bw * (.52 - (k + .5) * .08), y + hh + (k % 2 ? amp : -amp), bw * (.52 - (k + 1) * .08), y + hh);
+        ctx.closePath(); ctx.fill();
+      };
+      bread(t * 1.15);
+      wavy(t * .7, t * .5, '#ef9a9a', 3);
+      wavy(t * .25, t * .55, '#f7cf3f', 5);
+      wavy(-t * .2, t * .5, '#fff0b8', 3);
+      wavy(-t * .55, t * .45, '#79b85a', 7);
+      bread(-t * 1.5);
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      [.38, .5, .62].forEach(x => { ctx.beginPath(); ctx.moveTo(w * x, h * .16); ctx.bezierCurveTo(w * (x + .03), h * .14, w * (x - .03), h * .12, w * x, h * .095); ctx.stroke(); });
+    },
     strawberry(ctx, w, h, r) {
       sky(ctx, w, h, ['#f9dfe3', '#f6efe6']);
       for (let i = 0; i < 14; i++) { ctx.fillStyle = ['#f3a6b8', '#ffffff', '#f6d36b'][i % 3]; ctx.beginPath(); ctx.arc(r() * w, r() * h * .45, 2 + r() * 3, 0, 7); ctx.fill(); }
