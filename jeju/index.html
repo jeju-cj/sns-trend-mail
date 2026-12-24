@@ -173,7 +173,7 @@ header h1 span { color: var(--accent); }
   CARD ORDER is enforced by the renderer: 표지(cover:true) → 쇼츠·릴스 카드(vidIQ 영상) → 뉴스 카드 → 제철 밥상(#seasonal-data, 항상 마지막). The order of cards inside the JSON does not matter.
   news card fields: tag, hot(bool), scene, date, title, text, points[], sources[{name,url}]
     - scene is painted as a wide illustration band in the middle of the card (the scene must match the card's topic).
-    - scene options: sunrise, dolphins, horses, city, road, plane, silvergrass, village, noodles, carrot, shopping, tangerine, festival, sea, market, hotel-pool, mural, lava-cave, flowers, bakery, bridge, buckwheat, offshore-wind, boat-fire, crane-collapse, barren-sea, school-construction, ferry, typhoon, trail-mat, parcel, pine-forest, autumn-trail, cheese-class, water-outage, eye-care, cinema, drought-field, gallery, ammonia-leak, pet-fair, book-talk, pavilion, bus-stop, haenyeo, marathon, craft, theme-park, exam-hall, snowy-hallasan, rain-field, media-art, uam, trail-rope, fry-robot, swindari, cargo-dump, lunch-tray, rescue-heli, xmas-market, reuse-container, black-cattle, summit, xmas-tree, mushroom, flu-shot, field-fire, egg-farm, gotjawal-trash, rocket-launch, winter-radish, veggie-crate, hail, sound-guide, cpr-heart, lemon, gotjawal-fund, camellia, winter-surf, night-concert, banner-bag, park-golf, bbq-grill, beehive, empty-lot, ledger, fish-platter, sand-crab, treadmill, underpass, farmer-tent, winter-latte, convention, satellite, solar-village, student-assembly, water-drops, hairtail, shoe-shop, polar-swim, high-waves, bread-basket, season-spring, season-summer, season-autumn, season-winter
+    - scene options: sunrise, dolphins, horses, city, road, plane, silvergrass, village, noodles, carrot, shopping, tangerine, festival, sea, market, hotel-pool, mural, lava-cave, flowers, bakery, bridge, buckwheat, offshore-wind, boat-fire, crane-collapse, barren-sea, school-construction, ferry, typhoon, trail-mat, parcel, pine-forest, autumn-trail, cheese-class, water-outage, eye-care, cinema, drought-field, gallery, ammonia-leak, pet-fair, book-talk, pavilion, bus-stop, haenyeo, marathon, craft, theme-park, exam-hall, snowy-hallasan, rain-field, media-art, uam, trail-rope, fry-robot, swindari, cargo-dump, lunch-tray, rescue-heli, xmas-market, reuse-container, black-cattle, summit, xmas-tree, mushroom, flu-shot, field-fire, egg-farm, gotjawal-trash, rocket-launch, winter-radish, veggie-crate, hail, sound-guide, cpr-heart, lemon, gotjawal-fund, camellia, winter-surf, night-concert, banner-bag, park-golf, bbq-grill, beehive, empty-lot, ledger, fish-platter, sand-crab, treadmill, underpass, farmer-tent, winter-latte, convention, satellite, solar-village, student-assembly, water-drops, hairtail, shoe-shop, polar-swim, high-waves, bread-basket, hospital, lone-dolphin, fir-forest, abalone-bowl, perfume-counter, delivery-scooter, season-spring, season-summer, season-autumn, season-winter
   shorts/reels card fields (vidIQ): platform("youtube"|"instagram"|"tiktok"), hot(bool), date("M월 D일 vidIQ 기준"), stat{value,unit,label}, title, text, tiles[3]{label,value}, sources[{name,url}]
     - thumb(선택): 영상 썸네일 파일의 상대 경로 "thumbs/<platform 약자>-<영상 ID>.jpg" (yt / ig / tt). 페이지와 함께 publish의 files로 올린 파일만 쓴다. 없으면 빼면 되고, 파일을 못 읽으면 썸네일 없이 그려진다.
       썸네일이 있으면 카드 위쪽에 또렷하게 깔리고(A안), 설명 문장 text는 화면에 나오지 않는다(제목·숫자·타일만). 썸네일을 누르면 sources 중 영상 플랫폼 URL이 열린다.
@@ -251,95 +251,6 @@ header h1 span { color: var(--accent); }
 <script id="history-data" type="application/json">
 {
  "days": [
-  {
-   "date": "2026-12-17",
-   "items": [
-    {
-     "title": "귤 서리꾼은 내가 잡는다, ‘제주 지키미 2 – 귤밭’",
-     "topic": "인스타 릴스",
-     "place": "",
-     "urls": [
-      "https://www.instagram.com/reel/Dgr5h99JCoi/"
-     ]
-    },
-    {
-     "title": "12월 비 평년의 1.9배, 월동채소 5종 농업재해 인정",
-     "topic": "지역 이슈",
-     "place": "",
-     "urls": [
-      "https://www.jejusori.net/news/articleView.html?idxno=509335",
-      "https://www.jejunews.com/news/articleView.html?idxno=2229470"
-     ]
-    },
-    {
-     "title": "일본 관광객 10만 명 눈앞, 3년 연속 늘었다",
-     "topic": "관광 동향",
-     "place": "",
-     "urls": [
-      "https://www.jejusori.net/news/articleView.html?idxno=509344"
-     ]
-    },
-    {
-     "title": "섬식 대신 상대식, BRT 정류장 바꾼다는데 ‘재검토’ 요구",
-     "topic": "지역 이슈",
-     "place": "",
-     "urls": [
-      "https://www.jejunews.com/news/articleView.html?idxno=2229463"
-     ]
-    },
-    {
-     "title": "곶자왈 숲과 곤충 농장, ‘우수 치유농장’ 2곳 추가",
-     "topic": "계절 · 체험",
-     "place": "",
-     "urls": [
-      "https://www.jejusori.net/news/articleView.html?idxno=509343"
-     ]
-    },
-    {
-     "title": "한 개 1만 원, 드림타워 미니 크리스마스 케이크 7종",
-     "topic": "맛집 · 디저트",
-     "place": "",
-     "urls": [
-      "https://www.jejunews.com/news/articleView.html?idxno=2229475",
-      "https://www.headlinejeju.co.kr/news/articleView.html?idxno=603919"
-     ]
-    },
-    {
-     "title": "구좌당근에 오렌지 한 잔, 호텔 카페 겨울 한정 4종",
-     "topic": "맛집 · 카페",
-     "place": "",
-     "urls": [
-      "https://www.thepublic.kr/news/articleView.html?idxno=331125"
-     ]
-    },
-    {
-     "title": "독일풍 야외 장터, 바이나흐튼 크리스마스마켓",
-     "topic": "쇼핑 · 크리스마스 마켓",
-     "place": "",
-     "urls": [
-      "https://www.jeju.com/blog/jeju-christmas-markets"
-     ]
-    },
-    {
-     "title": "제주공항에서만 파는 해녀·감귤·돌하르방 키링",
-     "topic": "쇼핑 · 공항 한정",
-     "place": "",
-     "urls": [
-      "https://www.fnnews.com/news/202612111252071443",
-      "https://www.gukjenews.com/news/articleView.html?idxno=3779669"
-     ]
-    },
-    {
-     "title": "차 두고 눈꽃 보러, 한라눈꽃버스 다시 달려요",
-     "topic": "다가오는 일정",
-     "place": "",
-     "urls": [
-      "https://www.newsnjeju.com/news/articleView.html?idxno=306753",
-      "https://www.newsjeju.net/news/articleView.html?idxno=429734"
-     ]
-    }
-   ]
-  },
   {
    "date": "2026-12-18",
    "items": [
@@ -1131,25 +1042,136 @@ header h1 span { color: var(--accent); }
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-25",
+   "items": [
+    {
+     "title": "“어야~ 제주에 이마트 생겼댄”, 1996년 추억 소환",
+     "topic": "인스타 릴스",
+     "urls": [
+      "https://www.instagram.com/reel/Dg92l2RBWw-/"
+     ]
+    },
+    {
+     "title": "한겨울에만 열리는 분홍 동백 숲",
+     "topic": "틱톡",
+     "urls": [
+      "https://www.tiktok.com/@korea.tips.888/video/7719480475235912980"
+     ]
+    },
+    {
+     "title": "제주대병원, 제주 첫 상급종합병원 됐다",
+     "topic": "지역 이슈",
+     "urls": [
+      "https://www.jejunews.com/news/articleView.html?idxno=2229684"
+     ]
+    },
+    {
+     "title": "성탄절 눈 예보, 산지 최대 30㎝",
+     "topic": "계절 · 날씨",
+     "urls": [
+      "https://www.mediajeju.com/news/articleView.html?idxno=368123",
+      "https://www.jejusori.net/news/articleView.html?idxno=509623"
+     ]
+    },
+    {
+     "title": "바다로 돌아간 돌고래 ‘안목이’, 상처 입은 채 발견",
+     "topic": "커뮤니티 화제",
+     "urls": [
+      "https://www.news1.kr/local/jeju/6398029"
+     ]
+    },
+    {
+     "title": "‘제주 홀대’ 논란에 정부, 제주발전 TF 꾸린다",
+     "topic": "지역 이슈",
+     "urls": [
+      "https://www.jejusori.net/news/articleView.html?idxno=509665",
+      "https://www.jejumaeil.net/news/articleView.html?idxno=408107"
+     ]
+    },
+    {
+     "title": "남원·성산·표선 특별재난지역, 우박으론 전국 처음",
+     "topic": "지역 이슈",
+     "urls": [
+      "https://www.jejusori.net/news/articleView.html?idxno=509589"
+     ]
+    },
+    {
+     "title": "봄 제주 트레일러닝, 5분 만에 접수 마감",
+     "topic": "관광 동향",
+     "urls": [
+      "https://www.mediajeju.com/news/articleView.html?idxno=368015"
+     ]
+    },
+    {
+     "title": "줄기만 하던 한라산 구상나무 숲, 처음 늘었다",
+     "topic": "계절 · 자연",
+     "urls": [
+      "https://www.jejumaeil.net/news/articleView.html?idxno=408074",
+      "https://www.khan.co.kr/article/202612231530021/"
+     ]
+    },
+    {
+     "title": "공항 5㎞ 안 고기국수 4곳, 9천 원부터",
+     "topic": "맛집 · 고기국수",
+     "place": "삼대국수회관·먹돌고기국수·자매국수·올래국수",
+     "urls": [
+      "https://www.jeju.com/blog/restaurants-jeju-airport-haejangguk"
+     ]
+    },
+    {
+     "title": "전복물회냐 각재기국이냐, 공항 근처 바다 밥상",
+     "topic": "맛집 · 물회와 생선국",
+     "place": "도두해녀의집·순옥이네 명가·앞뱅디식당",
+     "urls": [
+      "https://www.jeju.com/blog/restaurants-jeju-airport-haejangguk"
+     ]
+    },
+    {
+     "title": "제주공항 면세점에 샤넬 화장품 매장 열었다",
+     "topic": "쇼핑 · 신규 매장",
+     "place": "롯데면세점 제주공항점",
+     "urls": [
+      "https://zdnet.co.kr/view/?no=20261222085810"
+     ]
+    },
+    {
+     "title": "제주 배달앱 ‘먹깨비’, 연휴에 2천 원 자동 할인",
+     "topic": "쇼핑 · 배달 할인",
+     "place": "먹깨비",
+     "urls": [
+      "https://www.jejusori.net/news/articleView.html?idxno=509643"
+     ]
+    },
+    {
+     "title": "서귀포도서관 방학 탐험대, 선착순 15명씩",
+     "topic": "다가오는 일정",
+     "place": "서귀포도서관",
+     "urls": [
+      "https://www.newsnjeju.com/news/articleView.html?idxno=307594"
+     ]
+    }
+   ]
   }
  ]
 }
 </script>
 <script id="cards-data" type="application/json">
 {
- "updated": "2026-12-24 06:30",
- "range": "12월 18일 ~ 12월 24일",
+ "updated": "2026-12-25 06:30",
+ "range": "12월 19일 ~ 12월 25일",
  "cards": [
   {
    "cover": true,
    "tag": "이번 주 제주",
-   "text": "공공기관 이전은 제주 1곳뿐, 500원 항공권도 나왔어요. 옆으로 넘겨 보세요.",
+   "text": "제주 첫 상급종합병원이 나왔고, 성탄절 오후부터는 눈과 강풍이 와요. 옆으로 넘겨 보세요.",
    "toc": [
-    "공공기관 이전",
-    "500원 항공권",
-    "제주 위성 공장",
-    "갈치 가격 비교",
-    "칠성로 새 매장",
+    "첫 상급종합병원",
+    "성탄절 눈·강풍",
+    "돌고래 안목이",
+    "공항 근처 고기국수",
+    "샤넬 공항 매장",
     "제철 음식"
    ]
   },
@@ -1229,239 +1251,234 @@ header h1 span { color: var(--accent); }
   },
   {
    "tag": "지역 이슈",
-   "hot": true,
-   "scene": "city",
-   "date": "12월 23일 발표",
-   "title": "공공기관 174곳 옮기는데 제주는 단 1곳",
-   "text": "정부의 제2차 지방이전 계획에서 제주는 희망한 34곳 가운데 한국문화관광연구원만 받게 됐어요.",
+   "scene": "hospital",
+   "date": "12월 24일 발표",
+   "title": "제주대병원, 제주 첫 상급종합병원 됐다",
+   "text": "보건복지부가 새해부터 3년간 제주대병원을 상급종합병원으로 지정했어요.",
    "points": [
-    "마사회는 영천, 공항공사는 청주로",
-    "도지사 “수용 못 해”, 정부에 별도 대책 촉구",
-    "연수원 제주 이전은 앞으로 협의"
+    "지정 기간은 2027~2029년",
+    "새해부터 첫 진료엔 진료의뢰서가 있어야 건강보험 적용",
+    "지난해 도외 병원 찾은 도민 14만 1,177명"
    ],
    "sources": [
     {
      "name": "제주일보",
-     "url": "https://www.jejunews.com/news/articleView.html?idxno=2229646"
-    },
-    {
-     "name": "뉴스제주",
-     "url": "https://www.newsjeju.net/news/articleView.html?idxno=430233"
+     "url": "https://www.jejunews.com/news/articleView.html?idxno=2229684"
     }
-   ]
+   ],
+   "hot": true
   },
   {
-   "tag": "관광 동향",
-   "hot": true,
-   "scene": "plane",
-   "date": "12월 23일 보도",
-   "title": "관광객 감소세로 돌아선 제주, 500원 항공권 등장",
-   "text": "누적 관광객이 22일 기준 1,346만 7,904명으로, 올해 처음 지난해보다 적어졌어요.",
+   "tag": "계절 · 날씨",
+   "scene": "snowy-hallasan",
+   "date": "12월 25~27일",
+   "title": "성탄절 눈 예보, 산지 최대 30㎝",
+   "text": "비가 늦은 오후부터 눈으로 바뀌고 태풍급 강풍이 함께 불 것으로 예보됐어요.",
    "points": [
-    "12월 1~22일 내국인은 18.8% 감소",
-    "1월 2일 김포발 제주행 운임 500원",
-    "유류할증료 등을 더하면 2만 9,800원"
+    "산지 10~20㎝, 중산간 5~15㎝",
+    "26일 아침 영하 1도 안팎, 낮에도 2~3도",
+    "5·16도로와 1100도로는 특히 조심"
+   ],
+   "sources": [
+    {
+     "name": "미디어제주",
+     "url": "https://www.mediajeju.com/news/articleView.html?idxno=368123"
+    },
+    {
+     "name": "제주의소리",
+     "url": "https://www.jejusori.net/news/articleView.html?idxno=509623"
+    }
+   ],
+   "hot": true
+  },
+  {
+   "tag": "커뮤니티 화제",
+   "scene": "lone-dolphin",
+   "date": "12월 24일 보도",
+   "title": "바다로 돌아간 돌고래 ‘안목이’, 상처 입은 채 발견",
+   "text": "11월 제주 바다에 풀려난 남방큰돌고래가 지친 모습으로 물 위에 떠 있었어요.",
+   "points": [
+    "한 시간 넘게 수면에 머물러",
+    "상처는 선박 스크루 때문으로 추정",
+    "배를 따라다녀 야생 적응 우려"
+   ],
+   "sources": [
+    {
+     "name": "뉴스1",
+     "url": "https://www.news1.kr/local/jeju/6398029"
+    }
+   ],
+   "hot": true
+  },
+  {
+   "tag": "지역 이슈",
+   "scene": "city",
+   "date": "12월 24일 발표",
+   "title": "‘제주 홀대’ 논란에 정부, 제주발전 TF 꾸린다",
+   "text": "공공기관 이전 발표 하루 만에 나온 후속 대책으로, 30일 첫 회의가 열려요.",
+   "points": [
+    "국무2차장 주재, 관계 부처와 제주도 참여",
+    "에너지·위성·바이오와 관광 지원 논의",
+    "도지사는 성탄 연휴 1인 시위 취소"
    ],
    "sources": [
     {
      "name": "제주의소리",
-     "url": "https://www.jejusori.net/news/articleView.html?idxno=509565"
+     "url": "https://www.jejusori.net/news/articleView.html?idxno=509665"
+    },
+    {
+     "name": "제주매일",
+     "url": "https://www.jejumaeil.net/news/articleView.html?idxno=408107"
     }
    ]
   },
   {
    "tag": "지역 이슈",
-   "scene": "satellite",
-   "date": "12월 23일 협약",
-   "title": "제주에서 위성 찍어낸다, 한화시스템 1조 원대 투자",
-   "text": "제주도와 한화시스템이 서귀포 하원테크노캠퍼스에서 우주산업 투자협약을 맺었어요.",
+   "scene": "hail",
+   "date": "12월 23일 선포",
+   "title": "남원·성산·표선 특별재난지역, 우박으론 전국 처음",
+   "text": "12월 6일 쏟아진 대형 우박으로 세 지역의 잠정 피해액이 100억 원을 넘었어요.",
    "points": [
-    "2027년부터 제주에서 위성 양산 계획",
-    "하원에 생산시설·지상국 확충 추진",
-    "위성 관제·영상정보 서비스까지"
+    "성산 46억·표선 34억·남원 24억 원대 피해",
+    "건보료·전기·통신료 감면 등 최대 39개 지원",
+    "재난지원금은 1월 중 지급 예정"
    ],
    "sources": [
-    {
-     "name": "뉴스1",
-     "url": "https://www.news1.kr/local/jeju/6397028"
-    }
-   ]
-  },
-  {
-   "tag": "생활 · 에너지",
-   "scene": "solar-village",
-   "date": "12월 23일 보도",
-   "title": "우리 집 태양광 전기, 남으면 이웃에 판다",
-   "text": "제주 4개 모델이 분산에너지 특화지역에 뽑혀, 내년 중반부터 차례로 전력을 공급할 계획이에요.",
-   "points": [
-    "함덕 마음에온, 신례1리·강정마을",
-    "용암해수산업단지도 포함",
-    "남는 전기를 주택·상가·기업에 공급"
-   ],
-   "sources": [
-    {
-     "name": "제주매일",
-     "url": "https://www.jejumaeil.net/news/articleView.html?idxno=408077"
-    }
-   ]
-  },
-  {
-   "tag": "커뮤니티 화제",
-   "hot": true,
-   "scene": "student-assembly",
-   "date": "12월 23일",
-   "title": "제주대 21년 만의 학생총회, 509명 모였다",
-   "text": "대법원장 탄핵소추를 규탄하는 안건이 과반 찬성으로 가결됐지만, 총회는 파행으로 끝났어요.",
-   "points": [
-    "성립 기준은 재학생 20분의 1, 430명",
-    "공공기관 이전 규탄안 상정에 학생들 반발",
-    "총학생회장이 폐회를 선언하고 퇴장"
-   ],
-   "sources": [
-    {
-     "name": "뉴스1",
-     "url": "https://www.news1.kr/local/jeju/6397266"
-    },
     {
      "name": "제주의소리",
-     "url": "https://www.jejusori.net/news/articleView.html?idxno=509601"
+     "url": "https://www.jejusori.net/news/articleView.html?idxno=509589"
     }
    ]
   },
   {
-   "tag": "인증샷 명소",
-   "scene": "water-drops",
-   "date": "12월 23일 보도",
-   "title": "물방울 화가 미술관, 개관 10년 만에 9만 명 돌파",
-   "text": "김창열미술관의 올해 관람객이 20일 기준 9만 1,346명으로 역대 가장 많아요.",
+   "tag": "관광 동향",
+   "scene": "marathon",
+   "date": "12월 18일 보도",
+   "title": "봄 제주 트레일러닝, 5분 만에 접수 마감",
+   "text": "4월 대회 접수에 1만 5천 명이 몰려 10㎞와 36㎞ 종목이 순식간에 찼어요.",
    "points": [
-    "2016년 개관 첫해의 약 6.7배",
-    "건축물 보러 오는 방문객도 늘어",
-    "저지문화예술인마을 전시와 함께 관람"
+    "2027년 4월 8~11일 개최",
+    "유채꽃 길·오름·숲길·해변을 달려요",
+    "100㎞는 3일간 나눠 달리는 방식"
    ],
    "sources": [
     {
-     "name": "제주일보",
-     "url": "https://www.jejunews.com/news/articleView.html?idxno=2229649"
+     "name": "미디어제주",
+     "url": "https://www.mediajeju.com/news/articleView.html?idxno=368015"
     }
    ]
   },
   {
-   "tag": "계절 · 날씨",
-   "scene": "high-waves",
-   "date": "12월 23~27일",
-   "title": "연휴 바다 조심, 제주 해안에 안전 ‘주의보’",
-   "text": "밀물·썰물 차가 큰 시기에 궂은 날씨가 겹쳐 해경이 위험예보를 냈어요.",
+   "tag": "계절 · 자연",
+   "scene": "fir-forest",
+   "date": "12월 23일 발표",
+   "title": "줄기만 하던 한라산 구상나무 숲, 처음 늘었다",
+   "text": "2006년부터 네 번 조사한 가운데 숲 면적이 늘어난 건 이번이 처음이에요.",
    "points": [
-    "25~27일 강한 바람과 높은 파도 예상",
-    "서귀포 연안 파도 최고 3.5m",
-    "방파제·갯바위는 상황에 따라 출입 통제"
+    "606.0㏊에서 608.9㏊로, 축구장 약 4개",
+    "고사목 사이에서 어린나무가 자라",
+    "2006년보다는 아직 23.6% 적어"
    ],
    "sources": [
     {
      "name": "제주매일",
-     "url": "https://www.jejumaeil.net/news/articleView.html?idxno=408073"
-    }
-   ]
-  },
-  {
-   "tag": "맛집 · 갈치",
-   "hot": true,
-   "scene": "hairtail",
-   "date": "12월 23일 정리",
-   "title": "갈치 한 상 2인 3만 4천 원부터, 5곳 가격 비교",
-   "text": "조림부터 통갈치구이까지, 온라인 예약이 되는 갈치 식당 5곳의 2인 가격이에요.",
-   "points": [
-    "예원이네은갈치조림 3만 4천 원",
-    "정희손맛 5만 원부터, 곽나루 6만 6천 원부터",
-    "춘심이네 7만 8천 원부터, 갈치관 7만 9천 원"
-   ],
-   "sources": [
+     "url": "https://www.jejumaeil.net/news/articleView.html?idxno=408074"
+    },
     {
-     "name": "제주닷컴",
-     "url": "https://www.jeju.com/blog/food-hairtail-restaurants-price-comparison"
+     "name": "경향신문",
+     "url": "https://www.khan.co.kr/article/202612231530021/"
     }
    ]
   },
   {
-   "tag": "맛집 · 빵집",
-   "scene": "bread-basket",
+   "tag": "맛집 · 고기국수",
+   "scene": "noodles",
    "date": "12월 11일 업데이트",
-   "title": "마농바게트부터 동백빵까지, 제주 빵집 투어",
-   "text": "함덕·남원·효돈 동네 빵집 3곳의 대표 빵과 영업 정보예요.",
+   "title": "공항 5㎞ 안 고기국수 4곳, 9천 원부터",
+   "text": "도착하자마자, 또는 떠나기 전에 들르기 좋은 국숫집의 가격과 영업시간이에요.",
    "points": [
-    "함덕 오드랑: 마농바게트, 오전 7시부터",
-    "남원 수와래: 동백빵·소금빵, 수·목 휴무",
-    "효돈 남양당: 쌀쑥찐빵, 오전 5시부터"
+    "삼대국수회관 9천 원, 새벽 1시 30분까지",
+    "먹돌 1만 원, 공항에서 1.2㎞",
+    "자매 1만 원(수 휴무)·올래 1만 1천 원(일 휴무)"
    ],
    "sources": [
     {
      "name": "제주닷컴",
-     "url": "https://www.jeju.com/blog/jeju-bakery-tour"
+     "url": "https://www.jeju.com/blog/restaurants-jeju-airport-haejangguk"
+    }
+   ],
+   "hot": true
+  },
+  {
+   "tag": "맛집 · 물회와 생선국",
+   "scene": "abalone-bowl",
+   "date": "12월 11일 업데이트",
+   "title": "전복물회냐 각재기국이냐, 공항 근처 바다 밥상",
+   "text": "도두동 물회집 두 곳과 연동 향토 식당의 대표 메뉴 가격이에요.",
+   "points": [
+    "도두해녀의집: 전복물회 1만 2천 원",
+    "순옥이네 명가: 전복물회 1만 7천 원",
+    "앞뱅디식당: 각재기국·멜국 1만 1천 원"
+   ],
+   "sources": [
+    {
+     "name": "제주닷컴",
+     "url": "https://www.jeju.com/blog/restaurants-jeju-airport-haejangguk"
     }
    ]
   },
   {
    "tag": "쇼핑 · 신규 매장",
-   "hot": true,
-   "scene": "shoe-shop",
-   "date": "12월 23일 개점",
-   "title": "칠성로에 신발 편집숍 ‘폴더 하이라이트’ 오픈",
-   "text": "스니커즈와 겨울 부츠, 도보 여행용 컴포트 슈즈를 한곳에 모은 매장이에요.",
+   "scene": "perfume-counter",
+   "date": "12월 17~18일 개점",
+   "title": "제주공항 면세점에 샤넬 화장품 매장 열었다",
+   "text": "롯데면세점 제주공항점에 샤넬과 고급 향수 브랜드 두 곳이 들어왔어요.",
    "points": [
-    "1월 6일까지 구매액별 1만~3만 원 할인",
-    "한정 리유저블백·캐리어 이름표 선착순",
-    "머렐·버켄스탁·어그 등 입점"
+    "샤넬: 향수·메이크업·스킨케어",
+    "프레데릭 말은 제주 면세점 첫 입점",
+    "프레데릭 말·킬리안은 구매 사은품"
    ],
    "sources": [
     {
-     "name": "뉴스탭",
-     "url": "https://www.newstap.co.kr/news/articleView.html?idxno=340811"
-    },
-    {
-     "name": "테넌트뉴스",
-     "url": "https://tnnews.co.kr/archives/302761"
+     "name": "지디넷코리아",
+     "url": "https://zdnet.co.kr/view/?no=20261222085810"
     }
-   ]
+   ],
+   "hot": true
   },
   {
-   "tag": "쇼핑 · 전통시장",
-   "hot": true,
-   "scene": "xmas-market",
-   "date": "12월 24~25일",
-   "title": "동문시장에 6m 트리, 이틀간 크리스마스 마켓",
-   "text": "제주동문재래시장이 연말 감사 행사로 트리와 조명, 포토존을 꾸며요.",
+   "tag": "쇼핑 · 배달 할인",
+   "scene": "delivery-scooter",
+   "date": "12월 24~27일",
+   "title": "제주 배달앱 ‘먹깨비’, 연휴에 2천 원 자동 할인",
+   "text": "배달비를 빼고 1만 5천 원 이상 주문하면 배달과 포장 모두 할인돼요.",
    "points": [
-    "24일 낮 12~2시 선착순 떡국 나눔",
-    "24일 오후 3~5시 브라스밴드 캐럴",
-    "뱅쇼 시음·타로 체험, 조명은 31일까지"
+    "선착순 7,600명, 1인 1회",
+    "기존 쿠폰과 함께 쓸 수 있어요",
+    "예산이 떨어지면 일찍 끝나요"
    ],
    "sources": [
     {
-     "name": "뉴스N제주",
-     "url": "https://www.newsnjeju.com/news/articleView.html?idxno=307505"
-    },
-    {
-     "name": "헤드라인제주",
-     "url": "https://www.headlinejeju.co.kr/news/articleView.html?idxno=604217"
+     "name": "제주의소리",
+     "url": "https://www.jejusori.net/news/articleView.html?idxno=509643"
     }
    ]
   },
   {
    "tag": "다가오는 일정",
-   "scene": "polar-swim",
-   "date": "2027년 1월 1일",
-   "title": "새해 첫날 중문 바다로 ‘풍덩’, 펭귄수영대회",
-   "text": "중문색달해수욕장에서 제28회 서귀포 겨울바다 국제펭귄수영대회가 열려요.",
+   "scene": "book-talk",
+   "date": "12월 27일 접수 시작",
+   "title": "서귀포도서관 방학 탐험대, 선착순 15명씩",
+   "text": "초등 1~3학년이 6주 동안 문해력과 로봇을 배우는 겨울방학 프로그램이에요.",
    "points": [
-    "참가 접수는 조기 마감, 입수는 500명",
-    "125명씩 네 번에 나눠 바다로",
-    "댄스파티·펭귄 닭싸움·타로점 부대행사"
+    "문해력반: 1월 13일부터 수요일 오전",
+    "로봇반: 1월 15일부터 금요일 오후",
+    "접수는 27일 오전 10시·오후 2시부터"
    ],
    "sources": [
     {
-     "name": "제주의소리",
-     "url": "https://www.jejusori.net/news/articleView.html?idxno=508951"
+     "name": "뉴스N제주",
+     "url": "https://www.newsnjeju.com/news/articleView.html?idxno=307594"
     }
    ]
   }
@@ -1620,6 +1637,92 @@ header h1 span { color: var(--accent); }
   }
 
   const scenes = {
+    hospital(ctx, w, h, r) {
+      // a general hospital building with a cross sign, an ambulance and trees
+      sky(ctx, w, h, ['#8fc3de', '#d3e9f1', '#f3f7f4']);
+      cloud(ctx, w * .1, h * .2, h * .13, .85); cloud(ctx, w * .84, h * .16, h * .12, .8);
+      hills(ctx, w, h, h * .66, h * .16, '#8fb08c', r, 5);
+      ctx.fillStyle = '#b9c0c4'; ctx.fillRect(0, h * .84, w, h * .16);
+      ctx.fillStyle = '#e4eaed'; ctx.fillRect(w * .24, h * .4, w * .52, h * .45);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(w * .38, h * .1, w * .24, h * .75);
+      ctx.fillStyle = '#6fa6c4';
+      for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) { ctx.fillRect(w * (.26 + i * .028), h * (.46 + j * .12), w * .018, h * .07); ctx.fillRect(w * (.64 + i * .028), h * (.46 + j * .12), w * .018, h * .07); }
+      for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) ctx.fillRect(w * (.4 + i * .042), h * (.42 + j * .11), w * .026, h * .06);
+      ctx.fillStyle = '#d9433f'; ctx.fillRect(w * .5 - h * .035, h * .15, h * .07, h * .21); ctx.fillRect(w * .5 - h * .105, h * .22, h * .21, h * .07);
+      ctx.fillStyle = '#3c5a6b'; ctx.fillRect(w * .46, h * .75, w * .08, h * .1);
+      ctx.fillStyle = '#fff'; ctx.fillRect(w * .8, h * .64, w * .12, h * .22); ctx.fillRect(w * .77, h * .73, w * .04, h * .13);
+      ctx.fillStyle = '#d9433f'; ctx.fillRect(w * .8, h * .77, w * .12, h * .03); ctx.fillRect(w * .85, h * .61, w * .02, h * .03);
+      ctx.fillStyle = '#333'; [.8, .89].forEach(x => { ctx.beginPath(); ctx.arc(w * x, h * .87, h * .045, 0, 7); ctx.fill(); });
+      [.06, .14, .2].forEach(x => { ctx.fillStyle = '#6b4a34'; ctx.fillRect(w * x - 2, h * .7, 4, h * .16); ctx.fillStyle = '#3f7a4c'; ctx.beginPath(); ctx.arc(w * x, h * .64, h * .11, 0, 7); ctx.fill(); });
+    },
+    'lone-dolphin'(ctx, w, h, r) {
+      // one tired dolphin floating at the surface, a small boat in the distance
+      sky(ctx, w, h, ['#7f98a8', '#b9c8cd', '#dfe4df']);
+      ctx.fillStyle = '#66786f'; ctx.beginPath(); ctx.moveTo(w * .55, h * .36); ctx.quadraticCurveTo(w * .8, h * .2, w, h * .32); ctx.lineTo(w, h * .36); ctx.fill();
+      ctx.fillStyle = '#3d7688'; ctx.fillRect(0, h * .36, w, h * .64);
+      ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 2; for (let i = 0; i < 40; i++) { const x = r() * w, y = h * (.4 + r() * .55); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 10 + r() * 20, y); ctx.stroke(); }
+      ctx.fillStyle = '#f5f5f0'; ctx.beginPath(); ctx.moveTo(w * .76, h * .36); ctx.lineTo(w * .94, h * .36); ctx.lineTo(w * .91, h * .47); ctx.lineTo(w * .79, h * .47); ctx.fill(); ctx.fillRect(w * .82, h * .24, w * .06, h * .13); ctx.fillStyle = '#2f5f7a'; ctx.fillRect(w * .83, h * .27, w * .04, h * .05); ctx.fillStyle = '#d9433f'; ctx.fillRect(w * .778, h * .39, w * .15, h * .025);
+      const x = w * .4, y = h * .64, s = h * .3;
+      ctx.fillStyle = '#4f626e'; ctx.beginPath(); ctx.moveTo(x - s * 1.7, y + s * .1); ctx.quadraticCurveTo(x - s * .5, y - s * .75, x + s * 1.05, y - s * .2); ctx.quadraticCurveTo(x + s * 1.25, y - s * .14, x + s * 1.6, y - s * .02); ctx.quadraticCurveTo(x + s * 1.65, y + s * .12, x + s * 1.2, y + s * .15); ctx.quadraticCurveTo(x, y + s * .5, x - s * 1.7, y + s * .1); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x - s * .4, y - s * .36); ctx.quadraticCurveTo(x - s * .25, y - s * .6, x - s * .4, y - s * .72); ctx.quadraticCurveTo(x + s * .05, y - s * .7, x + s * .2, y - s * .42); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x - s * 1.55, y + s * .1); ctx.lineTo(x - s * 2.15, y - s * .3); ctx.lineTo(x - s * 1.95, y + s * .1); ctx.lineTo(x - s * 2.1, y + s * .4); ctx.fill();
+      ctx.fillStyle = '#1b262c'; ctx.beginPath(); ctx.arc(x + s * .95, y - s * .03, s * .05, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#d7a5a0'; ctx.lineWidth = 2.5; [0, .16, .32].forEach(d => { ctx.beginPath(); ctx.moveTo(x - s * (.1 - d), y - s * .3); ctx.lineTo(x - s * (.2 - d), y - s * .05); ctx.stroke(); });
+      ctx.fillStyle = 'rgba(61,118,136,.9)'; ctx.beginPath(); ctx.ellipse(x - s * .2, y + s * .38, s * 2.1, s * .24, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x - s * .2, y + s * .24, s * 2, s * .14, 0, Math.PI, 0, true); ctx.stroke();
+    },
+    'fir-forest'(ctx, w, h, r) {
+      // Hallasan fir forest: bare grey dead trunks with young green firs between them
+      sky(ctx, w, h, ['#87aecb', '#c9dde6', '#eef3ee']);
+      ctx.fillStyle = '#7b93a0'; ctx.beginPath(); ctx.moveTo(0, h * .62); ctx.quadraticCurveTo(w * .3, h * .5, w * .42, h * .2); ctx.lineTo(w * .58, h * .2); ctx.quadraticCurveTo(w * .7, h * .5, w, h * .6); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill();
+      hills(ctx, w, h, h * .74, h * .08, '#6f8a62', r, 6);
+      ctx.strokeStyle = '#d8d5cb'; ctx.lineCap = 'round';
+      for (let i = 0; i < 9; i++) { const x = w * (.05 + i * .115), y = h * .92, t = h * (.55 + r() * .15); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 3, y - t); ctx.stroke(); ctx.lineWidth = 2; for (let k = 1; k < 5; k++) { const yy = y - t * (.35 + k * .13), d = h * (.12 - k * .015); ctx.beginPath(); ctx.moveTo(x - d, yy - 4); ctx.lineTo(x + 2, yy + 3); ctx.lineTo(x + d, yy - 6); ctx.stroke(); } }
+      for (let i = 0; i < 13; i++) { const x = w * (.01 + i * .082), y = h * (.93 + r() * .06), s = h * (.3 + r() * .2);
+        for (let k = 0; k < 4; k++) { ctx.fillStyle = k % 2 ? '#2f6b4a' : '#26583d'; const b = y - k * s * .22, q = s * (.36 - k * .07); ctx.beginPath(); ctx.moveTo(x, b - s * .4); ctx.lineTo(x - q, b); ctx.lineTo(x + q, b); ctx.fill(); }
+        ctx.fillStyle = '#5a4a86'; ctx.beginPath(); ctx.ellipse(x, y - s * 1.02, 2.2, 4.5, 0, 0, 7); ctx.fill(); }
+    },
+    'abalone-bowl'(ctx, w, h, r) {
+      // iced abalone mulhoe and a clear fish soup side by side
+      ctx.fillStyle = '#d9c3a0'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = 'rgba(120,80,40,.15)'; for (let i = 0; i < 6; i++) ctx.fillRect(0, h * i / 6, w, 2);
+      [[.33, '#c9482f'], [.69, '#e9dfb8']].forEach(([fx, c], n) => { const x = w * fx, y = h * .52, R = h * .42;
+        ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(x + 5, y + 8, R * 1.35, R, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = n ? '#3f4447' : '#f7f4ec'; ctx.beginPath(); ctx.ellipse(x, y, R * 1.35, R, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, R * 1.18, R * .84, 0, 0, 7); ctx.fill();
+        if (!n) { for (let i = 0; i < 9; i++) { ctx.fillStyle = 'rgba(255,255,255,.55)'; const a = r() * 7, d = r() * R * .7; ctx.save(); ctx.translate(x + Math.cos(a) * d * 1.3, y + Math.sin(a) * d * .85); ctx.rotate(a); ctx.fillRect(-6, -6, 12, 12); ctx.restore(); }
+          [[-.55, -.1], [0, -.3], [.5, 0], [-.1, .32]].forEach(([dx, dy]) => { const X = x + dx * R, Y = y + dy * R; ctx.fillStyle = '#5b5344'; ctx.beginPath(); ctx.ellipse(X, Y, R * .27, R * .18, .3, 0, 7); ctx.fill(); ctx.fillStyle = '#f1dcae'; ctx.beginPath(); ctx.ellipse(X, Y, R * .21, R * .13, .3, 0, 7); ctx.fill(); ctx.strokeStyle = '#c9a66b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(X, Y, R * .11, R * .06, .3, 0, 7); ctx.stroke(); });
+          ctx.strokeStyle = '#4f9a4a'; ctx.lineWidth = 3; for (let i = 0; i < 9; i++) { const X = x + (r() - .5) * R, Y = y + (r() - .5) * R * .8; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + 12, Y - 5); ctx.stroke(); }
+        } else { ctx.fillStyle = '#6f9e55'; [[-.6, -.15], [.6, .2], [.15, -.45]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.ellipse(x + dx * R, y + dy * R, R * .32, R * .16, dx, 0, 7); ctx.fill(); });
+          ctx.fillStyle = '#7f98a8'; ctx.beginPath(); ctx.ellipse(x, y + R * .06, R * .68, R * .22, -.12, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(x - R * .6, y + R * .12); ctx.lineTo(x - R * .98, y - R * .1); ctx.lineTo(x - R * .92, y + R * .38); ctx.fill(); ctx.fillStyle = '#dfe6e8'; ctx.beginPath(); ctx.ellipse(x + R * .04, y + R * .16, R * .5, R * .1, -.12, 0, 7); ctx.fill(); ctx.fillStyle = '#1b262c'; ctx.beginPath(); ctx.arc(x + R * .48, y - R * .03, 3, 0, 7); ctx.fill();
+          ctx.fillStyle = '#c93f2e'; [[.3, .5], [-.3, .48], [-.2, -.4]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(x + dx * R, y + dy * R, 4, 0, 7); ctx.fill(); }); } });
+      ctx.fillStyle = '#b9bec2'; ctx.fillRect(w * .92, h * .2, 5, h * .65); ctx.beginPath(); ctx.ellipse(w * .92 + 2, h * .2, 9, 14, 0, 0, 7); ctx.fill();
+    },
+    'perfume-counter'(ctx, w, h, r) {
+      // airport cosmetics counter with perfume bottles and lipsticks, a plane in the window
+      ctx.fillStyle = '#efe6df'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#a9d2e6'; ctx.fillRect(w * .04, h * .08, w * .92, h * .42);
+      cloud(ctx, w * .16, h * .24, h * .09, .8); cloud(ctx, w * .74, h * .2, h * .08, .8);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(w * .5, h * .25, w * .09, h * .05, -.12, 0, 7); ctx.fill(); ctx.fillStyle = '#e8772e'; ctx.beginPath(); ctx.moveTo(w * .425, h * .28); ctx.lineTo(w * .4, h * .13); ctx.lineTo(w * .45, h * .25); ctx.fill(); ctx.fillStyle = '#d5dde2'; ctx.beginPath(); ctx.moveTo(w * .49, h * .26); ctx.lineTo(w * .45, h * .39); ctx.lineTo(w * .53, h * .25); ctx.fill();
+      ctx.fillStyle = '#2d2a2e'; ctx.fillRect(0, h * .82, w, h * .18); ctx.fillStyle = '#c9a86a'; ctx.fillRect(0, h * .8, w, h * .03);
+      [['#f2cf8a', .1, .3], ['#e7a9a9', .24, .24], ['#8fb7c9', .38, .33], ['#f0dca6', .6, .27], ['#b99ac4', .74, .33], ['#e8b48c', .88, .24]].forEach(([c, fx, fh]) => { const x = w * fx, bw = h * .24, y = h * .8;
+        ctx.fillStyle = c; ctx.fillRect(x - bw / 2, y - h * fh, bw, h * fh); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(x - bw * .4, y - h * fh * .92, bw * .14, h * fh * .8); ctx.fillStyle = '#fff'; ctx.fillRect(x - bw * .18, y - h * fh * .6, bw * .5, h * fh * .3); ctx.fillStyle = '#2d2a2e'; ctx.fillRect(x - bw * .2, y - h * fh - h * .09, bw * .4, h * .09); });
+      [.48, .515].forEach((fx, i) => { ctx.fillStyle = '#2d2a2e'; ctx.fillRect(w * fx - 6, h * .64, 12, h * .16); ctx.fillStyle = i ? '#c2334d' : '#e0574a'; ctx.beginPath(); ctx.moveTo(w * fx - 4, h * .64); ctx.lineTo(w * fx - 4, h * .52); ctx.lineTo(w * fx + 4, h * .47); ctx.lineTo(w * fx + 4, h * .64); ctx.fill(); });
+    },
+    'delivery-scooter'(ctx, w, h, r) {
+      // a delivery scooter riding past stone walls and tangerine trees on a winter evening
+      sky(ctx, w, h, ['#33466b', '#8a7f9c', '#f0b98d']);
+      hills(ctx, w, h, h * .6, h * .12, '#4a5b66', r, 5);
+      for (let i = 0; i < 7; i++) { const x = w * (.05 + i * .155); ctx.fillStyle = '#2f5d3c'; ctx.beginPath(); ctx.arc(x, h * .55, h * .13, 0, 7); ctx.fill(); ctx.fillStyle = '#f58024'; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.arc(x + (r() - .5) * h * .18, h * .55 + (r() - .5) * h * .16, 3.2, 0, 7); ctx.fill(); } }
+      for (let j = 0; j < 2; j++) for (let i = 0; i < 26; i++) { ctx.fillStyle = ['#3b3f43', '#4b5054', '#2f3336'][i * 7 % 3]; ctx.beginPath(); ctx.ellipse(w * i / 25, h * (.68 + j * .07), w * .024, h * .045, 0, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#5c6168'; ctx.fillRect(0, h * .78, w, h * .22); ctx.fillStyle = '#e9e4d4'; for (let i = 0; i < 8; i++) ctx.fillRect(w * i / 8 + 10, h * .94, w * .06, 3);
+      const x = w * .5, y = h * .86, s = h * .11;
+      ctx.fillStyle = '#1d2023'; [-1.7, 1.8].forEach(d => { ctx.beginPath(); ctx.arc(x + d * s, y - s * .1, s * .72, 0, 7); ctx.fill(); }); ctx.fillStyle = '#c9ced2'; [-1.7, 1.8].forEach(d => { ctx.beginPath(); ctx.arc(x + d * s, y - s * .1, s * .3, 0, 7); ctx.fill(); });
+      ctx.fillStyle = '#e8772e'; ctx.beginPath(); ctx.moveTo(x - s * 2.4, y - s * .7); ctx.lineTo(x - s * 2.1, y - s * 1.8); ctx.lineTo(x - s * .2, y - s * 1.7); ctx.lineTo(x + s * .1, y - s * .5); ctx.lineTo(x + s * .9, y - s * .5); ctx.lineTo(x + s * 1.2, y - s * 2.7); ctx.lineTo(x + s * 1.6, y - s * 2.7); ctx.lineTo(x + s * 2, y - s * .8); ctx.lineTo(x + s, y); ctx.lineTo(x - s, y); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillRect(x - s * 2.9, y - s * 3.9, s * 1.9, s * 2); ctx.fillStyle = '#d9433f'; ctx.fillRect(x - s * 2.1, y - s * 3.9, s * .3, s * 2); ctx.fillRect(x - s * 2.9, y - s * 3.05, s * 1.9, s * .3);
+      ctx.strokeStyle = '#2f5f7a'; ctx.lineCap = 'round'; ctx.lineWidth = s * .8; ctx.beginPath(); ctx.moveTo(x - s * .5, y - s * 2); ctx.lineTo(x - s * .1, y - s * 3.7); ctx.stroke(); ctx.lineWidth = s * .4; ctx.beginPath(); ctx.moveTo(x, y - s * 3.5); ctx.lineTo(x + s * 1.2, y - s * 2.8); ctx.stroke(); ctx.strokeStyle = '#2b3038'; ctx.lineWidth = s * .5; ctx.beginPath(); ctx.moveTo(x - s * .4, y - s * 1.9); ctx.lineTo(x + s * .5, y - s * 1.7); ctx.lineTo(x + s * .5, y - s * .6); ctx.stroke();
+      ctx.fillStyle = '#f7f7f7'; ctx.beginPath(); ctx.arc(x + s * .1, y - s * 4.7, s * .72, 0, 7); ctx.fill(); ctx.fillStyle = '#2b3038'; ctx.fillRect(x + s * .2, y - s * 4.9, s * .6, s * .4);
+      ctx.fillStyle = 'rgba(255,240,170,.35)'; ctx.beginPath(); ctx.moveTo(x + s * 1.7, y - s * 2.2); ctx.lineTo(x + s * 6, y - s * 2.6); ctx.lineTo(x + s * 6, y + s * .4); ctx.fill();
+    },
     satellite(ctx, w, h, r) {
       // satellite plant: a satellite with solar wings above the island, a ground dish on the right
       sky(ctx, w, h, ['#101a3a', '#27407a', '#7f9cc8']);
