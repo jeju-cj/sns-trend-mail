@@ -183,7 +183,8 @@ header h1 span { color: var(--accent); }
     kimchi (김치·반찬·장독), steambun (호빵·찐빵·만두 찜기),
     strawberry (딸기·딸기 디저트·겨울 과일), grape (포도·샤인머스캣·과일 수출),
     egg (달걀·계란값·유제품), fish (생선·생선구이·수산 간편식),
-    toast (토스트·샌드위치·길거리 간식)
+    toast (토스트·샌드위치·길거리 간식),
+    burger (햄버거·패스트푸드·외식 신메뉴)
   card fields: tag, hot(bool), scene, date, title, text, points[], sources[{name,url}]; first card has cover:true (with toc[])
   thumbs (선택, 영상 카드만): ["thumbs/yt-<videoId>.jpg", …] 최대 3개. 있으면 scene 그림 대신 흐린 썸네일 배경과 세로 썸네일들이 그려진다. publish의 files로 함께 올린 파일만 쓴다.
     각 썸네일을 누르면 원본 영상이 열린다: 파일명의 영상 ID가 들어간 sources URL로 연결되므로, 썸네일을 넣은 영상은 sources에 그 영상 URL을 꼭 넣는다.
@@ -191,117 +192,86 @@ header h1 span { color: var(--accent); }
 -->
 <script id="cards-data" type="application/json">
 {
- "updated": "2026-12-24 06:30",
- "range": "자료 기준 12월 24일",
+ "updated": "2026-12-28 06:30",
+ "range": "자료 기준 12월 28일",
  "cards": [
   {
    "cover": true,
    "scene": "noodles",
    "tag": "업데이트 : 매주 월, 목",
-   "title": "이삭토스트 열풍, 편의점 케이크 완판",
-   "text": "원가·물가와 SNS 화제 먹거리, 겨울 제철 회, 경쟁사·CJ 소식, 수출 숫자를 모았어요. 옆으로 넘겨 보세요.",
+   "title": "겨울 간식값 인상, 머랭롤 열풍",
+   "text": "원가·간식 가격과 SNS 화제 먹거리, 해맞이 편의점, 새해 신메뉴, 라면·CJ 소식을 모았어요. 옆으로 넘겨 보세요.",
    "toc": [
-    "밀가루·라면 가격",
-    "이삭토스트",
-    "안성탕면 조합",
-    "유튜브 쇼츠",
-    "라면 릴스",
-    "겨울 방어회",
-    "편의점 케이크",
-    "겨울 한정 디저트",
-    "삼양 중국공장",
-    "CJ더마켓 개편",
-    "농식품 수출"
+    "겨울 간식값",
+    "원재료 부담",
+    "머랭롤",
+    "인스타 릴스",
+    "틱톡 레시피",
+    "해맞이 편의점",
+    "편의점 디저트 주기",
+    "행운버거·어묵탕",
+    "농심·삼양 증설",
+    "CJ 연말 행사",
+    "저당 식자재"
    ]
   },
   {
    "tag": "원가·가격",
    "hot": true,
-   "scene": "price",
-   "date": "12월 23일 보도",
-   "title": "밀가루값 11.3%↓, 컵라면은 7.2%↑",
-   "text": "담합 제재가 있었던 올해, 밀가루값은 연초보다 내렸지만, 가공식품 물가 상승 폭은 더 커졌어요.",
+   "scene": "winter",
+   "date": "12월 27일 보도",
+   "title": "호떡값 11.6%↑, 고구마·핫도그도 올랐다",
+   "text": "소비자원 참가격 12월 조사에서 겨울 간식값이 줄줄이 올랐어요. 냉동만두는 제품마다 엇갈렸어요.",
    "points": [
-    "밀가루 100g 연초 231원→11월 205원",
-    "컵라면 100g 8월 1,198원→11월 1,284원",
-    "가공식품 물가 9월 2.1%→11월 3.2% 상승"
+    "삼립 미니꿀호떡 16개입 4,630원, 전년比 11.6%↑",
+    "오뚜기 후랑크핫도그 1만 422원(1월比 17.9%↑), 고메 크리스피 8,443원(6.1%↑)",
+    "비비고 왕교자 3.6%↑, 해태 고향만두 6.3%↓(전년比)"
    ],
    "sources": [
     {
-     "name": "데일리안 12/23",
-     "url": "https://www.dailian.co.kr/news/view/1731092/%EA%B2%A9%EB%B3%80-2026-%EA%B3%B5%EC%A0%95%EC%9C%84-%EC%8B%9D%ED%92%88-%EB%8B%B4%ED%95%A9-1%EC%A1%B0-2026"
+     "name": "한국경제 12/27",
+     "url": "https://www.hankyung.com/article/202612273798i"
+    }
+   ]
+  },
+  {
+   "tag": "원가·가격",
+   "scene": "price",
+   "date": "12월 27일 보도",
+   "title": "원자재 24.1%↑인데 최종재는 2.2%↑",
+   "text": "1~10월 원자재값 상승분이 제품값에 다 반영되지 않았어요. 하반기에는 다시 값을 올린 식품사가 이어졌어요.",
+   "points": [
+    "식품사 원료 수입산 비중 68%, 밀은 99.6%(2024년)",
+    "동원F&B 참치캔 평균 9%(9월), 해태 25개 브랜드 평균 7.8%(10월) 인상",
+    "식품사 50곳 3분기 누적 영업이익 6.5%↓"
+   ],
+   "sources": [
+    {
+     "name": "센머니 12/27",
+     "url": "https://www.senmoney.co.kr/news/100241"
     }
    ]
   },
   {
    "tag": "SNS 유행 먹거리",
    "hot": true,
-   "scene": "toast",
-   "date": "12월 22·23일 보도",
-   "title": "알바생 영상 4,200만 뷰, 이삭토스트 최대 매출",
-   "text": "아르바이트생 '이순채'의 근무 영상이 유튜브에서 퍼지며 전국 매장에 주문이 몰렸어요.",
+   "scene": "dessert",
+   "date": "12월 21·25일 보도",
+   "title": "백화점서 편의점으로, 머랭롤 열풍",
+   "text": "얇게 구운 머랭에 생크림과 과일을 얹어 만 디저트예요. 검색지수는 23일에도 최고치의 80.9%를 지켰어요.",
    "points": [
-    "영상 3편 합계 4,200만 회 돌파",
-    "12월 첫째 주 일평균 매출, 11월보다 약 27%↑(업계)",
-    "12일 브랜드 출범 이후 역대 최대 매출"
+    "구글 검색 관심도 11월 21일 11→12월 4일 100",
+    "신세계 팝업 첫날 준비한 300개, 2시간여 만에 동나",
+    "CU 피스타치오 머랭롤, 17일 출시 후 사흘 만에 1만 개"
    ],
    "sources": [
     {
-     "name": "MTN 12/22",
-     "url": "https://news.mtn.co.kr/article/2026122215591558925"
+     "name": "한국경제 12/21",
+     "url": "https://www.hankyung.com/article/2026122135401"
     },
     {
-     "name": "머니투데이(서플) 12/23",
-     "url": "https://supple.kr/news/cmxz76k861476cmlonlyzance"
-    }
-   ]
-  },
-  {
-   "tag": "SNS 유행 조합",
-   "scene": "noodles",
-   "date": "12월 23일 보도",
-   "title": "대만 SNS 달군 안성탕면+죽순절임",
-   "text": "안성탕면에 현지 죽순절임 통조림 반 캔을 넣는 조리법이 대만 SNS에서 퍼졌어요.",
-   "points": [
-    "대만 편의점, 16~20일 라면 2봉+죽순 1캔 묶음 행사",
-    "양배추·팽이버섯·달걀·두부를 더하기도",
-    "1~11월 안성탕면 대만 수출액 23.6%↑(농심 집계, 유행과는 별개)"
-   ],
-   "sources": [
-    {
-     "name": "데일리25 12/23",
-     "url": "https://daily25news.com/news/articleView.html?idxno=10620"
-    }
-   ]
-  },
-  {
-   "tag": "유튜브 쇼츠",
-   "hot": true,
-   "scene": "phone",
-   "date": "12월 24일 vidIQ 기준",
-   "title": "쇼츠: 마늘장아찌 54만 뷰, 보름달빵 케이크 27만 뷰",
-   "text": "집밥 저장 반찬과 시판 빵으로 만드는 크리스마스 케이크 레시피가 인기예요.",
-   "points": [
-    "마늘장아찌 54.6만 회, 시간당 6,024회",
-    "보름달빵 케이크 27.5만 회, 시간당 5,281회",
-    "찜기로 15분, 팥시루떡 32.4만 회(12/18)"
-   ],
-   "thumbs": [
-    "thumbs/yt-foCeCwpTL0I.jpg",
-    "thumbs/yt-Evx3dqVDyMM.jpg"
-   ],
-   "sources": [
-    {
-     "name": "마늘장아찌",
-     "url": "https://www.youtube.com/shorts/foCeCwpTL0I"
-    },
-    {
-     "name": "보름달빵 케이크",
-     "url": "https://www.youtube.com/shorts/Evx3dqVDyMM"
-    },
-    {
-     "name": "vidIQ 데이터",
-     "url": "https://vidiq.com"
+     "name": "한국경제TV 12/25",
+     "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612250003"
     }
    ]
   },
@@ -309,26 +279,25 @@ header h1 span { color: var(--accent); }
    "tag": "인스타 릴스",
    "hot": true,
    "scene": "phone",
-   "date": "12월 21일 vidIQ 기준",
-   "title": "릴스: 불닭탕면 치즈 조합 79만 뷰, 쪽파라면 8.8배",
-   "text": "컵라면에 우동사리·치즈를 더하는 조합과 쪽파를 듬뿍 올린 라면이 크게 퍼졌어요.",
+   "date": "12월 28일 vidIQ 기준",
+   "title": "릴스: 콩나물국밥 110만 뷰, 크림스튜 65배",
+   "text": "추운 날 따뜻한 국물 요리가 강세예요.",
    "points": [
-    "불닭탕면+우동사리·어묵·치즈 조합 79.4만 회, 평소 8.3배(12/17)",
-    "끓이면서 먹는 '쪽파라면' 43.9만 회, 평소 8.8배(12/19)",
-    "불닭 소스 추가 후 치즈가 녹을 때까지 전자레인지 조리"
+    "콩나물 한 봉으로 네 번 끓이는 국밥 110만 회, 평소 4.9배(12/21)",
+    "구운 빵을 찍어 먹는 일본식 크림스튜 100만 회, 평소 65.1배(12/22)"
    ],
    "thumbs": [
-    "thumbs/ig-DhDHOuNyFf2.jpg",
-    "thumbs/ig-DhHJHV2Sb5B.jpg"
+    "thumbs/ig-DhNE_xNS_MY.jpg",
+    "thumbs/ig-DhRE75ChGAJ.jpg"
    ],
    "sources": [
     {
-     "name": "릴스: 불닭탕면 조합",
-     "url": "https://www.instagram.com/reel/DhDHOuNyFf2/"
+     "name": "릴스: 콩나물국밥",
+     "url": "https://www.instagram.com/reel/DhNE_xNS_MY/"
     },
     {
-     "name": "릴스: 쪽파라면",
-     "url": "https://www.instagram.com/reel/DhHJHV2Sb5B/"
+     "name": "릴스: 크림스튜",
+     "url": "https://www.instagram.com/reel/DhRE75ChGAJ/"
     },
     {
      "name": "vidIQ 데이터",
@@ -337,120 +306,136 @@ header h1 span { color: var(--accent); }
    ]
   },
   {
-   "tag": "제철 메뉴",
-   "scene": "fish",
-   "date": "12월 20일 보도",
-   "title": "제철 방어 시세 15%↓, 마트 매출은 14%↑",
-   "text": "기름이 오르는 12~1월이 가장 맛있는 때예요. 시세는 내리고 마트 매출은 늘었어요.",
+   "tag": "틱톡",
+   "scene": "phone",
+   "date": "12월 28일 vidIQ 기준",
+   "title": "틱톡: 배추찜 삼겹살 45만 뷰, 평소 27.8배",
+   "text": "굽는 대신 찌는 삼겹살과 소고기 대신 닭고기로 만든 스테이크가 퍼졌어요.",
    "points": [
-    "롯데마트 자연산 방어회 300g 29,900원",
-    "12월 자연산 방어 시세, 전년比 약 15%↓",
-    "11월 롯데마트 자연산 방어 매출 약 14%↑"
+    "물 없이 배추와 찌는 삼겹살 45.7만 회(12/21)",
+    "마늘·고추 간장소스 치킨 스테이크 18.1만 회, 평소 3배(12/24)"
    ],
    "sources": [
     {
-     "name": "한국경제 12/20",
-     "url": "https://www.hankyung.com/article/2026122012621"
-    }
-   ]
-  },
-  {
-   "tag": "편의점·마트",
-   "hot": true,
-   "scene": "dessert",
-   "date": "12월 23일 보도",
-   "title": "1만원대 편의점 케이크, 예약 물량 완판",
-   "text": "호텔 케이크가 최고 60만원까지 오르자 2030 수요가 편의점으로 몰렸어요.",
-   "points": [
-    "세븐일레븐 예약 케이크 2만 5,000개 완판, 예약 고객 62%가 2030",
-    "GS25 1만 8,800원 우유케이크 준비 물량 700개, 엿새 만에 품절",
-    "CU 4,000원 생딸기 초코 케이크, 닷새 만에 3만 개↑"
-   ],
-   "sources": [
-    {
-     "name": "한국경제 12/23",
-     "url": "https://www.hankyung.com/article/2026122386891"
-    }
-   ]
-  },
-  {
-   "tag": "경쟁사 신제품",
-   "scene": "pack",
-   "date": "12월 23일 보도",
-   "title": "해태 뱅쇼맛 사브레, GS25엔 아이스 딸기 찹쌀떡",
-   "text": "해외 디저트에서 착안한 과자와 요거트, 떡이 연말 디저트 자리를 노려요.",
-   "points": [
-    "해태 겨울 한정 오예스 메도빅·사브레 뱅쇼맛·롤리폴리 밀크파르페맛",
-    "풀무원다논, '요거톡' 3종을 홈파티 디저트로 제안",
-    "모모즈랩 아이스 딸기 찹쌀떡, 23일 GS25 출시"
-   ],
-   "sources": [
-    {
-     "name": "웹이코노미 12/23",
-     "url": "https://webeconomy.co.kr/news/articleView.html?idxno=2428577"
+     "name": "틱톡: 배추찜 삼겹살",
+     "url": "https://www.tiktok.com/@jins.table/video/7721474720838847751"
     },
     {
-     "name": "스포츠경향 12/23",
-     "url": "https://sports.khan.co.kr/article/202612231233003/"
+     "name": "틱톡: 치킨 스테이크",
+     "url": "https://www.tiktok.com/@sosocook.eat/video/7722774928755297554"
+    },
+    {
+     "name": "vidIQ 데이터",
+     "url": "https://vidiq.com"
+    }
+   ]
+  },
+  {
+   "tag": "시즌 메뉴",
+   "scene": "steambun",
+   "date": "12월 27일 보도",
+   "title": "해맞이 특수, 편의점 어묵 최대 10배",
+   "text": "편의점들이 강릉·양양·부산 등 일출 명소 점포에 따뜻한 간식을 대거 채워요.",
+   "points": [
+    "GS25 어묵·군고구마 등 최대 10배, 세븐일레븐 어묵·음료 3~4배",
+    "CU 온열상품 최대 15배 확보, 간편식도 확대",
+    "지난 1월 1일 CU 강원 명소 점포 호빵 1,072%↑, 즉석라면 797%↑(전주 같은 요일比)"
+   ],
+   "sources": [
+    {
+     "name": "파이낸셜뉴스 12/27",
+     "url": "https://www.fnnews.com/news/202612241531224695"
+    }
+   ]
+  },
+  {
+   "tag": "편의점",
+   "hot": true,
+   "scene": "store",
+   "date": "12월 27일 보도",
+   "title": "메가히트 아니면 3주 만에 퇴장",
+   "text": "편의점 디저트 유행이 짧아지며, CU는 빠르면 3주 안에 신상을 내놓아요.",
+   "points": [
+    "CU 두바이식 쫀득 쿠키 약 350만 개(3~11월)",
+    "GS25 한정선 요거트 찹쌀떡 250만 개↑(9월 출시)",
+    "두바이 미니 수건 케이크·상하이 버터떡은 약 3주 인기 뒤 철수"
+   ],
+   "sources": [
+    {
+     "name": "연합뉴스(서플) 12/27",
+     "url": "https://supple.kr/news/cmy5cazayasspz2y92ice5fr1"
+    }
+   ]
+  },
+  {
+   "tag": "신제품",
+   "scene": "burger",
+   "date": "12월 26일 보도",
+   "title": "맥도날드 행운버거, 아워홈 당면 어묵탕",
+   "text": "새해 한정 버거는 오늘(28일) 나와요. 아워홈은 데우기만 하면 되는 겨울 국물 간편식을 내놨어요.",
+   "points": [
+    "행운버거 골드, 해시브라운 더한 스페셜 2종",
+    "버거 1개 팔릴 때마다 100원 적립·기부",
+    "당면쏙어묵탕 시원한맛·칼칼한맛, 전자레인지 약 4분"
+   ],
+   "sources": [
+    {
+     "name": "이투데이(서플) 12/26",
+     "url": "https://supple.kr/news/cmy3lsbaxjz1mz2y9pvlvdgm4"
     }
    ]
   },
   {
    "tag": "경쟁사 동향",
-   "hot": true,
    "scene": "noodles",
-   "date": "12월 23일 보도",
-   "title": "삼양, 2,072억 들인 중국 공장 준공",
-   "text": "중국 자싱공장이 내년 1월 본격 가동해요. 생산한 라면은 모두 중국 내수로 공급해요.",
+   "date": "12월 25일 보도",
+   "title": "라면 증설 경쟁, 농심은 국내·삼양은 중국",
+   "text": "농심은 부산 녹산 수출공장으로, 삼양은 첫 해외 공장인 중국 자싱공장으로 물량을 늘려요.",
    "points": [
-    "연간 최대 11억 개 생산, 당초 계획보다 약 34%↑",
-    "삼양 전체 생산능력 연 40억 개 전망",
-    "중국법인 3분기 누적 매출 5,563억원, 28.7%↑"
+    "농심 녹산 연 5억 개 더해 수출 공급량 연 12억 개",
+    "농심 해외 매출 비중 약 40%→2030년 60% 이상 목표",
+    "삼양 국내 공장 가동률 102%, 자싱공장 1월 본격 생산 예정"
    ],
    "sources": [
     {
-     "name": "웹이코노미 12/23",
-     "url": "https://webeconomy.co.kr/news/articleView.html?idxno=2428577"
+     "name": "아시아경제 12/25",
+     "url": "https://view.asiae.co.kr/article/2026122414513177605"
     }
    ]
   },
   {
    "tag": "CJ제일제당",
-   "scene": "store",
-   "date": "12월 23일 발표",
-   "title": "CJ더마켓, AI로 장보기 화면 새 단장",
-   "text": "자사몰 화면 디자인을 통일하고, 서비스 운영과 콘텐츠 기획에 AI 활용을 늘려요.",
+   "scene": "frozen",
+   "date": "12월 26일 보도",
+   "title": "소바바 1+1, 고메 함박 2개 사면 반값",
+   "text": "SSG닷컴이 30일까지 장보기 멤버십 회원에게 홈파티 먹거리를 최대 50% 할인해요.",
    "points": [
-    "버튼·아이콘 등 화면 요소 600개 이상 정리",
-    "AI가 고객 리뷰 사진을 자동 분석해 콘텐츠 기획에 활용",
-    "누적 회원 487만 6,000명, 전년比 15.6%↑(9월 말)"
+    "소바바 황금홀릭후라이드 순살 240g, 한 봉 값에 두 봉",
+    "고메 함박스테이크·토마토 미트볼 2개 구매 시 50%↓",
+    "행사 상품 멤버십 적립률 7%→14%"
    ],
    "sources": [
     {
-     "name": "헤럴드경제 12/23",
-     "url": "https://biz.heraldcorp.com/article/10978411"
+     "name": "세계일보 12/26",
+     "url": "https://www.segye.com/newsView/20261226501437"
     }
    ]
   },
   {
    "tag": "시장 숫자",
-   "scene": "chart",
-   "date": "12월 23일 발표",
-   "title": "농식품 수출 104.7억 달러, 작년 연간 실적 넘었다",
-   "text": "12월 12일까지의 수출액이 지난해 전체 103억 9,000만 달러를 이미 넘어섰어요.",
+   "scene": "health",
+   "date": "12월 26일 보도",
+   "title": "외식업체 저당 식자재 구매 576%↑",
+   "text": "식자재몰 '식봄'의 올해 3분기 집계예요. 저당 수요가 드레싱에서 굴소스·고기 양념장으로 넓어졌어요.",
    "points": [
-    "중남미 29.4%↑, 유럽 24.2%↑, 북미 11.7%↑",
-    "1~10월 한국산 포도 대미 수출 177.3%↑",
-    "코스트코·타깃 등에 라면·간편식 정규 매대 입점 추진"
+    "한식·양식·중식 등 일반 외식업 비중 22%→44%(3분기, 1년 새)",
+    "햇반 곤약밥 160~165kcal, 오뚜기 곤약밥 135~145kcal",
+    "새해 다이어트 수요를 겨냥한 제품 경쟁"
    ],
    "sources": [
     {
-     "name": "이투데이 12/24",
-     "url": "https://www.etoday.co.kr/news/view/2664563"
-    },
-    {
-     "name": "파이낸셜투데이 12/23",
-     "url": "https://www.ftoday.co.kr/news/articleView.html?idxno=372633"
+     "name": "뉴스웨이 12/26",
+     "url": "https://www.newsway.co.kr/news/view?ud=2026122412245411467"
     }
    ]
   }
@@ -597,6 +582,22 @@ header h1 span { color: var(--accent); }
 
   // Each scene keeps its subject in the top ~45% so the caption text below stays readable.
   const scenes = {
+    burger(ctx, w, h, r) {
+      sky(ctx, w, h, ['#7a2320', '#c4552f']);
+      ctx.fillStyle = 'rgba(255,214,120,.5)';
+      for (let i = 0; i < 10; i++) { star(ctx, r() * w, r() * h * .14, 7, 3, 5); ctx.fill(); }
+      const cx = w * .5, cy = h * .27, bw = w * .56, t = h * .045;
+      ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + t * 3.3, bw * .6, t * .5, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#d58a3c'; rrect(ctx, cx - bw / 2, cy + t * 1.9, bw, t * 1.3, t * .5); ctx.fill();
+      ctx.fillStyle = '#5a2f1c'; rrect(ctx, cx - bw * .53, cy + t * .85, bw * 1.06, t * 1.1, t * .5); ctx.fill();
+      ctx.fillStyle = '#f7c437'; ctx.beginPath(); ctx.moveTo(cx - bw * .53, cy + t * .6); ctx.lineTo(cx + bw * .53, cy + t * .6); ctx.lineTo(cx + bw * .3, cy + t * 1.5); ctx.lineTo(cx + bw * .1, cy + t * .9); ctx.lineTo(cx - bw * .2, cy + t * 1.6); ctx.lineTo(cx - bw * .36, cy + t * .9); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#d8402f'; rrect(ctx, cx - bw * .46, cy + t * .15, bw * .92, t * .5, t * .2); ctx.fill();
+      ctx.fillStyle = '#7dbb4f';
+      for (let k = 0; k < 9; k++) { ctx.beginPath(); ctx.ellipse(cx - bw * .48 + k * bw * .12, cy + t * .05, bw * .08, t * .32, 0, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#e09a48'; ctx.beginPath(); ctx.moveTo(cx - bw / 2, cy); ctx.bezierCurveTo(cx - bw * .5, cy - t * 3.4, cx + bw * .5, cy - t * 3.4, cx + bw / 2, cy); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fff0cf';
+      [[-.27, -1.1], [-.14, -1.8], [0, -1.3], [.13, -1.9], [.27, -1.1], [.05, -2.2]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.ellipse(cx + bw * dx, cy + t * dy, 6, 3.5, dx, 0, 7); ctx.fill(); });
+    },
     toast(ctx, w, h, r) {
       sky(ctx, w, h, ['#f6c65b', '#f3dfae']);
       const n = 12;
